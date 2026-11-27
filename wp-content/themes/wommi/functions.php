@@ -1,10 +1,13 @@
 <?php
-/** Wommi theme setup and page creation. */
+/** Wommi theme setup and template helpers. */
 defined( 'ABSPATH' ) || exit;
+
+require_once get_template_directory() . '/inc/content.php';
 
 function wommi_setup() {
 	add_theme_support( 'title-tag' );
 	add_theme_support( 'post-thumbnails' );
+	add_theme_support( 'custom-logo', array( 'flex-width' => true, 'flex-height' => true ) );
 	add_theme_support( 'html5', array( 'search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script' ) );
 	register_nav_menus( array( 'primary' => __( 'Primary menu', 'wommi' ), 'footer' => __( 'Footer menu', 'wommi' ) ) );
 }
@@ -12,22 +15,68 @@ add_action( 'after_setup_theme', 'wommi_setup' );
 
 function wommi_assets() {
 	$version = wp_get_theme()->get( 'Version' );
+	wp_enqueue_style( 'wommi-fonts', 'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap', array(), null );
 	wp_enqueue_style( 'wommi-style', get_stylesheet_uri(), array(), $version );
-	wp_enqueue_style( 'wommi-main', get_template_directory_uri() . '/assets/css/main.css', array( 'wommi-style' ), $version );
+	wp_enqueue_style( 'wommi-main', get_template_directory_uri() . '/assets/css/main.css', array( 'wommi-style', 'wommi-fonts' ), $version );
 	wp_enqueue_script( 'wommi-main', get_template_directory_uri() . '/assets/js/main.js', array(), $version, true );
 }
 add_action( 'wp_enqueue_scripts', 'wommi_assets' );
 
+function wommi_page_url( $slug = 'home', $section = '' ) {
+	if ( 'home' === $slug ) {
+		return home_url( '/' );
+	}
+	$page = get_page_by_path( $slug );
+	if ( $page && 'publish' === $page->post_status ) {
+		return get_permalink( $page ) . ( $section ? '#' . $section : '' );
+	}
+	$fallbacks = array( 'about' => 'about', 'ministry' => 'ministry', 'vision-projects' => 'projects', 'visit' => 'visit', 'archives' => 'resources', 'give' => 'giving', 'contact' => 'contact' );
+	return home_url( '/#' . ( $fallbacks[ $slug ] ?? 'contact' ) );
+}
+
+function wommi_image( $name, $extension = 'webp' ) {
+	return get_theme_file_uri( 'assets/images/' . $name . '.' . $extension );
+}
+
 function wommi_menu_fallback() {
+	$items = array( 'home' => 'Home', 'about' => 'Who We Are', 'ministry' => 'Ministry', 'vision-projects' => 'Projects', 'archives' => 'Resources', 'contact' => 'Contact Us' );
 	echo '<ul class="menu">';
-	foreach ( array( '' => __( 'Home', 'wommi' ) ) as $slug => $label ) {
-		echo '<li><a href="' . esc_url( home_url( '/' . $slug . ( $slug ? '/' : '' ) ) ) . '">' . esc_html( $label ) . '</a></li>';
+	foreach ( $items as $slug => $label ) {
+		$page = get_page_by_path( $slug );
+		$current = 'home' === $slug ? is_front_page() : ( $page && is_page( $page->ID ) );
+		printf( '<li><a href="%s"%s>%s</a></li>', esc_url( wommi_page_url( $slug ) ), $current ? ' aria-current="page"' : '', esc_html( $label ) );
 	}
 	echo '</ul>';
 }
 
 function wommi_required_pages() {
-	return array( 'home' => __( 'Home', 'wommi' ) );
+	return array(
+		'home' => 'Home',
+		'about' => 'Who We Are',
+		'ministry' => 'Our Ministry',
+		'vision-projects' => 'Vision Projects',
+		'visit' => 'Plan a Visit',
+		'archives' => 'Archives',
+		'give' => 'Give',
+		'contact' => 'Contact Us',
+		'prayer-request' => 'Prayer Request',
+		'partner' => 'Partner With Us',
+		'invite' => 'Invite Us to Minister',
+		'connect' => 'Connect With Us',
+	);
+}
+
+function wommi_customize( $customizer ) {
+	$customizer->add_section( 'wommi_contact', array( 'title' => __( 'Wommi links', 'wommi' ) ) );
+	foreach ( array( 'giving_url' => 'Online giving URL', 'seed_url' => 'Sow a Seed URL', 'messages_url' => 'Sermon archive URL', 'testimonies_url' => 'Testimonies URL', 'materials_url' => 'Spiritual materials URL', 'youtube_url' => 'YouTube URL', 'facebook_url' => 'Facebook URL', 'instagram_url' => 'Instagram URL' ) as $key => $label ) {
+		$customizer->add_setting( 'wommi_' . $key, array( 'sanitize_callback' => 'esc_url_raw' ) );
+		$customizer->add_control( 'wommi_' . $key, array( 'section' => 'wommi_contact', 'label' => $label, 'type' => 'url' ) );
+	}
+}
+add_action( 'customize_register', 'wommi_customize' );
+
+function wommi_external_url( $key ) {
+	return get_theme_mod( 'wommi_' . $key, '' );
 }
 
 function wommi_seed_pages() {
@@ -39,7 +88,9 @@ function wommi_seed_pages() {
 			$ids[ $slug ] = $id;
 		}
 	}
-	if ( isset( $ids['home'] ) ) {
+
+	$front_id = (int) get_option( 'page_on_front' );
+	if ( isset( $ids['home'] ) && ( ! $front_id || $front_id === (int) $ids['home'] ) ) {
 		update_option( 'show_on_front', 'page' );
 		update_option( 'page_on_front', $ids['home'] );
 	}
@@ -60,14 +111,22 @@ function wommi_setup_notice() {
 	if ( ! $missing ) {
 		return;
 	}
-	$url = wp_nonce_url( admin_url( 'admin-post.php?action=wommi_setup_pages' ), 'wommi_setup_pages' );
-	echo '<div class="notice notice-warning"><p>' . esc_html( 'Wommi: missing pages: ' . implode( ', ', $missing ) . '. ' ) . '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Create pages now', 'wommi' ) . '</a></p></div>';
+	?>
+	<div class="notice notice-warning">
+		<p><?php echo esc_html( 'Wommi pages to create: ' . implode( ', ', $missing ) . '.' ); ?></p>
+		<form action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" method="post">
+			<input type="hidden" name="action" value="wommi_setup_pages">
+			<?php wp_nonce_field( 'wommi_setup_pages' ); ?>
+			<p><?php submit_button( __( 'Create pages now', 'wommi' ), 'secondary', 'submit', false ); ?></p>
+		</form>
+	</div>
+	<?php
 }
 add_action( 'admin_notices', 'wommi_setup_notice' );
 
 function wommi_setup_pages_handler() {
-	if ( ! current_user_can( 'manage_options' ) ) {
-		wp_die( esc_html__( 'Not allowed.', 'wommi' ) );
+	if ( 'POST' !== ( $_SERVER['REQUEST_METHOD'] ?? '' ) || ! current_user_can( 'manage_options' ) ) {
+		wp_die( esc_html__( 'Not allowed.', 'wommi' ), '', array( 'response' => 403 ) );
 	}
 	check_admin_referer( 'wommi_setup_pages' );
 	wommi_seed_pages();
@@ -75,3 +134,44 @@ function wommi_setup_pages_handler() {
 	exit;
 }
 add_action( 'admin_post_wommi_setup_pages', 'wommi_setup_pages_handler' );
+
+function wommi_icon( $name ) {
+	$icons = array(
+		'arrow' => '<path d="M4 12h15m-6-6 6 6-6 6"/>',
+		'calendar' => '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-12 5h6"/>',
+		'pin' => '<path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
+		'book' => '<path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1v14"/>',
+		'heart' => '<path d="M12 20 4.5 12.7a4.8 4.8 0 1 1 6.8-6.8l.7.7.7-.7a4.8 4.8 0 1 1 6.8 6.8Z"/>',
+		'people' => '<circle cx="9" cy="8" r="3"/><path d="M3 21v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2m1-16a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v2"/>',
+		'cross' => '<path d="M12 3v18M6 9h12"/>',
+		'menu' => '<path d="M4 6h16M4 12h16M4 18h16"/>',
+	);
+	if ( isset( $icons[ $name ] ) ) {
+		printf( '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</svg>', $icons[ $name ] ); // Static icon paths.
+	}
+}
+
+function wommi_button( $label, $url, $variant = 'gold' ) {
+	printf( '<a class="pill pill--%s" href="%s"><span>%s</span><span class="pill__icon">', esc_attr( $variant ), esc_url( $url ), esc_html( $label ) );
+	wommi_icon( 'arrow' );
+	echo '</span></a>';
+}
+
+function wommi_kicker( $text ) {
+	echo '<p class="kicker">';
+	wommi_icon( 'cross' );
+	echo esc_html( $text ) . '</p>';
+}
+
+function wommi_brand() {
+	if ( has_custom_logo() ) {
+		the_custom_logo();
+		return;
+	}
+	?>
+	<a class="brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="<?php esc_attr_e( 'WOMMI home', 'wommi' ); ?>">
+		<span class="brand__mark" aria-hidden="true"></span>
+		<span>WOMMI</span>
+	</a>
+	<?php
+}

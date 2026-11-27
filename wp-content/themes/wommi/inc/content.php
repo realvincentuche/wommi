@@ -1,0 +1,73 @@
+<?php
+/** Church copy and shared page data. */
+defined( 'ABSPATH' ) || exit;
+
+function wommi_church_details() {
+	return array(
+		'name'     => 'Word of Mouth Church International',
+		'address'  => '42 East Princess St, York, PA 17401, USA',
+		'map'      => 'https://www.google.com/maps/search/?api=1&query=42+East+Princess+St%2C+York%2C+PA+17401',
+		'services' => array(
+			array( 'Sunday', 'Worship service', '9:00 a.m. to noon' ),
+			array( 'Monday', 'Counseling', '5:30 to 7:30 p.m.' ),
+			array( 'Wednesday', 'Midweek service and Bible study', '6:00 to 8:00 p.m.' ),
+		),
+		'ministry' => array(
+			'Monday'    => 'Evangelism and visitation',
+			'Wednesday' => 'Hour of the Word, praise and prayer',
+			'Saturday'  => 'Praise, prayer and counseling',
+		),
+	);
+}
+
+function wommi_beliefs() {
+	return array(
+		'vision' => array( 'Our Vision', 'A world where Jesus Christ is the center of every life, where Christ in you, the hope of glory, is the way people live.', 'Colossians 1:27' ),
+		'mission' => array( 'Our Mission', 'To seek and save the lost. We teach and preach the uncompromising Word of God simply, practically, and deeply so every soul can meet Jesus.', 'Mark 16:15' ),
+		'beliefs' => array( 'What We Believe', 'Christianity is the life of Christ in you. Through the Holy Spirit, we are made one spirit with Him, heavenly sons and daughters of God, right here on earth.', 'Colossians 3:3' ),
+		'philosophy' => array( 'Our Philosophy', 'God is love. We love the world He loves, and we go after the lost until they’re found. People are the point.', '' ),
+		'doctrine' => array( 'Our Doctrine', 'The Holy Spirit is our only teacher. Jesus is Lord, the Word who was with God and was God. We hold to the Trinity: Father, Son, and Holy Spirit. We believe Scripture is God’s living, present voice and that baptism is by full immersion. We walk daily in God’s purpose and in the abundant life Jesus died to give us.', 'John 1:1' ),
+		'mandate' => array( 'Our Mandate', 'Word of Mouth Ministries was born in York, Pennsylvania, in a quiet-time encounter with the Lord through 2 Corinthians 5:17–18. God was calling His people back to their true reality in Christ. Every message we preach flows from that encounter with His love.', 'Jeremiah 1:5' ),
+	);
+}
+
+function wommi_engagements() {
+	return array(
+		'archives' => array( 'Food for Your Soul', 'Messages, articles, testimonies, and spiritual materials to strengthen your walk with God.', 'Explore the Archives', 'study' ),
+		'prayer' => array( 'Prayer Requests', 'Share your need, and our prayer ministers will stand with you before the Lord.', 'Request Prayer', 'prayer' ),
+		'partner' => array( 'Partner With Us', 'Join a family committed to saving souls and spreading the true Gospel to the world.', 'Become a Partner', 'partner' ),
+		'seed' => array( 'Sow a Seed', 'Help support women, orphans and widows, schools, and new believers in Christ.', 'Sow a Seed', 'outreach' ),
+		'give' => array( 'Give Toward Kingdom Expansion', 'Your gift helps carry the Gospel of Grace to the nations.', 'Explore Giving', 'community' ),
+		'invite' => array( 'Invite Us to Minister', 'Invite our evangelists to minister in praise, preaching, or teaching at your church or ministry.', 'Book an Engagement', 'fellowship' ),
+	);
+}
+
+function wommi_projects() {
+	return array(
+		'wisdom' => array( 'Wisdom Project', 'Apply God’s wisdom to family, business, finances, mind, and body.' ),
+		'wow' => array( 'W.O.W. Project', 'Serve women, orphans, and widows through spiritual care, food, housing, and education.' ),
+		'joseph' => array( 'Joseph Project', 'Equip men for mentorship, entrepreneurship, fatherhood, and ministry in the marketplace.' ),
+		'hope' => array( 'Hope Project', 'Carry hope to the sick, the poor, and the incarcerated through the love of God.' ),
+		'soul-winning' => array( 'Soul Winning Project', 'Tell the world about the love of God and invite people into fellowship.' ),
+		'pastors-vision' => array( 'Pastor’s Vision', 'Reach one million souls for the Kingdom and support discipleship centers, schools, and job training for underserved communities.' ),
+		'rope' => array( 'R.O.P.E. Project', 'A Rite of Passage Experience that takes young men across the Atlantic to encounter the wider world.' ),
+	);
+}
+
+function wommi_membership_steps() {
+	return array(
+		'Complete five weeks of Bible foundation classes on new birth and the mind, the Holy Spirit, the Word and faith, healing, love, prosperity and work, and evangelism and discipleship.',
+		'Be baptized by immersion.',
+		'Join a house fellowship or cell group.',
+		'Attend four Sunday services.',
+		'Receive your certificate of membership.',
+	);
+}
+
+function wommi_founder_bio() {
+	return 'Evangelist Odinaka Christian Agummadu Sr. was born in Enugu, Nigeria, and educated in Nigeria and the United States. Called into ministry as an evangelist, teacher, and preacher in 1987, he has devoted his life to expanding the Kingdom of God. He is married to Paris Agummadu, and together they are blessed with Joy, Odinaka Jr., and Ebuka. He also serves as an international business consultant and a visionary for Kingdom expansion worldwide.';
+}
+
+function wommi_salvation_prayer() {
+	return 'Heavenly Father, I come to You in the name of Jesus. Your Word says whoever calls on the name of the Lord will be saved (Acts 2:21). I’m calling on You now. I confess that Jesus is Lord, and I believe in my heart that God raised Him from the dead (Romans 10:9–10). I repent, and I turn away from sin and the devil, for good. Jesus is my Lord. I am reborn, a child of Almighty God, saved! Now fill me with Your Holy Spirit (Luke 11:13), and let Him rise within me as I praise You, in Jesus’ Name. Amen.';
+}

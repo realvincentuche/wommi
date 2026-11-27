@@ -1,0 +1,137 @@
+<?php
+/** Built-in church pages. Editors can add page content below these sections. */
+defined( 'ABSPATH' ) || exit;
+
+$page = $args['page'];
+$slug = $page->post_name;
+if ( 'home' === $slug || ! isset( wommi_required_pages()[ $slug ] ) ) {
+	return;
+}
+
+$church = wommi_church_details();
+$engagements = wommi_engagements();
+$projects = wommi_projects();
+$forms = array(
+	'prayer-request' => array( 'We Believe in the Power of Prayer', 'Our prayer ministers will stand with you in prayer. You can also ask to speak with a member of the ministry in person.' ),
+	'partner' => array( 'Partner for the Gospel', 'We welcome people who share our vision and want to spread the Gospel and serve their communities.' ),
+	'invite' => array( 'Book a Ministry Engagement', 'Our evangelists are available for praise, preaching, or teaching engagements at your church or ministry.' ),
+	'connect' => array( 'Take Your Next Step', 'If you prayed the prayer for salvation, we would love to support you in your spiritual growth.' ),
+);
+?>
+<div class="section wrap inner-content">
+	<?php switch ( $slug ) :
+		case 'about': ?>
+			<div class="split inner-about">
+				<div>
+					<?php wommi_kicker( '2 Peter 1:4' ); ?>
+					<h2>Unveiling Your Divine Nature</h2>
+					<p class="section-intro">Christ in you. That’s the whole message. At Word of Mouth Church International, we help people discover the life of Christ within them and carry that reality into every corner of the world.</p>
+				</div>
+				<img class="inner-photo" src="<?php echo esc_url( wommi_image( 'community' ) ); ?>" alt="" width="640" height="800">
+			</div>
+			<div class="detail-grid">
+				<?php foreach ( wommi_beliefs() as $key => $belief ) : ?>
+					<section class="detail-card" id="<?php echo esc_attr( $key ); ?>"><h2><?php echo esc_html( $belief[0] ); ?></h2><p><?php echo esc_html( $belief[1] ); ?></p><?php if ( $belief[2] ) : ?><p class="scripture"><?php echo esc_html( $belief[2] ); ?></p><?php endif; ?></section>
+				<?php endforeach; ?>
+			</div>
+			<section class="split inner-founder" id="founder">
+				<div class="founder__logo"><img src="<?php echo esc_url( wommi_image( 'oam-logo', 'jpg' ) ); ?>" alt="Odinaka Agummadu Ministries" width="1200" height="372" loading="lazy"></div>
+				<div><?php wommi_kicker( 'Meet the Founder' ); ?><h2>Evangelist Odinaka Christian Agummadu Sr.</h2><p><?php echo esc_html( wommi_founder_bio() ); ?></p></div>
+			</section>
+			<?php break;
+		case 'ministry': ?>
+			<div class="section-head"><h2>Ways to Engage</h2><p>However the Lord leads you, there’s a place for you here.</p></div>
+			<div class="tile-grid">
+				<?php foreach ( array( 'archives' => 'archives', 'prayer' => 'prayer-request', 'partner' => 'partner', 'seed' => 'give', 'give' => 'give', 'invite' => 'invite' ) as $key => $target ) : ?>
+					<article class="tile"><img src="<?php echo esc_url( wommi_image( $engagements[ $key ][3] ) ); ?>" alt="" width="500" height="300" loading="lazy"><div class="tile__body"><h2><?php echo esc_html( $engagements[ $key ][0] ); ?></h2><p><?php echo esc_html( $engagements[ $key ][1] ); ?></p><?php wommi_button( $engagements[ $key ][2], wommi_page_url( $target, 'seed' === $key ? 'sow-a-seed' : ( 'give' === $key ? 'kingdom-expansion' : '' ) ), 'outline' ); ?></div></article>
+				<?php endforeach; ?>
+			</div>
+			<?php break;
+		case 'vision-projects': ?>
+			<div class="section-head section-head--split"><div><?php wommi_kicker( 'Odinaka Agummadu Ministries' ); ?><h2>Put God’s Word to Work</h2><p>Seven ways to serve through Odinaka Agummadu Ministries.</p></div><img class="projects-logo" src="<?php echo esc_url( wommi_image( 'oam-logo', 'jpg' ) ); ?>" width="1200" height="372" alt="Odinaka Agummadu Ministries"></div>
+			<div class="detail-grid">
+				<?php foreach ( $projects as $key => $project ) : ?>
+					<section id="<?php echo esc_attr( $key ); ?>" class="detail-card"><h2><?php echo esc_html( $project[0] ); ?></h2><p><?php echo esc_html( $project[1] ); ?></p><a class="text-link" href="<?php echo esc_url( wommi_page_url( 'partner' ) ); ?>">Get Involved <?php wommi_icon( 'arrow' ); ?></a></section>
+				<?php endforeach; ?>
+			</div>
+			<?php break;
+		case 'visit':
+		case 'contact': ?>
+			<div class="split inner-visit">
+				<div>
+					<?php wommi_kicker( 'Word of Mouth Church International' ); ?>
+					<h2>Join Us in York</h2>
+					<address><?php echo esc_html( $church['address'] ); ?></address>
+					<p><?php wommi_button( 'Get Directions', $church['map'] ); ?></p>
+				</div>
+				<div class="detail-card"><h2>Worship and Service Hours</h2>
+					<ul class="schedule"><?php foreach ( $church['services'] as $service ) : ?>
+						<li><span class="schedule__icon"><?php wommi_icon( 'calendar' ); ?></span><span><strong><?php echo esc_html( $service[0] . ' · ' . $service[1] ); ?></strong><small><?php echo esc_html( $service[2] ); ?></small></span></li>
+					<?php endforeach; ?></ul>
+				</div>
+			</div>
+			<?php if ( 'visit' === $slug ) : ?>
+				<div class="split visit-details">
+					<section class="detail-card" id="membership"><h2>Become a Member</h2><ol><?php foreach ( wommi_membership_steps() as $step ) : ?><li><?php echo esc_html( $step ); ?></li><?php endforeach; ?></ol></section>
+					<section class="detail-card"><h2>Ministry Schedule</h2><ul class="plain-list"><?php foreach ( $church['ministry'] as $day => $activity ) : ?><li><strong><?php echo esc_html( $day ); ?></strong><?php echo esc_html( $activity ); ?></li><?php endforeach; ?></ul></section>
+				</div>
+			<?php endif; ?>
+			<?php break;
+		case 'archives': ?>
+			<div class="section-head"><?php wommi_kicker( 'Food for Your Soul' ); ?><h2>Messages, Articles, and Testimonies</h2></div>
+			<div class="detail-grid">
+				<?php foreach ( array( 'messages' => 'Messages from Our Pastor', 'testimonies' => 'Testimonies', 'materials' => 'Spiritual Materials' ) as $key => $title ) : ?>
+					<section class="detail-card" id="<?php echo esc_attr( $key ); ?>"><h2><?php echo esc_html( $title ); ?></h2>
+						<?php if ( wommi_external_url( $key . '_url' ) ) : ?>
+							<a class="text-link" href="<?php echo esc_url( wommi_external_url( $key . '_url' ) ); ?>">Explore <?php wommi_icon( 'arrow' ); ?></a>
+						<?php else : ?><p>Coming soon.</p><?php endif; ?>
+					</section>
+				<?php endforeach; ?>
+			</div>
+			<section class="reading-panel" id="articles">
+				<h2>Articles</h2>
+				<?php
+				$starter_post = get_page_by_path( 'hello-world', OBJECT, 'post' );
+				$articles = get_posts( array( 'posts_per_page' => 6, 'post__not_in' => $starter_post ? array( $starter_post->ID ) : array() ) );
+				?>
+				<?php if ( $articles ) : ?>
+					<ul class="plain-list"><?php foreach ( $articles as $article ) : ?>
+						<li><a href="<?php echo esc_url( get_permalink( $article ) ); ?>"><?php echo esc_html( get_the_title( $article ) ); ?></a></li>
+					<?php endforeach; ?></ul>
+				<?php else : ?><p>Read the devotional below.</p><?php endif; ?>
+			</section>
+			<section class="reading-panel" id="devotional">
+				<?php wommi_kicker( 'Meditate on This' ); ?>
+				<h2>The Reality of You in Christ</h2>
+				<p>When you were born again, your old self died with Christ and was raised to new life (Galatians 2:20; Romans 6:4). In that moment, God gave you a new nature, His own nature. You are born of Him. You carry His life inside you. You are His child.</p>
+				<p>God has reconciled us to Himself through Jesus Christ and has given us the ministry of reconciliation (2 Corinthians 5:18–19).</p>
+			</section>
+			<section class="reading-panel" id="salvation">
+				<h2>Prayer for Salvation and the Baptism of the Holy Spirit</h2><p><?php echo esc_html( wommi_salvation_prayer() ); ?></p>
+				<?php wommi_button( 'I Prayed This Prayer', wommi_page_url( 'connect' ) ); ?>
+			</section>
+			<?php break;
+		case 'give': ?>
+			<div class="section-head"><?php wommi_kicker( 'Ways to Give' ); ?><h2>Support the Work of the Ministry</h2></div>
+			<div class="split">
+				<?php foreach ( array( 'seed' => array( 'sow-a-seed', 'seed_url' ), 'give' => array( 'kingdom-expansion', 'giving_url' ) ) as $key => $giving ) : ?>
+					<section id="<?php echo esc_attr( $giving[0] ); ?>" class="detail-card"><h2><?php echo esc_html( $engagements[ $key ][0] ); ?></h2><p><?php echo esc_html( $engagements[ $key ][1] ); ?></p>
+						<?php if ( wommi_external_url( $giving[1] ) ) : ?>
+							<?php wommi_button( 'Give Online', wommi_external_url( $giving[1] ) ); ?>
+						<?php else : ?><p>Online giving is coming soon. Speak to the church team about ways to give.</p><?php wommi_button( 'Contact Us', wommi_page_url( 'contact' ), 'outline' ); ?><?php endif; ?>
+					</section>
+				<?php endforeach; ?>
+			</div>
+			<?php break;
+		default:
+			if ( isset( $forms[ $slug ] ) ) : ?>
+				<section class="reading-panel"><h2><?php echo esc_html( $forms[ $slug ][0] ); ?></h2><p><?php echo esc_html( $forms[ $slug ][1] ); ?></p>
+					<?php if ( '' === trim( $page->post_content ) ) : ?>
+						<p>You can reach the ministry team when you visit the church.</p>
+						<?php wommi_button( 'Plan a Visit', wommi_page_url( 'visit' ) ); ?>
+					<?php endif; ?>
+				</section>
+			<?php endif;
+			break;
+	endswitch; ?>
+</div>
