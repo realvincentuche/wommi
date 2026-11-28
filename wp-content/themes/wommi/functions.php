@@ -72,6 +72,10 @@ function wommi_customize( $customizer ) {
 		$customizer->add_setting( 'wommi_' . $key, array( 'sanitize_callback' => 'esc_url_raw' ) );
 		$customizer->add_control( 'wommi_' . $key, array( 'section' => 'wommi_contact', 'label' => $label, 'type' => 'url' ) );
 	}
+	$customizer->add_setting( 'wommi_public_email', array( 'sanitize_callback' => 'sanitize_email' ) );
+	$customizer->add_control( 'wommi_public_email', array( 'section' => 'wommi_contact', 'label' => __( 'Public email address', 'wommi' ), 'type' => 'email' ) );
+	$customizer->add_setting( 'wommi_public_phone', array( 'sanitize_callback' => 'sanitize_text_field' ) );
+	$customizer->add_control( 'wommi_public_phone', array( 'section' => 'wommi_contact', 'label' => __( 'Public phone number', 'wommi' ), 'type' => 'tel' ) );
 }
 add_action( 'customize_register', 'wommi_customize' );
 
@@ -138,6 +142,15 @@ add_action( 'admin_post_wommi_setup_pages', 'wommi_setup_pages_handler' );
 function wommi_icon( $name ) {
 	$icons = array(
 		'arrow' => '<path d="M4 12h15m-6-6 6 6-6 6"/>',
+		'up' => '<path d="M12 20V4m-6 6 6-6 6 6"/>',
+		'pause' => '<path d="M9 5v14m6-14v14" stroke-width="2.3"/>',
+		'play' => '<path d="m9 5 11 7-11 7Z" fill="currentColor" stroke="none"/>',
+		'email' => '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/>',
+		'phone' => '<path d="m8 3 2.1 4.7-2.3 2.1a14 14 0 0 0 6.4 6.4l2.1-2.3L21 16l-.7 3.3c-.2 1-1.2 1.7-2.2 1.5A19 19 0 0 1 3.2 5.9c-.2-1 .5-2 1.5-2.2Z"/>',
+		'globe' => '<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
+		'facebook' => '<path d="M14 21v-8h3l.5-3H14V8c0-1 .3-2 2-2h2V3h-3c-3 0-4 2-4 5v2H8v3h3v8" stroke-width="2"/>',
+		'instagram' => '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01" stroke-width="2.6"/>',
+		'youtube' => '<rect x="3" y="5.5" width="18" height="13" rx="4"/><path d="m10 9 5 3-5 3Z" fill="currentColor" stroke="none"/>',
 		'calendar' => '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-12 5h6"/>',
 		'pin' => '<path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
 		'book' => '<path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1v14"/>',

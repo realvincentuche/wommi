@@ -13,17 +13,25 @@ $slides = array(
 );
 ?>
 <main id="main">
-	<section class="hero brush-bottom" aria-label="Welcome to WOMMI" data-carousel>
+	<h1 class="sr-only">Word of Mouth Church International</h1>
+	<section class="hero brush-bottom" aria-label="Welcome to WOMMI" aria-roledescription="carousel" data-carousel>
+		<div class="hero__controls" hidden>
+			<button class="hero__control hero__control--previous" type="button" data-slide-step="-1" aria-label="Previous slide"><?php wommi_icon( 'arrow' ); ?></button>
+			<div class="hero__dots" role="group" aria-label="Choose a welcome slide">
+				<?php foreach ( $slides as $index => $slide ) : ?>
+					<button type="button" data-slide-control aria-label="<?php echo esc_attr( $slide[2] . ' ' . $slide[3] ); ?>" aria-controls="hero-slide-<?php echo esc_attr( $index ); ?>" aria-pressed="<?php echo $index ? 'false' : 'true'; ?>"></button>
+				<?php endforeach; ?>
+			</div>
+			<button class="hero__control" type="button" data-slide-step="1" aria-label="Next slide"><?php wommi_icon( 'arrow' ); ?></button>
+			<button class="hero__control hero__rotation" type="button" data-slide-toggle aria-label="Pause slideshow"><span class="hero__pause-icon"><?php wommi_icon( 'pause' ); ?></span><span class="hero__play-icon"><?php wommi_icon( 'play' ); ?></span></button>
+		</div>
+		<p class="sr-only" aria-live="polite" data-slide-status></p>
 		<?php foreach ( $slides as $index => $slide ) : ?>
-			<div class="hero__slide hero__slide--<?php echo esc_attr( $slide[0] ); ?>" id="hero-slide-<?php echo esc_attr( $index ); ?>" data-slide <?php echo $index ? 'hidden' : ''; ?>>
+			<div class="hero__slide hero__slide--<?php echo esc_attr( $slide[0] ); ?>" id="hero-slide-<?php echo esc_attr( $index ); ?>" role="group" aria-roledescription="slide" aria-label="<?php echo esc_attr( sprintf( '%d of %d', $index + 1, count( $slides ) ) ); ?>" data-slide <?php echo $index ? 'hidden' : 'data-active'; ?>>
 				<img class="hero__image" src="<?php echo esc_url( wommi_image( $slide[0] ) ); ?>" alt="" decoding="async" <?php echo $index ? 'loading="lazy"' : 'fetchpriority="high"'; ?>>
 				<div class="wrap hero__body">
 					<?php wommi_kicker( $slide[1] ); ?>
-					<?php if ( 0 === $index ) : ?>
-						<h1><?php echo esc_html( $slide[2] ); ?><br><em><?php echo esc_html( $slide[3] ); ?></em></h1>
-					<?php else : ?>
-						<h2><?php echo esc_html( $slide[2] ); ?><br><em><?php echo esc_html( $slide[3] ); ?></em></h2>
-					<?php endif; ?>
+					<h2><?php echo esc_html( $slide[2] ); ?><br><em><?php echo esc_html( $slide[3] ); ?></em></h2>
 					<p class="hero__intro"><?php echo esc_html( $slide[4] ); ?></p>
 					<div class="hero__actions">
 						<?php wommi_button( $slide[5], $slide[6], 'glass' ); ?>
@@ -41,11 +49,6 @@ $slides = array(
 		<?php endforeach; ?>
 		<div class="hero__side">
 			<a href="<?php echo esc_url( wommi_page_url( 'visit' ) ); ?>"><?php wommi_icon( 'pin' ); ?><span>Visit us in York, PA</span></a>
-		</div>
-		<div class="hero__dots" aria-label="Choose a welcome slide">
-			<?php foreach ( $slides as $index => $slide ) : ?>
-				<button type="button" data-slide-control aria-label="<?php echo esc_attr( $slide[2] . ' ' . $slide[3] ); ?>" aria-controls="hero-slide-<?php echo esc_attr( $index ); ?>" aria-pressed="<?php echo $index ? 'false' : 'true'; ?>"></button>
-			<?php endforeach; ?>
 		</div>
 	</section>
 
@@ -81,7 +84,11 @@ $slides = array(
 		</div>
 		<div class="number-row">
 			<?php foreach ( array( array( 'cross', '1987', 'Founder’s call to ministry' ), array( 'heart', '7', 'Vision projects' ), array( 'calendar', '3', 'Weekly gatherings' ), array( 'people', '5', 'Steps to membership' ) ) as $number ) : ?>
-				<div><span class="number-row__icon"><?php wommi_icon( $number[0] ); ?></span><strong><?php echo esc_html( $number[1] ); ?></strong><span><?php echo esc_html( $number[2] ); ?></span></div>
+				<div>
+					<span class="number-row__icon"><?php wommi_icon( $number[0] ); ?></span>
+					<strong><span class="sr-only"><?php echo esc_html( $number[1] ); ?></span><span data-count-to="<?php echo esc_attr( $number[1] ); ?>" aria-hidden="true"><?php echo esc_html( $number[1] ); ?></span></strong>
+					<span><?php echo esc_html( $number[2] ); ?></span>
+				</div>
 			<?php endforeach; ?>
 		</div>
 	</section>
@@ -196,7 +203,6 @@ $slides = array(
 		</div>
 	</section>
 
-	<div class="closing-cta"><div class="wrap"><div><?php wommi_kicker( 'Get Involved' ); ?><h2>Let’s Stay Connected</h2></div><?php wommi_button( 'Contact Us', wommi_page_url( 'contact' ) ); ?></div></div>
 	<?php get_template_part( 'template-parts/dynamic-content' ); ?>
 </main>
 <?php get_footer(); ?>
