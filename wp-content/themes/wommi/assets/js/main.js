@@ -245,23 +245,26 @@ setupScrollMotion();
 
 const backToTop = document.querySelector('.back-to-top');
 const siteTop = document.getElementById('site-top');
+const siteHeader = document.querySelector('.site-header');
 if (backToTop && siteTop) {
 	let frame;
-	const updateBackToTop = () => {
+	const updateScrollControls = () => {
 		const maxScroll = document.documentElement.scrollHeight - innerHeight;
 		const progress = maxScroll > 0 ? Math.min(Math.max(scrollY / maxScroll, 0), 1) : 0;
+		const stuck = siteHeader && siteHeader.getBoundingClientRect().top > siteTop.getBoundingClientRect().bottom + 0.5;
+		if (siteHeader) siteHeader.classList.toggle('is-stuck', stuck);
 		backToTop.style.setProperty('--scroll-progress', `${progress * 100}%`);
 		backToTop.classList.toggle('is-visible', scrollY > 420);
 		frame = undefined;
 	};
-	const scheduleBackToTop = () => {
-		if (frame === undefined) frame = requestAnimationFrame(updateBackToTop);
+	const scheduleScrollControls = () => {
+		if (frame === undefined) frame = requestAnimationFrame(updateScrollControls);
 	};
 
 	backToTop.hidden = false;
-	updateBackToTop();
-	window.addEventListener('scroll', scheduleBackToTop, {passive: true});
-	window.addEventListener('resize', scheduleBackToTop);
+	updateScrollControls();
+	window.addEventListener('scroll', scheduleScrollControls, {passive: true});
+	window.addEventListener('resize', scheduleScrollControls);
 	backToTop.addEventListener('click', (event) => {
 		event.preventDefault();
 		siteTop.focus({preventScroll: true});
