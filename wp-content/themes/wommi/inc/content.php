@@ -5,6 +5,7 @@ defined( 'ABSPATH' ) || exit;
 function wommi_church_details() {
 	return array(
 		'name'     => 'Word of Mouth Church International',
+		'email'    => 'info@wommi.org',
 		'address'  => '42 East Princess St, York, PA 17401, USA',
 		'map'      => 'https://www.google.com/maps/search/?api=1&query=42+East+Princess+St%2C+York%2C+PA+17401',
 		'services' => array(

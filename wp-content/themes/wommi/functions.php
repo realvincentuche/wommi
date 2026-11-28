@@ -72,7 +72,7 @@ function wommi_customize( $customizer ) {
 		$customizer->add_setting( 'wommi_' . $key, array( 'sanitize_callback' => 'esc_url_raw' ) );
 		$customizer->add_control( 'wommi_' . $key, array( 'section' => 'wommi_contact', 'label' => $label, 'type' => 'url' ) );
 	}
-	$customizer->add_setting( 'wommi_public_email', array( 'sanitize_callback' => 'sanitize_email' ) );
+	$customizer->add_setting( 'wommi_public_email', array( 'default' => wommi_church_details()['email'], 'sanitize_callback' => 'sanitize_email' ) );
 	$customizer->add_control( 'wommi_public_email', array( 'section' => 'wommi_contact', 'label' => __( 'Public email address', 'wommi' ), 'type' => 'email' ) );
 	$customizer->add_setting( 'wommi_public_phone', array( 'sanitize_callback' => 'sanitize_text_field' ) );
 	$customizer->add_control( 'wommi_public_phone', array( 'section' => 'wommi_contact', 'label' => __( 'Public phone number', 'wommi' ), 'type' => 'tel' ) );

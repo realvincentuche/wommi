@@ -1,7 +1,7 @@
 <?php
 defined( 'ABSPATH' ) || exit;
 $church = wommi_church_details();
-$email = sanitize_email( get_theme_mod( 'wommi_public_email', '' ) );
+$email = sanitize_email( get_theme_mod( 'wommi_public_email', $church['email'] ) );
 $phone = trim( get_theme_mod( 'wommi_public_phone', '' ) );
 $phone_digits = preg_replace( '/[^0-9]/', '', $phone );
 $phone_link = $phone_digits ? 'tel:' . ( str_starts_with( $phone, '+' ) ? '+' : '' ) . $phone_digits : '';
