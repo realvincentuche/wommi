@@ -41,18 +41,27 @@ if ( is_404() ) {
 	}
 }
 
-$featured_image = $featured_image_id ? wp_get_attachment_image(
-	$featured_image_id,
-	'large',
-	false,
-	array( 'class' => 'inner-hero__image', 'alt' => '', 'loading' => 'eager', 'fetchpriority' => 'high' )
-) : '';
+$banner = $featured_image_id ? wp_get_attachment_image_src( $featured_image_id, 'full' ) : false;
+if ( ! $banner ) {
+	$path = 'assets/images/banners/' . $photo . '.webp';
+	$dimensions = wp_getimagesize( get_theme_file_path( $path ) );
+	if ( $dimensions ) {
+		$banner = array( get_theme_file_uri( $path ), $dimensions[0], $dimensions[1] );
+	}
+}
 ?>
-<header class="inner-hero inner-hero--<?php echo esc_attr( $photo ); ?> brush-bottom">
-	<?php if ( $featured_image ) : ?>
-		<?php echo $featured_image; // Image markup generated and escaped by WordPress. ?>
-	<?php else : ?>
-		<img class="inner-hero__image" src="<?php echo esc_url( wommi_image( $photo ) ); ?>" alt="" fetchpriority="high">
+<header class="inner-hero brush-bottom">
+	<?php if ( $banner ) : ?>
+		<img
+			class="inner-hero__image"
+			src="<?php echo esc_url( $banner[0] ); ?>"
+			alt=""
+			width="<?php echo esc_attr( $banner[1] ); ?>"
+			height="<?php echo esc_attr( $banner[2] ); ?>"
+			style="<?php echo esc_attr( sprintf( '--banner-width: %dpx; --banner-height: %dpx;', $banner[1], $banner[2] ) ); ?>"
+			fetchpriority="high"
+			decoding="async"
+		>
 	<?php endif; ?>
 	<div class="wrap inner-hero__body">
 		<a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'wommi' ); ?></a>
