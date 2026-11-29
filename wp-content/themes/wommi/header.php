@@ -17,18 +17,17 @@
 	<div class="site-header__inner">
 		<?php wommi_brand(); ?>
 		<nav class="site-nav" id="site-menu" aria-label="<?php esc_attr_e( 'Primary navigation', 'wommi' ); ?>">
-			<?php wp_nav_menu( array( 'theme_location' => 'primary', 'container' => false, 'fallback_cb' => 'wommi_menu_fallback', 'menu_class' => 'menu', 'depth' => 1 ) ); ?>
+			<?php wommi_header_menu( 'header-links' ); ?>
 		</nav>
-		<a class="header-location" href="<?php echo esc_url( wommi_page_url( 'visit' ) ); ?>">
-			<span class="header-location__icon"><?php wommi_icon( 'pin' ); ?></span>
-			<span><small>Visit us in</small><strong>York, Pennsylvania</strong></span>
-		</a>
-		<div class="header-cta"><?php wommi_button( 'Plan a Visit', wommi_page_url( 'visit' ) ); ?></div>
-		<button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu" type="button"><?php wommi_icon( 'menu' ); ?></button>
+		<?php wommi_header_visit_details(); ?>
+		<button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="header-menu-panel" type="button"><?php wommi_icon( 'menu' ); ?></button>
 	</div>
-	<nav class="quick-menu" id="quick-menu" aria-label="Quick links" hidden>
-		<a href="<?php echo esc_url( wommi_page_url( 'visit' ) ); ?>">Plan a Visit</a>
-		<a href="<?php echo esc_url( wommi_page_url( 'prayer-request' ) ); ?>">Request Prayer</a>
-		<a href="<?php echo esc_url( wommi_page_url( 'give' ) ); ?>">Give</a>
-	</nav>
+	<div class="header-menu-panel" id="header-menu-panel" hidden>
+		<nav aria-label="<?php esc_attr_e( 'Expanded navigation', 'wommi' ); ?>">
+			<?php wommi_header_menu( 'panel-links' ); ?>
+		</nav>
+		<div class="header-menu-panel__visit">
+			<?php wommi_header_visit_details(); ?>
+		</div>
+	</div>
 </header>

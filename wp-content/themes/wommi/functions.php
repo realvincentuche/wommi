@@ -38,15 +38,56 @@ function wommi_image( $name, $extension = 'webp' ) {
 	return get_theme_file_uri( 'assets/images/' . $name . '.' . $extension );
 }
 
-function wommi_menu_fallback() {
+function wommi_menu_fallback( $args = array() ) {
 	$items = array( 'home' => 'Home', 'about' => 'Who We Are', 'ministry' => 'Ministry', 'vision-projects' => 'Projects', 'archives' => 'Resources', 'contact' => 'Contact Us' );
+	$ministry_links = array( 'prayer-request' => 'Prayer Request', 'partner' => 'Partner With Us', 'invite' => 'Invite Us to Minister' );
+	$has_submenus = 'primary' === ( $args['theme_location'] ?? '' ) && 1 !== (int) ( $args['depth'] ?? 1 );
 	echo '<ul class="menu">';
 	foreach ( $items as $slug => $label ) {
 		$page = get_page_by_path( $slug );
 		$current = 'home' === $slug ? is_front_page() : ( $page && is_page( $page->ID ) );
-		printf( '<li><a href="%s"%s>%s</a></li>', esc_url( wommi_page_url( $slug ) ), $current ? ' aria-current="page"' : '', esc_html( $label ) );
+		$has_children = $has_submenus && 'ministry' === $slug;
+		printf( '<li%s><a href="%s"%s>%s</a>', $has_children ? ' class="menu-item-has-children"' : '', esc_url( wommi_page_url( $slug ) ), $current ? ' aria-current="page"' : '', esc_html( $label ) );
+		if ( $has_children ) {
+			echo '<ul class="sub-menu">';
+			foreach ( $ministry_links as $child_slug => $child_label ) {
+				$child = get_page_by_path( $child_slug );
+				printf( '<li><a href="%s"%s>%s</a></li>', esc_url( wommi_page_url( $child_slug ) ), $child && is_page( $child->ID ) ? ' aria-current="page"' : '', esc_html( $child_label ) );
+			}
+			echo '</ul>';
+		}
+		echo '</li>';
 	}
 	echo '</ul>';
+}
+
+function wommi_header_menu( $menu_id ) {
+	wp_nav_menu( array(
+		'theme_location' => 'primary',
+		'container'      => false,
+		'fallback_cb'    => 'wommi_menu_fallback',
+		'menu_id'        => $menu_id,
+		'menu_class'     => 'menu',
+		'depth'          => 2,
+	) );
+}
+
+function wommi_header_menu_item_id( $id, $item, $args ) {
+	if ( in_array( $args->menu_id, array( 'header-links', 'panel-links' ), true ) ) {
+		return $id ? $args->menu_id . '-' . $id : '';
+	}
+	return $id;
+}
+add_filter( 'nav_menu_item_id', 'wommi_header_menu_item_id', 10, 3 );
+
+function wommi_header_visit_details() {
+	?>
+	<a class="header-location" href="<?php echo esc_url( wommi_page_url( 'visit' ) ); ?>">
+		<span class="header-location__icon"><?php wommi_icon( 'pin' ); ?></span>
+		<span><small>Visit us in</small><strong>York, Pennsylvania</strong></span>
+	</a>
+	<div class="header-cta"><?php wommi_button( 'Plan a Visit', wommi_page_url( 'visit' ) ); ?></div>
+	<?php
 }
 
 function wommi_required_pages() {

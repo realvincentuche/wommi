@@ -3,29 +3,75 @@
 const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
 const menuToggle = document.querySelector('.menu-toggle');
 const menu = document.getElementById('site-menu');
-const quickMenu = document.getElementById('quick-menu');
+const menuPanel = document.getElementById('header-menu-panel');
 
-if (menuToggle && menu && quickMenu) {
+if (menuToggle && menu && menuPanel) {
 	const mobile = matchMedia('(max-width: 820px)');
+	const dropdowns = [];
+	const setDropdown = ({button, submenu}, open) => {
+		button.setAttribute('aria-expanded', String(open));
+		submenu.hidden = !open;
+	};
+
+	[menu, menuPanel].forEach((navigation) => {
+		navigation.querySelectorAll('.menu-item-has-children').forEach((item, index) => {
+			const link = item.querySelector(':scope > a');
+			const submenu = item.querySelector(':scope > .sub-menu');
+			if (!link || !submenu) return;
+
+			const button = document.createElement('button');
+			button.type = 'button';
+			button.className = 'nav-submenu-toggle';
+			submenu.id = `${navigation.id}-submenu-${index}`;
+			button.setAttribute('aria-label', `${link.textContent.trim()} submenu`);
+			button.setAttribute('aria-controls', submenu.id);
+			link.after(button);
+
+			const dropdown = {item, button, submenu};
+			dropdowns.push(dropdown);
+			setDropdown(dropdown, false);
+			button.addEventListener('click', () => {
+				setDropdown(dropdown, submenu.hidden);
+			});
+		});
+	});
+
 	const setMenu = (open) => {
 		menuToggle.setAttribute('aria-expanded', String(open));
 		menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-		menuToggle.setAttribute('aria-controls', mobile.matches ? menu.id : quickMenu.id);
-		menu.classList.toggle('is-open', open && mobile.matches);
-		quickMenu.hidden = !open || mobile.matches;
+		menuPanel.hidden = !open;
+		if (!open) {
+			dropdowns.filter(({item}) => menuPanel.contains(item)).forEach((dropdown) => setDropdown(dropdown, false));
+		}
 	};
 
 	document.documentElement.classList.add('js');
-	setMenu(false);
-	mobile.addEventListener('change', () => setMenu(false));
-	menuToggle.addEventListener('click', () => setMenu(menuToggle.getAttribute('aria-expanded') !== 'true'));
-	for (const navigation of [menu, quickMenu]) {
-		navigation.addEventListener('click', (event) => {
-			if (event.target.closest('a')) setMenu(false);
+	mobile.addEventListener('change', () => {
+		if (menuPanel.contains(document.activeElement) || menu.contains(document.activeElement)) {
+			menuToggle.focus();
+		}
+		setMenu(false);
+		dropdowns.forEach((dropdown) => setDropdown(dropdown, false));
+	});
+	menuToggle.addEventListener('click', () => setMenu(menuPanel.hidden));
+	menuPanel.addEventListener('click', (event) => {
+		if (event.target.closest('a')) setMenu(false);
+	});
+	document.addEventListener('click', (event) => {
+		dropdowns.forEach((dropdown) => {
+			if (!dropdown.item.contains(event.target)) setDropdown(dropdown, false);
 		});
-	}
+		if (!menuPanel.hidden && !menuPanel.contains(event.target) && !menuToggle.contains(event.target)) {
+			setMenu(false);
+		}
+	});
 	document.addEventListener('keydown', (event) => {
-		if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+		if (event.key !== 'Escape') return;
+		const dropdown = dropdowns.find(({item, submenu}) => !submenu.hidden && item.contains(document.activeElement));
+		if (dropdown) {
+			setDropdown(dropdown, false);
+			dropdown.button.focus();
+		} else if (!menuPanel.hidden) {
 			setMenu(false);
 			menuToggle.focus();
 		}
@@ -102,11 +148,17 @@ document.querySelectorAll('[data-carousel]').forEach((carousel) => {
 	carousel.addEventListener('focusin', (event) => {
 		if (!carousel.contains(event.relatedTarget)) setPlaying(false);
 	});
-	carousel.addEventListener('keydown', (event) => {
-		if (event.altKey || event.ctrlKey || event.metaKey) return;
+	document.addEventListener('keydown', (event) => {
+		if (event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
 		const directions = {ArrowLeft: -1, ArrowRight: 1};
 		const direction = directions[event.key];
 		if (!direction) return;
+		if (!carousel.contains(event.target)) {
+			if (!isOnscreen || (menuPanel && !menuPanel.hidden)) return;
+			const target = event.target;
+			const controlsWithKeyboard = 'a, button, input, textarea, select, [role="tablist"], [role="menu"], [role="slider"], [role="listbox"], [role="combobox"]';
+			if (target instanceof Element && (target.isContentEditable || target.closest(controlsWithKeyboard))) return;
+		}
 		event.preventDefault();
 		const moveDotFocus = controls.includes(document.activeElement);
 		showSlide(active + direction);
