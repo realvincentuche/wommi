@@ -33,6 +33,21 @@ if (menuToggle && menu && menuPanel) {
 			button.addEventListener('click', () => {
 				setDropdown(dropdown, submenu.hidden);
 			});
+			if (navigation === menu) {
+				item.addEventListener('pointerenter', (event) => {
+					if (!mobile.matches && event.pointerType === 'mouse') setDropdown(dropdown, true);
+				});
+				item.addEventListener('pointerleave', (event) => {
+					if (event.pointerType === 'mouse' && !submenu.contains(document.activeElement)) {
+						setDropdown(dropdown, false);
+					}
+				});
+				item.addEventListener('focusout', (event) => {
+					if (!item.contains(event.relatedTarget) && !item.matches(':hover')) {
+						setDropdown(dropdown, false);
+					}
+				});
+			}
 		});
 	});
 
@@ -47,8 +62,11 @@ if (menuToggle && menu && menuPanel) {
 
 	document.documentElement.classList.add('js');
 	mobile.addEventListener('change', () => {
-		if (menuPanel.contains(document.activeElement) || menu.contains(document.activeElement)) {
+		const focused = document.activeElement;
+		if (mobile.matches && menu.contains(focused)) {
 			menuToggle.focus();
+		} else if (!mobile.matches && (menuPanel.contains(focused) || focused === menuToggle)) {
+			menu.querySelector('a')?.focus();
 		}
 		setMenu(false);
 		dropdowns.forEach((dropdown) => setDropdown(dropdown, false));
@@ -74,6 +92,8 @@ if (menuToggle && menu && menuPanel) {
 		} else if (!menuPanel.hidden) {
 			setMenu(false);
 			menuToggle.focus();
+		} else {
+			dropdowns.forEach((entry) => setDropdown(entry, false));
 		}
 	});
 }
@@ -111,9 +131,7 @@ document.querySelectorAll('[data-carousel]').forEach((carousel) => {
 	const showSlide = (index, announce = true) => {
 		const next = (index + slides.length) % slides.length;
 		if (next !== active) {
-			if (slides[active].contains(document.activeElement)) {
-				controls[next].focus({preventScroll: true});
-			}
+			const moveFocus = slides[active].contains(document.activeElement);
 			active = next;
 			slides.forEach((slide, slideIndex) => {
 				const current = slideIndex === active;
@@ -122,6 +140,10 @@ document.querySelectorAll('[data-carousel]').forEach((carousel) => {
 				slide.setAttribute('aria-hidden', String(!current));
 				controls[slideIndex].setAttribute('aria-pressed', String(current));
 			});
+			if (moveFocus) {
+				const focusTarget = toolbar.getClientRects().length ? controls[active] : slides[active].querySelector('a[href]');
+				focusTarget?.focus({preventScroll: true});
+			}
 			if (announce) status.textContent = `${active + 1} of ${slides.length}: ${controls[active].getAttribute('aria-label')}`;
 		}
 		schedule();

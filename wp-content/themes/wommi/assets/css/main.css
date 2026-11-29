@@ -79,7 +79,7 @@ button { color: inherit; font: inherit; }
 .announcement .announcement__give { padding: 2px 10px; border-radius: 3px; color: var(--ink); background: var(--gold); font-weight: 700; }
 .site-header { position: sticky; top: var(--admin-toolbar-height); z-index: 10; margin-bottom: calc(-1 * var(--header-height)); color: #fff; background: #0a1b126b; box-shadow: inset 0 -1px #ffffff25; transition: background-color .2s, box-shadow .2s; }
 .site-header.is-stuck { background: #0a372e; box-shadow: 0 4px 20px #04291e32; }
-.site-header__inner { width: min(1630px, 94%); margin-inline: auto; min-height: var(--header-height); display: flex; align-items: center; gap: clamp(12px, 1.65vw, 28px); justify-content: space-between; }
+.site-header__inner { min-height: var(--header-height); display: flex; align-items: center; gap: clamp(12px, 1.65vw, 28px); justify-content: space-between; }
 .brand { display: inline-flex; align-items: center; gap: 8px; flex: 0 0 auto; font: 600 clamp(1.32rem, 2vw, 1.85rem)/1 var(--heading); color: #fff; text-decoration: none; letter-spacing: -.025em; }
 .brand__mark { position: relative; width: clamp(34px, 3vw, 45px); aspect-ratio: 1; overflow: hidden; border-radius: 50%; background: #f8ecad; }
 .brand__mark::before { content: ""; position: absolute; inset: 2px; border-radius: inherit; background: #000 url("../images/wommi-logo.jpg") 50% 71% / 315% auto no-repeat; }
@@ -103,7 +103,6 @@ html:not(.js) .site-nav .menu-item-has-children:not(:hover):not(:focus-within) >
 .header-location small { font-size: .7rem; color: #e7e8db; }
 .header-location strong { font-size: .82rem; }
 .menu-toggle { display: none; border: 1px solid #ffffff45; border-radius: 50%; background: transparent; width: 44px; height: 44px; flex: 0 0 auto; cursor: pointer; }
-.js .menu-toggle { display: grid; place-items: center; }
 .menu-toggle .icon { width: 20px; height: 20px; }
 .header-menu-panel { position: absolute; z-index: 11; top: 100%; right: 3%; width: min(360px, 94%); max-height: calc(100dvh - var(--header-height) - var(--admin-toolbar-height) - 42px); overflow-y: auto; overscroll-behavior-y: contain; padding: 12px 20px 20px; background: #103d33; border: 1px solid #ffffff29; border-radius: 0 0 12px 12px; box-shadow: 0 14px 32px #051b175c; }
 .header-menu-panel nav a { display: block; padding: 10px 4px; text-decoration: none; font-size: .96rem; font-weight: 700; }
@@ -325,6 +324,7 @@ html:not(.js) .site-nav .menu-item-has-children:not(:hover):not(:focus-within) >
 	:root { --header-height: 66px; }
 	.wrap { width: 91%; }
 	.site-header__inner { width: 92%; gap: 12px; flex-wrap: wrap; }
+	.js .menu-toggle { display: grid; place-items: center; }
 	.header-cta { margin-left: auto; }
 	.header-cta .pill { min-height: 42px; font-size: .8rem; padding-left: 12px; gap: 7px; }
 	.header-cta .pill__icon { width: 32px; height: 32px; }
@@ -363,7 +363,6 @@ html:not(.js) .site-nav .menu-item-has-children:not(:hover):not(:focus-within) >
 	.hero__invitation small { font-size: .7rem; }
 	.hero__avatars img { width: 27px; height: 27px; }
 	.hero__avatars img + img { margin-left: -13px; }
-	.hero__controls { bottom: 19px; }
 	.section { padding-block: 58px; }
 	.split, .section-head--split, .photo-grid, .tile-grid, .detail-grid, .gathering-grid { grid-template-columns: minmax(0, 1fr); }
 	.photo-stack { width: min(92%, 420px); margin-inline: auto; aspect-ratio: 1 / 1.03; }
@@ -383,6 +382,9 @@ html:not(.js) .site-nav .menu-item-has-children:not(:hover):not(:focus-within) >
 @media (max-width: 355px) {
 	.header-cta { display: none; }
 	.menu-toggle { margin-left: auto; }
+}
+@media (max-width: 820px), (hover: none) and (pointer: coarse) {
+	.hero__controls { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
 	html { scroll-behavior: auto; }

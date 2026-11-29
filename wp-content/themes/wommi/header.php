@@ -14,7 +14,7 @@
 	<a class="announcement__give" href="<?php echo esc_url( wommi_page_url( 'give' ) ); ?>">Give Online</a>
 </div>
 <header class="site-header">
-	<div class="site-header__inner">
+	<div class="wrap site-header__inner">
 		<?php wommi_brand(); ?>
 		<nav class="site-nav" id="site-menu" aria-label="<?php esc_attr_e( 'Primary navigation', 'wommi' ); ?>">
 			<?php wommi_header_menu( 'header-links' ); ?>
