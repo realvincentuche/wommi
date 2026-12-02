@@ -144,9 +144,6 @@ html:not(.js) .site-nav .menu-item-has-children:not(:hover):not(:focus-within) >
 .hero__avatars { display: flex; padding-left: 3px; }
 .hero__avatars img { width: 34px; height: 34px; border-radius: 50%; border: 2px solid #fff; object-fit: cover; object-position: center 30%; }
 .hero__avatars img + img { margin-left: -11px; }
-.hero__side { position: absolute; z-index: 2; right: 5.5%; top: 47%; }
-.hero__side a { display: flex; gap: 9px; align-items: center; writing-mode: vertical-rl; text-decoration: none; font-size: .78rem; font-weight: 700; }
-.hero__side .icon { padding: 7px; width: 32px; height: 32px; border-radius: 50%; color: var(--deep); background: var(--gold); }
 .hero__controls { position: absolute; right: 5.3%; bottom: clamp(29px, 3vw, 54px); z-index: 3; display: flex; align-items: center; gap: 5px; padding: 4px; border: 1px solid #ffffff40; border-radius: 999px; background: #102b22c9; backdrop-filter: blur(10px); }
 .hero__control, .hero__dots button { display: grid; place-items: center; padding: 0; cursor: pointer; }
 .hero__control { width: 36px; height: 36px; border: 1px solid #ffffff35; border-radius: 50%; background: transparent; color: #fff; transition: color .2s, background-color .2s; }
@@ -349,7 +346,6 @@ html:not(.js) .site-nav .menu-item-has-children:not(:hover):not(:focus-within) >
 	.hero { min-height: 600px; }
 	.hero__image { object-position: 62% center; }
 	.hero__slide::before { background: linear-gradient(90deg, #12231ad1, #14211a44 82%), linear-gradient(0deg, #10291f88, transparent 47%); }
-	.hero__side { display: none; }
 	.hero__intro { max-width: min(70%, 380px); }
 	.inner-hero { --banner-shade: linear-gradient(90deg, #062824d4, #062824a6 66%, #06282457); }
 	.inner-hero__image { object-position: 62% center; }

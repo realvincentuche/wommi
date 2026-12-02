@@ -47,9 +47,6 @@ $slides = array(
 				</div>
 			</div>
 		<?php endforeach; ?>
-		<div class="hero__side">
-			<a href="<?php echo esc_url( wommi_page_url( 'visit' ) ); ?>"><?php wommi_icon( 'pin' ); ?><span>Visit us in York, PA</span></a>
-		</div>
 	</section>
 
 	<section class="section section--about wrap" id="about">
