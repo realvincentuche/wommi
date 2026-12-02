@@ -28,7 +28,7 @@ address { font-style: normal; }
 button { color: inherit; font: inherit; }
 [id] { scroll-margin-top: 24px; }
 .icon { display: inline-block; width: 1.25em; height: 1.25em; vertical-align: middle; flex: 0 0 auto; }
-.wrap { width: min(1320px, 88.8%); margin-inline: auto; }
+.wrap { width: min(1140px, 88.8%); margin-inline: auto; }
 .section { padding-block: clamp(72px, 8vw, 128px); }
 .section--cream { background: var(--cream); }
 .section--green { color: #fff; background: radial-gradient(ellipse at 76% 2%, #12574b, transparent 66%), #07443b; }
