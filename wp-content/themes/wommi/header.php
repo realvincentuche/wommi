@@ -19,7 +19,7 @@
 		<nav class="site-nav" id="site-menu" aria-label="<?php esc_attr_e( 'Primary navigation', 'wommi' ); ?>">
 			<?php wommi_header_menu( 'header-links' ); ?>
 		</nav>
-		<?php wommi_header_visit_details(); ?>
+		<?php wommi_header_visit_details( false ); ?>
 		<button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="header-menu-panel" type="button"><?php wommi_icon( 'menu' ); ?></button>
 	</div>
 	<div class="header-menu-panel" id="header-menu-panel" hidden>

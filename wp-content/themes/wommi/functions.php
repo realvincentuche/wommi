@@ -80,13 +80,16 @@ function wommi_header_menu_item_id( $id, $item, $args ) {
 }
 add_filter( 'nav_menu_item_id', 'wommi_header_menu_item_id', 10, 3 );
 
-function wommi_header_visit_details() {
+function wommi_header_visit_details( $show_location = true ) {
+	$visit_url = wommi_page_url( 'visit' );
 	?>
-	<a class="header-location" href="<?php echo esc_url( wommi_page_url( 'visit' ) ); ?>">
-		<span class="header-location__icon"><?php wommi_icon( 'pin' ); ?></span>
-		<span><small>Visit us in</small><strong>York, Pennsylvania</strong></span>
-	</a>
-	<div class="header-cta"><?php wommi_button( 'Plan a Visit', wommi_page_url( 'visit' ) ); ?></div>
+	<?php if ( $show_location ) : ?>
+		<a class="header-location" href="<?php echo esc_url( $visit_url ); ?>">
+			<span class="header-location__icon"><?php wommi_icon( 'pin' ); ?></span>
+			<span><small>Visit us in</small><strong>York, Pennsylvania</strong></span>
+		</a>
+	<?php endif; ?>
+	<div class="header-cta"><?php wommi_button( 'Plan a Visit', $visit_url ); ?></div>
 	<?php
 }
 
