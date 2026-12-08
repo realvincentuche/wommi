@@ -82,9 +82,10 @@ if ( is_404() ) {
 $banner = $featured_image_id ? wp_get_attachment_image_src( $featured_image_id, 'full' ) : false;
 if ( ! $banner ) {
 	$path = str_starts_with( $photo, 'projects/' ) ? 'assets/images/' . $photo . '.webp' : 'assets/images/banners/' . $photo . '.webp';
-	$dimensions = wp_getimagesize( get_theme_file_path( $path ) );
+	$file = get_theme_file_path( $path );
+	$dimensions = wp_getimagesize( $file );
 	if ( $dimensions ) {
-		$banner = array( get_theme_file_uri( $path ), $dimensions[0], $dimensions[1] );
+		$banner = array( add_query_arg( 'ver', filemtime( $file ), get_theme_file_uri( $path ) ), $dimensions[0], $dimensions[1] );
 	}
 }
 ?>

@@ -37,7 +37,10 @@ function wommi_page_url( $slug = 'home', $section = '' ) {
 }
 
 function wommi_image( $name, $extension = 'webp' ) {
-	return get_theme_file_uri( 'assets/images/' . $name . '.' . $extension );
+	$relative = 'assets/images/' . $name . '.' . $extension;
+	$path     = get_theme_file_path( $relative );
+	$url      = get_theme_file_uri( $relative );
+	return file_exists( $path ) ? add_query_arg( 'ver', filemtime( $path ), $url ) : $url;
 }
 
 function wommi_menu_fallback( $args = array() ) {
