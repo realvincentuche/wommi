@@ -4,13 +4,14 @@ defined( 'ABSPATH' ) || exit;
 
 $current_slug = wommi_current_project_slug();
 $projects     = wommi_project_details();
-if ( $current_slug && isset( $projects[ $current_slug ] ) ) {
+$on_project   = $current_slug && isset( $projects[ $current_slug ] );
+if ( $on_project ) {
 	unset( $projects[ $current_slug ] );
 }
 ?>
 <aside class="teachings-sidebar" aria-label="<?php esc_attr_e( 'Vision projects sidebar', 'wommi' ); ?>">
 	<section class="teaching-widget">
-		<h2 class="teaching-widget__title"><?php esc_html_e( 'Other Projects', 'wommi' ); ?></h2>
+		<h2 class="teaching-widget__title"><?php echo esc_html( $on_project ? __( 'Other Projects', 'wommi' ) : __( 'All Vision Projects', 'wommi' ) ); ?></h2>
 		<?php if ( $projects ) : ?>
 			<ul class="teaching-mini-list">
 				<?php foreach ( $projects as $slug => $item ) : ?>
@@ -28,7 +29,7 @@ if ( $current_slug && isset( $projects[ $current_slug ] ) ) {
 				<?php endforeach; ?>
 			</ul>
 		<?php else : ?>
-			<p class="teaching-widget__empty"><?php esc_html_e( 'No other projects to show.', 'wommi' ); ?></p>
+			<p class="teaching-widget__empty"><?php esc_html_e( 'No projects to show.', 'wommi' ); ?></p>
 		<?php endif; ?>
 	</section>
 </aside>

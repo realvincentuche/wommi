@@ -34,19 +34,6 @@ $next_item  = $next_slug ? $projects[ $next_slug ] : null;
 					<div class="project-single__cta">
 						<?php wommi_button( __( 'Join a Vision Project', 'wommi' ), add_query_arg( 'project', $slug, wommi_page_url( 'join-vision-project' ) ) ); ?>
 					</div>
-					<?php if ( 'rope' === $slug ) : ?>
-						<p class="project-credit">
-							<?php
-							echo wp_kses_post( sprintf(
-								/* translators: 1: photographer, 2: license, 3: source. */
-								__( 'Photos: %1$s (cropped), %2$s, via %3$s.', 'wommi' ),
-								'<a href="https://commons.wikimedia.org/wiki/File:Nigerian_Youths_Having_Fun_at_Takwa_Bay_Beach,_Lagos.jpg" rel="nofollow">KING DAYO</a>',
-								'<a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="nofollow">CC BY-SA 4.0</a>',
-								'<a href="https://commons.wikimedia.org/" rel="nofollow">Wikimedia Commons</a>'
-							) );
-							?>
-						</p>
-					<?php endif; ?>
 				</article>
 			<?php endwhile; ?>
 

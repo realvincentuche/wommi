@@ -319,10 +319,8 @@ html:not(.js) .site-nav .menu-item-has-children:not(:hover):not(:focus-within) >
 .project-join-form input, .project-join-form textarea, .project-join-form select { width: 100%; padding: 11px; color: var(--ink); border: 1px solid #799d90; border-radius: 5px; font: inherit; background: #fff; }
 .dynamic-content input[type="submit"] { padding: 12px 24px; color: var(--ink); background: var(--gold); border: 0; border-radius: 999px; font: inherit; font-weight: 700; cursor: pointer; }
 .project-single__cta { margin-top: clamp(24px, 3vw, 34px); }
-.project-credit { margin: 18px 0 0; color: var(--muted); font-size: .78rem; }
-.project-credit a { color: inherit; text-decoration: underline; }
 .project-join-form { margin-top: 24px; }
-.project-join-form__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; }
+.project-join-form__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 20px; }
 .project-join-form__full { grid-column: 1 / -1; }
 .project-join-form label span { display: block; margin-bottom: 6px; font-size: .85rem; font-weight: 600; color: var(--deep); }
 .project-join-form__actions { margin: 22px 0 0; }
@@ -548,6 +546,7 @@ html:not(.js) .site-nav .menu-item-has-children:not(:hover):not(:focus-within) >
 .project-nav-card__title { display: block; line-height: 1.3; }
 @media (max-width: 1080px) {
 	.teachings-layout { grid-template-columns: minmax(0, 1fr) 280px; gap: 30px; }
+	.project-join-form__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	.featured-teachings { --featured-visible: 3; }
 }
 @media (max-width: 900px) {

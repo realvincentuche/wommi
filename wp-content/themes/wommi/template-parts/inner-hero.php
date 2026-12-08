@@ -44,7 +44,7 @@ if ( is_404() ) {
 } elseif ( $page instanceof WP_Post ) {
 	$title = get_the_title( $page );
 	$project_slug = wommi_current_project_slug();
-	$show_home = ! is_singular( 'teaching' ) && ! is_page( 'vision-projects' ) && ! $project_slug;
+	$show_home = ! is_singular( 'teaching' ) && ! is_page( 'vision-projects' ) && ! is_page( 'join-vision-project' ) && ! $project_slug;
 	$photos = array(
 		'about'           => 'community',
 		'ministry'        => 'partner',

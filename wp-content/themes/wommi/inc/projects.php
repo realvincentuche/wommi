@@ -87,6 +87,7 @@ function wommi_project_details() {
 				. '<h3>Schools &amp; Senior Care</h3>'
 				. '<p>We are building toward daycare centers, pre-schools, junior and senior high schools with Bible-based instruction, and supportive senior citizen housing—taking the Gospel to every generation.</p>',
 		),
+		// Photo: Pexels 6314987 by Uriel Mont (Pexels license, no attribution required).
 		'rope' => array(
 			'title'        => __( 'R.O.P.E. Project', 'wommi' ),
 			'excerpt'      => __( 'A Rite of Passage Experience that takes teenagers and young men across the Atlantic to encounter the wider world.', 'wommi' ),
