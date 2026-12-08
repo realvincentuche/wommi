@@ -102,11 +102,6 @@ function wommi_teaching_date( $post_id = 0, $format = '' ) {
 	return $timestamp ? wp_date( $format, $timestamp ) : '';
 }
 
-function wommi_teachings_available() {
-	$counts = wp_count_posts( 'teaching' );
-	return ! empty( $counts->publish );
-}
-
 function wommi_is_video_url( $url ) {
 	$host = wp_parse_url( $url, PHP_URL_HOST );
 	if ( ! $host ) {

@@ -82,7 +82,7 @@ $forms = array(
 			<div class="detail-grid">
 				<?php foreach ( array( 'messages' => 'Messages from Our Pastor', 'testimonies' => 'Testimonies', 'materials' => 'Spiritual Materials' ) as $key => $title ) : ?>
 					<section class="detail-card" id="<?php echo esc_attr( $key ); ?>"><h2><?php echo esc_html( $title ); ?></h2>
-						<?php if ( 'messages' === $key && wommi_teachings_available() ) : ?>
+						<?php if ( 'messages' === $key ) : ?>
 							<a class="text-link" href="<?php echo esc_url( get_post_type_archive_link( 'teaching' ) ); ?>">Explore Teachings <?php wommi_icon( 'arrow' ); ?></a>
 						<?php elseif ( wommi_external_url( $key . '_url' ) ) : ?>
 							<a class="text-link" href="<?php echo esc_url( wommi_external_url( $key . '_url' ) ); ?>">Explore <?php wommi_icon( 'arrow' ); ?></a>
