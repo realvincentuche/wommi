@@ -324,7 +324,7 @@ html:not(.js) .site-nav .menu-item-has-children:not(:hover):not(:focus-within) >
 .project-join-form__full { grid-column: 1 / -1; }
 .project-join-form label span { display: block; margin-bottom: 6px; font-size: .85rem; font-weight: 600; color: var(--deep); }
 .project-join-form__actions { margin: 22px 0 0; }
-.project-join-form__actions button { border: 0; cursor: pointer; font: inherit; }
+.project-join-form__actions button { border: 0; cursor: pointer; font: inherit; font-weight: 700; }
 .form-notice { margin-top: 18px; padding: 14px 16px; border-radius: 8px; font-weight: 600; }
 .form-notice--success { background: #e8f5ee; border: 1px solid #88c5a1; color: #154d2e; }
 .form-notice--error { background: #fdecec; border: 1px solid #e5a1a1; color: #7a1c1c; }
