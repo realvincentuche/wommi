@@ -9,6 +9,7 @@ if ( is_front_page() ) {
 $title = __( 'Articles', 'wommi' );
 $kicker = '';
 $intro = '';
+$show_home = true;
 $photo = 'worship';
 $page = get_queried_object();
 $featured_image_id = 0;
@@ -22,19 +23,22 @@ if ( is_404() ) {
 } elseif ( is_post_type_archive( 'teaching' ) ) {
 	$title = __( 'Teachings from Our Pastor', 'wommi' );
 	$kicker = __( 'Food for Your Soul', 'wommi' );
-	$intro = __( 'Messages that encourage, inspire, and build your faith. Listen, watch, or read at your own pace.', 'wommi' );
+	$intro = __( 'Messages that encourage, inspire, and build your faith.', 'wommi' );
+	$show_home = false;
 	$photo = 'study';
 } elseif ( is_tax( array( 'teaching_category', 'teaching_tag' ) ) ) {
 	$term = get_queried_object();
 	$title = $term instanceof WP_Term ? $term->name : __( 'Teachings', 'wommi' );
 	$kicker = is_tax( 'teaching_category' ) ? __( 'Topics', 'wommi' ) : __( 'Tags', 'wommi' );
 	$intro = $term instanceof WP_Term ? $term->description : '';
+	$show_home = false;
 	$photo = 'study';
 } elseif ( is_archive() ) {
 	$title = wp_strip_all_tags( get_the_archive_title() );
 	$photo = 'study';
 } elseif ( $page instanceof WP_Post ) {
 	$title = get_the_title( $page );
+	$show_home = ! is_singular( 'teaching' );
 	$photos = array(
 		'about'           => 'community',
 		'ministry'        => 'partner',
@@ -77,7 +81,7 @@ if ( ! $banner ) {
 		>
 	<?php endif; ?>
 	<div class="wrap inner-hero__body">
-		<a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'wommi' ); ?></a>
+		<?php if ( $show_home ) : ?><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'wommi' ); ?></a><?php endif; ?>
 		<?php if ( $kicker ) : ?><p class="kicker"><?php wommi_icon( 'cross' ); ?><?php echo esc_html( $kicker ); ?></p><?php endif; ?>
 		<h1><?php echo esc_html( $title ?: __( 'Untitled', 'wommi' ) ); ?></h1>
 		<?php if ( $intro ) : ?><div class="inner-hero__intro"><?php echo wp_kses_post( $intro ); ?></div><?php endif; ?>

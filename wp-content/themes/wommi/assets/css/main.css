@@ -397,7 +397,8 @@ html:not(.js) .site-nav .menu-item-has-children:not(:hover):not(:focus-within) >
 	.reveal-pending { opacity: 1; }
 }
 /* Teachings archive and single pages. */
-.inner-hero .kicker { display: flex; width: max-content; margin: 18px 0 0; color: var(--gold); }
+.inner-hero .kicker { display: flex; width: max-content; margin: 0; color: var(--gold); }
+.inner-hero__body > a + .kicker { margin-top: 18px; }
 .inner-hero .kicker .icon { color: var(--gold); }
 .inner-hero__intro { max-width: 62ch; margin: 16px 0 0; color: #e8f0eb; font-size: clamp(1rem, 1.4vw, 1.12rem); line-height: 1.55; }
 .teachings-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: clamp(30px, 3.6vw, 56px); align-items: start; }
