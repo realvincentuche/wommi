@@ -10,7 +10,7 @@ $current_term = $is_term ? get_queried_object_id() : 0;
 <div class="section wrap teachings-shell">
 	<div class="teachings-layout">
 		<div class="teachings-main">
-			<?php if ( $categories && ! is_wp_error( $categories ) ) : ?>
+			<?php if ( $categories && ! is_wp_error( $categories ) && ! is_search() ) : ?>
 				<nav class="teaching-filters" aria-label="<?php esc_attr_e( 'Teaching topics', 'wommi' ); ?>">
 					<a class="teaching-filter" href="<?php echo esc_url( $archive_url ); ?>"<?php echo $is_term ? '' : ' aria-current="page"'; ?>><?php esc_html_e( 'All Teachings', 'wommi' ); ?></a>
 					<?php foreach ( $categories as $category ) : ?>
@@ -27,12 +27,29 @@ $current_term = $is_term ? get_queried_object_id() : 0;
 				</div>
 				<?php the_posts_pagination( array( 'mid_size' => 1, 'prev_text' => __( 'Previous', 'wommi' ), 'next_text' => __( 'Next', 'wommi' ) ) ); ?>
 			<?php else : ?>
-				<div class="reading-panel teaching-empty">
-					<?php wommi_kicker( 'Coming Soon' ); ?>
-					<h2><?php esc_html_e( 'Teachings are on the way', 'wommi' ); ?></h2>
-					<p><?php esc_html_e( 'New messages from our pastor will appear here. In the meantime, explore the articles and devotional in the archives.', 'wommi' ); ?></p>
-					<?php wommi_button( 'Explore the Archives', wommi_page_url( 'archives' ) ); ?>
-				</div>
+				<?php if ( is_search() ) : ?>
+					<div class="reading-panel teaching-empty">
+						<?php wommi_kicker( 'No Results' ); ?>
+						<h2><?php esc_html_e( 'No teachings found', 'wommi' ); ?></h2>
+						<p>
+							<?php
+							printf(
+								/* translators: %s is the search query. */
+								esc_html__( 'Nothing matches “%s”. Try another word or browse every message.', 'wommi' ),
+								esc_html( get_search_query( false ) )
+							);
+							?>
+						</p>
+						<?php wommi_button( 'Browse All Teachings', $archive_url ); ?>
+					</div>
+				<?php else : ?>
+					<div class="reading-panel teaching-empty">
+						<?php wommi_kicker( 'Coming Soon' ); ?>
+						<h2><?php esc_html_e( 'Teachings are on the way', 'wommi' ); ?></h2>
+						<p><?php esc_html_e( 'New messages from our pastor will appear here. In the meantime, explore the articles and devotional in the archives.', 'wommi' ); ?></p>
+						<?php wommi_button( 'Explore the Archives', wommi_page_url( 'archives' ) ); ?>
+					</div>
+				<?php endif; ?>
 			<?php endif; ?>
 		</div>
 

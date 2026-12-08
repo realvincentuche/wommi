@@ -19,11 +19,15 @@ if ( is_404() ) {
 } elseif ( is_search() ) {
 	/* translators: %s is the search query. */
 	$title = sprintf( __( 'Search results for “%s”', 'wommi' ), get_search_query( false ) );
+	if ( 'teaching' === get_query_var( 'post_type' ) ) {
+		$kicker    = __( 'Teachings', 'wommi' );
+		$show_home = false;
+	}
 	$photo = 'study';
 } elseif ( is_post_type_archive( 'teaching' ) ) {
 	$title = __( 'Teachings from Our Pastor', 'wommi' );
 	$kicker = __( 'Food for Your Soul', 'wommi' );
-	$intro = __( 'Messages that encourage, inspire, and build your faith.', 'wommi' );
+	$intro = __( 'Messages that encourage, inspire, and build your faith. Listen, watch, or read at your own pace.', 'wommi' );
 	$show_home = false;
 	$photo = 'study';
 } elseif ( is_tax( array( 'teaching_category', 'teaching_tag' ) ) ) {

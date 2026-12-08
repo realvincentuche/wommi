@@ -203,6 +203,7 @@ function wommi_icon( $name ) {
 		'people' => '<circle cx="9" cy="8" r="3"/><path d="M3 21v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2m1-16a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v2"/>',
 		'cross' => '<path d="M12 3v18M6 9h12"/>',
 		'menu' => '<path d="M4 6h16M4 12h16M4 18h16"/>',
+		'search' => '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
 	);
 	if ( isset( $icons[ $name ] ) ) {
 		printf( '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</svg>', $icons[ $name ] ); // Static icon paths.

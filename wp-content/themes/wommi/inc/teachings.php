@@ -133,6 +133,18 @@ function wommi_teaching_document_title( $parts ) {
 }
 add_filter( 'document_title_parts', 'wommi_teaching_document_title' );
 
+/** Send teaching-only searches through the teachings layout. */
+function wommi_teaching_search_template( $template ) {
+	if ( is_search() && 'teaching' === get_query_var( 'post_type' ) ) {
+		$found = locate_template( 'archive-teaching.php' );
+		if ( $found ) {
+			return $found;
+		}
+	}
+	return $template;
+}
+add_filter( 'template_include', 'wommi_teaching_search_template' );
+
 /** Store custom teaching fields. */
 function wommi_add_teaching_meta_box() {
 	add_meta_box( 'wommi_teaching_details', __( 'Teaching details', 'wommi' ), 'wommi_teaching_meta_box', 'teaching', 'normal', 'high' );
