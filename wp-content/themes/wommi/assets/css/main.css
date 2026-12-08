@@ -385,6 +385,7 @@ html:not(.js) .site-nav .menu-item-has-children:not(:hover):not(:focus-within) >
 .engagement-form__field input:focus, .engagement-form__field textarea:focus { outline: 2px solid var(--green); outline-offset: 2px; }
 .engagement-form__field small { display: block; margin-top: 7px; color: var(--muted); font-size: .84rem; font-weight: 400; }
 .engagement-form__field--full { grid-column: 1 / -1; }
+.engagement-form__field--two-columns { grid-column: span 2; }
 .engagement-form__privacy { color: var(--muted); font-size: .84rem; }
 .engagement-form__honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 .engagement-form__actions { margin: 18px 0 0; }
@@ -632,6 +633,7 @@ html:not(.js) .site-nav .menu-item-has-children:not(:hover):not(:focus-within) >
 	.project-navigation .project-nav-card--next { justify-content: flex-start; flex-direction: row-reverse; }
 	.project-join-form__grid { grid-template-columns: 1fr; }
 	.engagement-form__grid { grid-template-columns: 1fr; }
+	.engagement-form__field--two-columns { grid-column: auto; }
 	.giving-recipient-grid, .giving-donor-fields { grid-template-columns: 1fr; }
 	.giving-amount-input { max-width: 100%; }
 	.giving-bank-details div { grid-template-columns: 1fr; gap: 3px; }

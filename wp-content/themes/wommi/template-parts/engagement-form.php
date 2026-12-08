@@ -27,7 +27,10 @@ $status       = is_string( $status_value ) ? sanitize_key( $status_value ) : '';
 	<div class="engagement-form__grid">
 		<?php foreach ( $config['fields'] as $key => $field ) : ?>
 			<?php $field_id = 'engagement-' . $slug . '-' . $key; ?>
-			<label class="engagement-form__field<?php echo 'textarea' === $field['type'] ? ' engagement-form__field--full' : ''; ?>" for="<?php echo esc_attr( $field_id ); ?>">
+			<?php $field_class = 'engagement-form__field'; ?>
+			<?php if ( 'textarea' === $field['type'] ) : $field_class .= ' engagement-form__field--full'; endif; ?>
+			<?php if ( 2 === (int) ( $field['columns'] ?? 1 ) ) : $field_class .= ' engagement-form__field--two-columns'; endif; ?>
+			<label class="<?php echo esc_attr( $field_class ); ?>" for="<?php echo esc_attr( $field_id ); ?>">
 				<span><?php echo esc_html( $field['label'] ); ?><?php if ( $field['required'] ) : ?> <strong aria-hidden="true">*</strong><?php endif; ?></span>
 				<?php if ( 'textarea' === $field['type'] ) : ?>
 					<textarea id="<?php echo esc_attr( $field_id ); ?>" name="<?php echo esc_attr( $key ); ?>" rows="<?php echo esc_attr( $field['rows'] ); ?>" maxlength="<?php echo esc_attr( $field['maxlength'] ); ?>" <?php echo $field['required'] ? 'required' : ''; ?><?php if ( ! empty( $field['help'] ) ) : ?> aria-describedby="<?php echo esc_attr( $field_id ); ?>-help"<?php endif; ?>></textarea>

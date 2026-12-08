@@ -41,7 +41,7 @@ function wommi_engagement_form_config( $slug ) {
 				'name'          => array( 'label' => 'Full name', 'type' => 'text', 'autocomplete' => 'name', 'required' => true, 'maxlength' => 120 ),
 				'email'         => array( 'label' => 'Email address', 'type' => 'email', 'autocomplete' => 'email', 'required' => true, 'maxlength' => 254 ),
 				'ministry_name' => array( 'label' => 'Church or ministry name', 'type' => 'text', 'required' => true, 'maxlength' => 160 ),
-				'address'       => array( 'label' => 'Church or ministry address (optional)', 'type' => 'text', 'autocomplete' => 'street-address', 'required' => false, 'maxlength' => 240 ),
+				'address'       => array( 'label' => 'Church or ministry address (optional)', 'type' => 'text', 'autocomplete' => 'street-address', 'required' => false, 'maxlength' => 240, 'columns' => 2 ),
 				'phone'         => array( 'label' => 'Phone number (optional)', 'type' => 'tel', 'autocomplete' => 'tel', 'required' => false, 'maxlength' => 40 ),
 				'desired_dates' => array( 'label' => 'Desired engagement dates', 'type' => 'textarea', 'required' => true, 'maxlength' => 1000, 'rows' => 3, 'help' => 'Share your preferred date or dates and any timing details.' ),
 			),
