@@ -39,15 +39,15 @@ function wommi_register_teachings() {
 
 	register_taxonomy( 'teaching_category', 'teaching', array(
 		'labels'            => array(
-			'name'          => __( 'Teaching Categories', 'wommi' ),
-			'singular_name' => __( 'Teaching Category', 'wommi' ),
-			'search_items'  => __( 'Search Teaching Categories', 'wommi' ),
-			'all_items'     => __( 'All Teaching Categories', 'wommi' ),
-			'edit_item'     => __( 'Edit Teaching Category', 'wommi' ),
-			'update_item'   => __( 'Update Teaching Category', 'wommi' ),
-			'add_new_item'  => __( 'Add New Teaching Category', 'wommi' ),
-			'new_item_name' => __( 'New Teaching Category Name', 'wommi' ),
-			'menu_name'     => __( 'Categories', 'wommi' ),
+			'name'          => __( 'Topics', 'wommi' ),
+			'singular_name' => __( 'Topic', 'wommi' ),
+			'search_items'  => __( 'Search Topics', 'wommi' ),
+			'all_items'     => __( 'All Topics', 'wommi' ),
+			'edit_item'     => __( 'Edit Topic', 'wommi' ),
+			'update_item'   => __( 'Update Topic', 'wommi' ),
+			'add_new_item'  => __( 'Add New Topic', 'wommi' ),
+			'new_item_name' => __( 'New Topic Name', 'wommi' ),
+			'menu_name'     => __( 'Topics', 'wommi' ),
 		),
 		'public'            => true,
 		'hierarchical'      => true,
@@ -110,6 +110,29 @@ function wommi_is_video_url( $url ) {
 	return (bool) preg_match( '/(^|\.)(youtube\.com|youtu\.be|vimeo\.com)$/i', $host );
 }
 
+/** Replace the default "Archives: Teachings" title with the ministry heading. */
+function wommi_teaching_archive_title( $title ) {
+	if ( is_post_type_archive( 'teaching' ) ) {
+		return __( 'Teachings from Our Pastor', 'wommi' );
+	}
+	if ( is_tax( array( 'teaching_category', 'teaching_tag' ) ) ) {
+		$term = get_queried_object();
+		if ( $term instanceof WP_Term ) {
+			return $term->name;
+		}
+	}
+	return $title;
+}
+add_filter( 'get_the_archive_title', 'wommi_teaching_archive_title' );
+
+function wommi_teaching_document_title( $parts ) {
+	if ( is_post_type_archive( 'teaching' ) ) {
+		$parts['title'] = __( 'Teachings from Our Pastor', 'wommi' );
+	}
+	return $parts;
+}
+add_filter( 'document_title_parts', 'wommi_teaching_document_title' );
+
 /** Store custom teaching fields. */
 function wommi_add_teaching_meta_box() {
 	add_meta_box( 'wommi_teaching_details', __( 'Teaching details', 'wommi' ), 'wommi_teaching_meta_box', 'teaching', 'normal', 'high' );
@@ -119,6 +142,7 @@ add_action( 'add_meta_boxes_teaching', 'wommi_add_teaching_meta_box' );
 function wommi_teaching_meta_box( $post ) {
 	wp_nonce_field( 'wommi_teaching_save', 'wommi_teaching_nonce' );
 	$date      = get_post_meta( $post->ID, '_wommi_teaching_date', true );
+	$featured  = get_post_meta( $post->ID, '_wommi_teaching_featured', true );
 	$audio_id  = (int) get_post_meta( $post->ID, '_wommi_teaching_audio_id', true );
 	$video_id  = (int) get_post_meta( $post->ID, '_wommi_teaching_video_id', true );
 	$video_url = get_post_meta( $post->ID, '_wommi_teaching_video_url', true );
@@ -128,6 +152,10 @@ function wommi_teaching_meta_box( $post ) {
 			<label for="wommi_teaching_date"><strong><?php esc_html_e( 'Date of teaching', 'wommi' ); ?></strong></label><br>
 			<input type="date" id="wommi_teaching_date" name="wommi_teaching_date" value="<?php echo esc_attr( $date ); ?>">
 			<span class="description"><?php esc_html_e( 'Shown on the teaching page. Leave blank to use the publish date.', 'wommi' ); ?></span>
+		</p>
+		<p>
+			<label><input type="checkbox" name="wommi_teaching_featured" value="1"<?php checked( '1', $featured ); ?>> <strong><?php esc_html_e( 'Feature this teaching', 'wommi' ); ?></strong></label><br>
+			<span class="description"><?php esc_html_e( 'Featured teachings appear in the sidebar under Featured Teachings.', 'wommi' ); ?></span>
 		</p>
 		<div class="wommi-media-field" data-type="audio">
 			<p><strong><?php esc_html_e( 'Audio file', 'wommi' ); ?></strong></p>
@@ -210,6 +238,12 @@ function wommi_save_teaching_meta( $post_id ) {
 	} else {
 		delete_post_meta( $post_id, '_wommi_teaching_video_url' );
 	}
+
+	if ( isset( $_POST['wommi_teaching_featured'] ) ) {
+		update_post_meta( $post_id, '_wommi_teaching_featured', '1' );
+	} else {
+		delete_post_meta( $post_id, '_wommi_teaching_featured' );
+	}
 }
 add_action( 'save_post_teaching', 'wommi_save_teaching_meta' );
 
@@ -236,10 +270,11 @@ function wommi_teaching_columns( $columns ) {
 	foreach ( $columns as $key => $label ) {
 		$new[ $key ] = $label;
 		if ( 'title' === $key ) {
-			$new['teaching_photo'] = __( 'Photo', 'wommi' );
-			$new['teaching_date']  = __( 'Teaching date', 'wommi' );
-			$new['teaching_audio'] = __( 'Audio', 'wommi' );
-			$new['teaching_video'] = __( 'Video', 'wommi' );
+			$new['teaching_photo']    = __( 'Photo', 'wommi' );
+			$new['teaching_date']     = __( 'Teaching date', 'wommi' );
+			$new['teaching_featured'] = __( 'Featured', 'wommi' );
+			$new['teaching_audio']    = __( 'Audio', 'wommi' );
+			$new['teaching_video']    = __( 'Video', 'wommi' );
 		}
 	}
 	return $new;
@@ -253,6 +288,9 @@ function wommi_teaching_column_content( $column, $post_id ) {
 			break;
 		case 'teaching_date':
 			echo esc_html( wommi_teaching_date( $post_id ) ?: '&mdash;' );
+			break;
+		case 'teaching_featured':
+			echo '1' === get_post_meta( $post_id, '_wommi_teaching_featured', true ) ? esc_html__( 'Featured', 'wommi' ) : '&mdash;';
 			break;
 		case 'teaching_audio':
 			$audio_id = (int) get_post_meta( $post_id, '_wommi_teaching_audio_id', true );
