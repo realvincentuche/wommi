@@ -31,9 +31,9 @@ function wommi_handle_gift_notice() {
 
 	$recipients = wommi_giving_recipients();
 	$purposes   = wommi_giving_purposes();
-	$valid_amount = strlen( $amount ) <= 40
-		&& preg_match( '/^(?:[A-Z]{3}\s*\d+(?:\.\d{1,2})?|\d+(?:\.\d{1,2})?\s*[A-Z]{3})$/i', $amount )
-		&& (float) preg_replace( '/[^\d.]/', '', $amount ) > 0;
+	$valid_amount = strlen( $amount ) <= 12
+		&& preg_match( '/^\d+(?:\.\d{1,2})?$/', $amount )
+		&& (float) $amount > 0;
 	$valid_recipient = isset( $recipients[ $recipient ] ) && ! empty( $recipients[ $recipient ]['account'] );
 	$valid_donor      = $anonymous || ( '' !== $name && strlen( $name ) <= 120 && is_email( $email ) && strlen( $email ) <= 254 && strlen( $phone ) <= 40 && strlen( $address ) <= 240 );
 	$status           = 'invalid';
@@ -45,7 +45,7 @@ function wommi_handle_gift_notice() {
 			'A donor reports sending a bank transfer.',
 			'Recipient: ' . $recipients[ $recipient ]['label'],
 			'Purpose: ' . $purposes[ $purpose ][0],
-			'Amount reported: ' . $amount,
+			'Amount reported: $' . number_format( (float) $amount, 2, '.', ',' ),
 		);
 
 		if ( $anonymous ) {

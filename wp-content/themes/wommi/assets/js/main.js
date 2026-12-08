@@ -529,11 +529,33 @@ if (backToTop && siteTop) {
 	});
 }
 
-document.querySelectorAll('[data-gift-notice]').forEach((form) => {
-	const choices = [...form.querySelectorAll('input[name="anonymous"]')];
-	const donorFields = form.querySelector('[data-gift-donor-fields]');
-	if (!choices.length || !donorFields) return;
+document.querySelectorAll('[data-giving-flow]').forEach((flow) => {
+	const form = flow.querySelector('[data-giving-form]');
+	const recipientChoices = [...flow.querySelectorAll('input[name="recipient"]')];
+	const optionsPanel = flow.querySelector('[data-giving-options]');
+	const paymentPanel = flow.querySelector('[data-giving-payment]');
+	const purpose = form?.querySelector('select[name="purpose"]');
+	const amount = form?.querySelector('input[name="amount"]');
+	const donorFields = form?.querySelector('[data-gift-donor-fields]');
+	if (!form || !recipientChoices.length || !optionsPanel || !paymentPanel || !purpose || !amount || !donorFields) return;
 
+	const checkedRecipient = () => form.querySelector('input[name="recipient"]:checked');
+	const hidePaymentDetails = () => {
+		paymentPanel.hidden = true;
+		paymentPanel.querySelectorAll('[data-payment-details-for]').forEach((details) => { details.hidden = true; });
+	};
+	const updateSummary = () => {
+		const selected = checkedRecipient();
+		const selectedCard = selected?.closest('[data-recipient-label]');
+		const amountNumber = Number(amount.value);
+		flow.querySelector('[data-selected-recipient]').textContent = selectedCard?.dataset.recipientLabel || '';
+		flow.querySelector('[data-transfer-recipient]').textContent = selectedCard?.dataset.recipientLabel || '';
+		flow.querySelector('[data-transfer-purpose]').textContent = purpose.selectedOptions[0]?.textContent.trim() || '';
+		flow.querySelector('[data-transfer-amount]').textContent = amountNumber > 0 ? `$${amountNumber.toFixed(2)}` : '';
+		paymentPanel.querySelectorAll('[data-payment-details-for]').forEach((details) => {
+			details.hidden = details.dataset.paymentDetailsFor !== selected?.value;
+		});
+	};
 	const updateDonorFields = () => {
 		const anonymous = form.querySelector('input[name="anonymous"]:checked')?.value === '1';
 		donorFields.hidden = anonymous;
@@ -542,7 +564,50 @@ document.querySelectorAll('[data-gift-notice]').forEach((form) => {
 			input.required = !anonymous && ['donor_name', 'donor_email'].includes(input.name);
 		});
 	};
+	const updateRecipient = () => {
+		optionsPanel.hidden = !checkedRecipient();
+		hidePaymentDetails();
+		updateSummary();
+	};
+	const showPaymentDetails = () => {
+		const selected = checkedRecipient();
+		if (!selected) {
+			recipientChoices[0].reportValidity();
+			return;
+		}
+		if (!amount.reportValidity()) return;
+		const requiredDonorField = [...donorFields.querySelectorAll('input[required]')].find((input) => !input.reportValidity());
+		if (requiredDonorField) return;
+		updateSummary();
+		paymentPanel.hidden = false;
+		paymentPanel.querySelector('h2')?.focus({preventScroll: true});
+		paymentPanel.scrollIntoView({behavior: motionPreference.matches ? 'instant' : 'smooth', block: 'start'});
+	};
 
-	choices.forEach((choice) => choice.addEventListener('change', updateDonorFields));
+	recipientChoices.forEach((choice) => choice.addEventListener('change', updateRecipient));
+	form.querySelector('[data-show-payment]')?.addEventListener('click', () => showPaymentDetails());
+	form.querySelectorAll('input[name="anonymous"]').forEach((choice) => {
+		choice.addEventListener('change', () => {
+			updateDonorFields();
+			hidePaymentDetails();
+		});
+	});
+	purpose.addEventListener('change', hidePaymentDetails);
+	amount.addEventListener('input', () => {
+		flow.querySelectorAll('[data-amount-preset]').forEach((button) => {
+			button.setAttribute('aria-pressed', String(Number(button.dataset.amountPreset) === Number(amount.value)));
+		});
+		hidePaymentDetails();
+		updateSummary();
+	});
+	flow.querySelectorAll('[data-amount-preset]').forEach((button) => {
+		button.addEventListener('click', () => {
+			amount.value = button.dataset.amountPreset;
+			amount.dispatchEvent(new Event('input', {bubbles: true}));
+		});
+	});
+	donorFields.querySelectorAll('input').forEach((input) => input.addEventListener('input', hidePaymentDetails));
+
 	updateDonorFields();
+	updateRecipient();
 });
