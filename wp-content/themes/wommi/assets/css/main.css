@@ -303,6 +303,28 @@ html:not(.js) .site-nav .menu-item-has-children:not(:hover):not(:focus-within) >
 .detail-card p, .reading-panel p:not(.kicker) { margin: 12px 0 0; }
 .detail-card .pill, .detail-card .text-link, .reading-panel .pill { margin-top: 16px; }
 .detail-card .scripture { font-weight: 700; color: #346757; }
+.giving-flow { display: grid; gap: 22px; max-width: 900px; margin-inline: auto; }
+.giving-form fieldset { margin: 0; padding: clamp(18px, 2.8vw, 32px); border: 1px solid var(--border); border-radius: 10px; background: var(--cream); }
+.giving-form legend, .giving-purpose-form label { padding: 0 5px; color: var(--deep); font-family: var(--heading); font-weight: 700; }
+.giving-recipient-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.giving-recipient-option { display: flex; align-items: flex-start; gap: 12px; min-height: 90px; padding: 17px; border: 1px solid var(--border); border-radius: 8px; background: #fff; cursor: pointer; }
+.giving-recipient-option:focus-within { outline: 2px solid var(--green); outline-offset: 2px; }
+.giving-recipient-option input { flex: 0 0 auto; width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--green); }
+.giving-recipient-option strong, .giving-recipient-option small { display: block; }
+.giving-recipient-option small { margin-top: 5px; color: var(--muted); font-size: .85rem; }
+.giving-form__actions { margin: 20px 0 0; }
+.giving-form .pill, .giving-purpose-form .pill { font-family: inherit; cursor: pointer; }
+.giving-recipient-summary .text-link { margin-top: 16px; }
+.giving-purpose-form { padding: clamp(18px, 2.8vw, 32px); border: 1px solid var(--border); border-radius: 10px; background: var(--cream); }
+.giving-purpose-form label { display: block; margin-bottom: 8px; }
+.giving-purpose-form select { width: 100%; min-height: 48px; padding: 10px 12px; color: var(--ink); border: 1px solid #799d90; border-radius: 5px; font: inherit; background: #fff; }
+.giving-purpose-form__hint { margin: 10px 0 0; color: var(--muted); font-size: .88rem; }
+.giving-transfer-details { max-width: none; }
+.giving-bank-details { display: grid; margin: 20px 0 0; border-top: 1px solid var(--border); }
+.giving-bank-details div { display: grid; grid-template-columns: minmax(140px, .7fr) 1.3fr; gap: 18px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.giving-bank-details dt { color: var(--deep); font-weight: 700; }
+.giving-bank-details dd { margin: 0; overflow-wrap: anywhere; }
+.giving-details-pending { padding: 15px; border: 1px solid var(--border); border-radius: 7px; background: #fff; }
 .inner-founder, .visit-details { margin-top: 35px; }
 .inner-founder h2 { margin-bottom: 14px; }
 .inner-visit address { margin: 16px 0; }
@@ -566,5 +588,7 @@ html:not(.js) .site-nav .menu-item-has-children:not(:hover):not(:focus-within) >
 	.post-navigation .nav-next { text-align: left; }
 	.project-navigation .project-nav-card--next { justify-content: flex-start; flex-direction: row-reverse; }
 	.project-join-form__grid { grid-template-columns: 1fr; }
+	.giving-recipient-grid { grid-template-columns: 1fr; }
+	.giving-bank-details div { grid-template-columns: 1fr; gap: 3px; }
 }
 @media print { .reveal-pending { opacity: 1; } }

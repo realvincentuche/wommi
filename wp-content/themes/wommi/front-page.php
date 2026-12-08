@@ -128,12 +128,12 @@ $slides = array(
 		<div class="wrap">
 			<div class="section-head section-head--center"><?php wommi_kicker( 'Ways to Give' ); ?><h2>Your Gift Can Change Lives</h2><p>Support the work of the ministry and help carry the Gospel of Grace to the nations.</p></div>
 			<div class="tile-grid">
-				<?php foreach ( array( 'seed' => 'sow-a-seed', 'give' => 'kingdom-expansion', 'invite' => '' ) as $key => $anchor ) : ?>
+				<?php foreach ( array( 'seed' => 'give', 'give' => 'give', 'invite' => 'invite' ) as $key => $target ) : ?>
 					<article class="tile">
 						<img src="<?php echo esc_url( wommi_image( $engagements[ $key ][3] ) ); ?>" alt="" width="500" height="300" loading="lazy">
 						<div class="tile__body">
 							<h3><?php echo esc_html( $engagements[ $key ][0] ); ?></h3><p><?php echo esc_html( $engagements[ $key ][1] ); ?></p>
-							<?php wommi_button( $engagements[ $key ][2], wommi_page_url( 'invite' === $key ? 'invite' : 'give', $anchor ), 'outline' ); ?>
+							<?php wommi_button( $engagements[ $key ][2], wommi_page_url( $target ), 'outline' ); ?>
 						</div>
 					</article>
 				<?php endforeach; ?>

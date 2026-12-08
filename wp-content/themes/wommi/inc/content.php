@@ -43,6 +43,25 @@ function wommi_engagements() {
 	);
 }
 
+function wommi_giving_recipients() {
+	return array(
+		'church' => array(
+			'label'   => 'Word of Mouth Church International',
+			'account' => null,
+		),
+		'ministries' => array(
+			'label'   => 'Odinaka Agummadu Ministries',
+			'account' => array(
+				'bank'           => 'Woodforest National Bank',
+				'bank_address'   => '4250 Phillips Hwy, Jacksonville, Florida 32207',
+				'account_number' => '8257129935',
+				'routing_number' => '314972853',
+				'swift'          => 'WONAUS44 or WONAUS44XXX',
+			),
+		),
+	);
+}
+
 function wommi_projects() {
 	return array(
 		'wisdom' => array( 'Wisdom Project', 'Apply God’s wisdom to family, business, finances, mind, and body.' ),

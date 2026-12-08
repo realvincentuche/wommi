@@ -43,7 +43,7 @@ $forms = array(
 			<div class="section-head"><h2>Ways to Engage</h2><p>However the Lord leads you, there’s a place for you here.</p></div>
 			<div class="tile-grid">
 				<?php foreach ( array( 'archives' => 'archives', 'prayer' => 'prayer-request', 'partner' => 'partner', 'seed' => 'give', 'give' => 'give', 'invite' => 'invite' ) as $key => $target ) : ?>
-					<article class="tile"><img src="<?php echo esc_url( wommi_image( $engagements[ $key ][3] ) ); ?>" alt="" width="500" height="300" loading="lazy"><div class="tile__body"><h2><?php echo esc_html( $engagements[ $key ][0] ); ?></h2><p><?php echo esc_html( $engagements[ $key ][1] ); ?></p><?php wommi_button( $engagements[ $key ][2], wommi_page_url( $target, 'seed' === $key ? 'sow-a-seed' : ( 'give' === $key ? 'kingdom-expansion' : '' ) ), 'outline' ); ?></div></article>
+					<article class="tile"><img src="<?php echo esc_url( wommi_image( $engagements[ $key ][3] ) ); ?>" alt="" width="500" height="300" loading="lazy"><div class="tile__body"><h2><?php echo esc_html( $engagements[ $key ][0] ); ?></h2><p><?php echo esc_html( $engagements[ $key ][1] ); ?></p><?php wommi_button( $engagements[ $key ][2], wommi_page_url( $target ), 'outline' ); ?></div></article>
 				<?php endforeach; ?>
 			</div>
 			<?php break;
@@ -120,15 +120,95 @@ $forms = array(
 			</section>
 			<?php break;
 		case 'give': ?>
-			<div class="section-head"><?php wommi_kicker( 'Ways to Give' ); ?><h2>Support the Work of the Ministry</h2></div>
-			<div class="split">
-				<?php foreach ( array( 'seed' => array( 'sow-a-seed', 'seed_url' ), 'give' => array( 'kingdom-expansion', 'giving_url' ) ) as $key => $giving ) : ?>
-					<section id="<?php echo esc_attr( $giving[0] ); ?>" class="detail-card"><h2><?php echo esc_html( $engagements[ $key ][0] ); ?></h2><p><?php echo esc_html( $engagements[ $key ][1] ); ?></p>
-						<?php if ( wommi_external_url( $giving[1] ) ) : ?>
-							<?php wommi_button( 'Give Online', wommi_external_url( $giving[1] ) ); ?>
-						<?php else : ?><p>Online giving is coming soon. Speak to the church team about ways to give.</p><?php wommi_button( 'Contact Us', wommi_page_url( 'contact' ), 'outline' ); ?><?php endif; ?>
+			<?php
+			$giving_recipients = wommi_giving_recipients();
+			$recipient_value   = wp_unslash( $_GET['recipient'] ?? '' );
+			$recipient         = is_string( $recipient_value ) ? sanitize_key( $recipient_value ) : '';
+			$recipient         = isset( $giving_recipients[ $recipient ] ) ? $recipient : '';
+			$purpose_value     = wp_unslash( $_GET['purpose'] ?? '' );
+			$purpose           = is_string( $purpose_value ) ? sanitize_key( $purpose_value ) : '';
+			$giving_purposes    = array(
+				'general' => array( 'General support', 'Support the ongoing work of the selected recipient.' ),
+				'seed'    => array( $engagements['seed'][0], $engagements['seed'][1] ),
+				'kingdom' => array( 'Kingdom Expansion', $engagements['give'][1] ),
+			);
+			$vision_projects    = wommi_project_details();
+			foreach ( $vision_projects as $project_slug => $project ) {
+				$giving_purposes[ 'project-' . $project_slug ] = array( $project['title'], $project['excerpt'] );
+			}
+			$purpose = isset( $giving_purposes[ $purpose ] ) ? $purpose : ( '' !== $recipient ? 'general' : '' );
+			?>
+			<div class="section-head">
+				<?php wommi_kicker( 'Ways to Give' ); ?>
+				<h2>Choose where your gift goes</h2>
+				<p>First select a recipient. The same giving purposes are available for either recipient.</p>
+			</div>
+			<div class="giving-flow">
+				<?php if ( '' === $recipient ) : ?>
+					<form class="giving-form" method="get" action="<?php echo esc_url( wommi_page_url( 'give' ) ); ?>">
+						<fieldset>
+							<legend>1. Choose a recipient</legend>
+							<div class="giving-recipient-grid">
+								<?php foreach ( $giving_recipients as $recipient_key => $giving_recipient ) : ?>
+									<label class="giving-recipient-option">
+										<input type="radio" name="recipient" value="<?php echo esc_attr( $recipient_key ); ?>" required>
+										<span><strong><?php echo esc_html( $giving_recipient['label'] ); ?></strong><small>Choose this recipient for your gift.</small></span>
+									</label>
+								<?php endforeach; ?>
+							</div>
+						</fieldset>
+						<p class="giving-form__actions"><button class="pill pill--gold" type="submit"><span>Continue to giving options</span><span class="pill__icon"><?php wommi_icon( 'arrow' ); ?></span></button></p>
+					</form>
+				<?php else : ?>
+					<section class="reading-panel giving-recipient-summary" aria-labelledby="giving-recipient-title">
+						<?php wommi_kicker( 'Selected recipient' ); ?>
+						<h2 id="giving-recipient-title"><?php echo esc_html( $giving_recipients[ $recipient ]['label'] ); ?></h2>
+						<p>Choose a giving purpose below, or keep General support selected for an undesignated gift. These options are available for either recipient.</p>
+						<a class="text-link" href="<?php echo esc_url( wommi_page_url( 'give' ) ); ?>">Change recipient <?php wommi_icon( 'arrow' ); ?></a>
 					</section>
-				<?php endforeach; ?>
+					<form class="giving-purpose-form" method="get" action="<?php echo esc_url( wommi_page_url( 'give' ) ); ?>">
+						<input type="hidden" name="recipient" value="<?php echo esc_attr( $recipient ); ?>">
+						<label for="giving-purpose">2. Choose a giving purpose (optional)</label>
+						<select id="giving-purpose" name="purpose" required>
+							<optgroup label="Shared giving options">
+								<option value="general" <?php selected( $purpose, 'general' ); ?>>General support</option>
+								<?php foreach ( array( 'seed', 'kingdom' ) as $purpose_key ) : ?>
+									<option value="<?php echo esc_attr( $purpose_key ); ?>" <?php selected( $purpose, $purpose_key ); ?>><?php echo esc_html( $giving_purposes[ $purpose_key ][0] ); ?></option>
+								<?php endforeach; ?>
+							</optgroup>
+							<optgroup label="Vision Projects">
+								<?php foreach ( $vision_projects as $project_slug => $project ) : ?>
+									<?php $project_purpose = 'project-' . $project_slug; ?>
+									<option value="<?php echo esc_attr( $project_purpose ); ?>" <?php selected( $purpose, $project_purpose ); ?>><?php echo esc_html( $project['title'] ); ?></option>
+								<?php endforeach; ?>
+							</optgroup>
+						</select>
+						<p class="giving-purpose-form__hint">For project-specific gifts, choose the project name. Include your selected purpose in the bank transfer reference.</p>
+						<p class="giving-form__actions"><button class="pill pill--gold" type="submit"><span>Update transfer details</span><span class="pill__icon"><?php wommi_icon( 'arrow' ); ?></span></button></p>
+					</form>
+
+					<?php if ( '' !== $purpose ) : ?>
+						<section class="detail-card giving-transfer-details" aria-labelledby="giving-transfer-title">
+							<?php wommi_kicker( 'Bank transfer' ); ?>
+							<h2 id="giving-transfer-title">Transfer to <?php echo esc_html( $giving_recipients[ $recipient ]['label'] ); ?></h2>
+							<p><strong>Giving purpose:</strong> <?php echo esc_html( $giving_purposes[ $purpose ][0] ); ?></p>
+							<p><?php echo esc_html( $giving_purposes[ $purpose ][1] ); ?></p>
+							<p>Choose your gift amount in your bank or transfer app. Include the selected purpose in the transfer reference<?php echo 0 === strpos( $purpose, 'project-' ) ? ' so it can be directed to the project.' : '.'; ?></p>
+							<?php if ( ! empty( $giving_recipients[ $recipient ]['account'] ) ) : ?>
+								<dl class="giving-bank-details">
+									<div><dt>Bank</dt><dd><?php echo esc_html( $giving_recipients[ $recipient ]['account']['bank'] ); ?></dd></div>
+									<div><dt>Bank address</dt><dd><?php echo esc_html( $giving_recipients[ $recipient ]['account']['bank_address'] ); ?></dd></div>
+									<div><dt>For</dt><dd><?php echo esc_html( $giving_recipients[ $recipient ]['label'] ); ?></dd></div>
+									<div><dt>Account number</dt><dd><?php echo esc_html( $giving_recipients[ $recipient ]['account']['account_number'] ); ?></dd></div>
+									<div><dt>Routing number</dt><dd><?php echo esc_html( $giving_recipients[ $recipient ]['account']['routing_number'] ); ?></dd></div>
+									<div><dt>SWIFT/BIC</dt><dd><?php echo esc_html( $giving_recipients[ $recipient ]['account']['swift'] ); ?></dd></div>
+								</dl>
+							<?php else : ?>
+								<p class="giving-details-pending" role="status">Payment details for Word of Mouth Church International are not available yet. Please contact <a href="mailto:info@wommi.org">info@wommi.org</a> for giving instructions. Do not use the Odinaka Agummadu Ministries account for this recipient.</p>
+							<?php endif; ?>
+						</section>
+					<?php endif; ?>
+				<?php endif; ?>
 			</div>
 			<?php break;
 		case 'join-vision-project':
