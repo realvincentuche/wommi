@@ -42,7 +42,7 @@ if ( is_404() ) {
 	$photo = 'study';
 } elseif ( $page instanceof WP_Post ) {
 	$title = get_the_title( $page );
-	$show_home = ! is_singular( 'teaching' );
+	$show_home = ! is_singular( array( 'teaching', 'vision_project' ) );
 	$photos = array(
 		'about'           => 'community',
 		'ministry'        => 'partner',

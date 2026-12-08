@@ -474,6 +474,17 @@ html:not(.js) .site-nav .menu-item-has-children:not(:hover):not(:focus-within) >
 .teaching-card h2 a:hover { text-decoration: underline; }
 .teaching-card__excerpt { margin: 0; color: var(--muted); font-size: .93rem; }
 .teaching-card .text-link { margin-top: auto; padding-top: 6px; }
+.project-card { display: flex; flex-direction: column; overflow: hidden; background: #fff; border: 1px solid var(--border); border-radius: 10px; }
+.project-card__media { position: relative; display: block; aspect-ratio: 1.6; overflow: hidden; background: #183e37; }
+.project-card__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, #071c1940, transparent 55%); pointer-events: none; }
+.project-card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform .32s; }
+.project-card:hover .project-card__media img { transform: scale(1.045); }
+.project-card__body { display: flex; flex: 1; flex-direction: column; gap: 9px; padding: clamp(16px, 2vw, 24px); }
+.project-card h2 { margin: 0; font-size: clamp(1.15rem, 1.7vw, 1.42rem); line-height: 1.22; }
+.project-card h2 a { color: inherit; text-decoration: none; }
+.project-card h2 a:hover { text-decoration: underline; }
+.project-card__excerpt { margin: 0; color: var(--muted); font-size: .93rem; }
+.project-card .text-link { margin-top: auto; padding-top: 6px; }
 .teaching-empty .pill { margin-top: 18px; }
 .nav-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: clamp(34px, 4.4vw, 54px); }
 .nav-links .page-numbers { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 44px; padding-inline: 14px; border: 1px solid var(--border); border-radius: 999px; background: #fff; color: var(--deep); font-size: .9rem; font-weight: 700; text-decoration: none; }
@@ -488,6 +499,8 @@ html:not(.js) .site-nav .menu-item-has-children:not(:hover):not(:focus-within) >
 .teaching-media__item h2 { display: flex; align-items: center; gap: .45em; margin: 0 0 14px; color: #346757; font-size: .88rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
 .teaching-media__item audio, .teaching-media__item video { display: block; width: 100%; border-radius: 6px; }
 .teaching-media__link { margin: 13px 0 0; }
+.project-media { margin-bottom: clamp(26px, 3.6vw, 42px); }
+.project-media__image { display: block; width: 100%; border-radius: 8px; border: 1px solid var(--border); }
 .teaching-embed { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 6px; background: var(--deep); }
 .teaching-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .teaching-embed + .teaching-media__video { margin-top: 14px; }

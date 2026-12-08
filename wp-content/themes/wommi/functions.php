@@ -4,6 +4,7 @@ defined( 'ABSPATH' ) || exit;
 
 require_once get_template_directory() . '/inc/content.php';
 require_once get_template_directory() . '/inc/teachings.php';
+require_once get_template_directory() . '/inc/projects.php';
 
 function wommi_setup() {
 	add_theme_support( 'title-tag' );
@@ -46,10 +47,13 @@ function wommi_menu_fallback( $args = array() ) {
 	echo '<ul class="menu">';
 	foreach ( $items as $slug => $label ) {
 		$is_teachings = 'teachings' === $slug;
-		$page         = $is_teachings ? null : get_page_by_path( $slug );
-		$url          = $is_teachings ? get_post_type_archive_link( 'teaching' ) : wommi_page_url( $slug );
+		$is_projects  = 'vision-projects' === $slug;
+		$page         = $is_teachings || $is_projects ? null : get_page_by_path( $slug );
+		$url          = $is_teachings ? get_post_type_archive_link( 'teaching' ) : ( $is_projects ? get_post_type_archive_link( 'vision_project' ) : wommi_page_url( $slug ) );
 		if ( $is_teachings ) {
 			$current = is_post_type_archive( 'teaching' ) || is_singular( 'teaching' ) || is_tax( array( 'teaching_category', 'teaching_tag' ) );
+		} elseif ( $is_projects ) {
+			$current = is_post_type_archive( 'vision_project' ) || is_singular( 'vision_project' );
 		} else {
 			$current = 'home' === $slug ? is_front_page() : ( $page && is_page( $page->ID ) );
 		}
