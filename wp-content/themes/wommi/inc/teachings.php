@@ -102,6 +102,36 @@ function wommi_teaching_date( $post_id = 0, $format = '' ) {
 	return $timestamp ? wp_date( $format, $timestamp ) : '';
 }
 
+/** Featured teachings for the archive strip and the home page, newest teaching first. */
+function wommi_featured_teachings( $limit = 8 ) {
+	static $cache = array();
+
+	$limit = (int) $limit;
+	if ( isset( $cache[ $limit ] ) ) {
+		return $cache[ $limit ];
+	}
+
+	$posts = get_posts( array(
+		'post_type'      => 'teaching',
+		'post_status'    => 'publish',
+		'posts_per_page' => -1,
+		'meta_key'       => '_wommi_teaching_featured',
+		'meta_value'     => '1',
+		'no_found_rows'  => true,
+	) );
+
+	usort(
+		$posts,
+		static function ( $a, $b ) {
+			return strcmp( wommi_teaching_date( $b->ID, 'Y-m-d' ), wommi_teaching_date( $a->ID, 'Y-m-d' ) );
+		}
+	);
+
+	$cache[ $limit ] = $limit > 0 ? array_slice( $posts, 0, $limit ) : $posts;
+
+	return $cache[ $limit ];
+}
+
 function wommi_is_video_url( $url ) {
 	$host = wp_parse_url( $url, PHP_URL_HOST );
 	if ( ! $host ) {
@@ -167,7 +197,7 @@ function wommi_teaching_meta_box( $post ) {
 		</p>
 		<p>
 			<label><input type="checkbox" name="wommi_teaching_featured" value="1"<?php checked( '1', $featured ); ?>> <strong><?php esc_html_e( 'Feature this teaching', 'wommi' ); ?></strong></label><br>
-			<span class="description"><?php esc_html_e( 'Featured teachings appear in the sidebar under Featured Teachings.', 'wommi' ); ?></span>
+			<span class="description"><?php esc_html_e( 'Featured teachings appear in the strip on the Teachings page and the home page.', 'wommi' ); ?></span>
 		</p>
 		<div class="wommi-media-field" data-type="audio">
 			<p><strong><?php esc_html_e( 'Audio file', 'wommi' ); ?></strong></p>
@@ -190,7 +220,7 @@ function wommi_teaching_meta_box( $post ) {
 		<p>
 			<label for="wommi_teaching_video_url"><strong><?php esc_html_e( 'Video link (YouTube or Vimeo)', 'wommi' ); ?></strong></label><br>
 			<input type="url" class="widefat" id="wommi_teaching_video_url" name="wommi_teaching_video_url" value="<?php echo esc_attr( $video_url ); ?>" placeholder="https://www.youtube.com/watch?v=...">
-			<span class="description"><?php esc_html_e( 'Use this for long videos. When both are set, the link is shown instead of the uploaded file.', 'wommi' ); ?></span>
+			<span class="description"><?php esc_html_e( 'Use this for long videos. When both are set, both players are shown.', 'wommi' ); ?></span>
 		</p>
 	</div>
 	<?php

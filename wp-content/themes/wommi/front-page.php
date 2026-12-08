@@ -49,6 +49,12 @@ $slides = array(
 		<?php endforeach; ?>
 	</section>
 
+	<?php if ( wommi_featured_teachings() ) : ?>
+		<div class="section wrap home-teachings">
+			<?php get_template_part( 'template-parts/teachings-featured' ); ?>
+		</div>
+	<?php endif; ?>
+
 	<section class="section section--about wrap" id="about">
 		<div class="split split--about">
 			<div class="photo-stack">

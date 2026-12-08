@@ -1,36 +1,18 @@
 <?php
-/** Featured teachings strip above the archive grid. */
+/** Featured teachings strip on the teachings archive and the home page. */
 defined( 'ABSPATH' ) || exit;
 
-if ( ! is_post_type_archive( 'teaching' ) || is_search() ) {
+$on_archive = is_post_type_archive( 'teaching' ) && ! is_search();
+if ( ! $on_archive && ! is_front_page() ) {
 	return;
 }
 
-$featured_query = new WP_Query( array(
-	'post_type'           => 'teaching',
-	'post_status'         => 'publish',
-	'posts_per_page'      => -1,
-	'meta_key'            => '_wommi_teaching_featured',
-	'meta_value'          => '1',
-	'ignore_sticky_posts' => true,
-	'no_found_rows'       => true,
-) );
-
-$featured = $featured_query->posts;
+$featured = wommi_featured_teachings();
 
 if ( ! $featured ) {
-	wp_reset_postdata();
 	return;
 }
 
-usort(
-	$featured,
-	static function ( $a, $b ) {
-		return strcmp( wommi_teaching_date( $b->ID, 'Y-m-d' ), wommi_teaching_date( $a->ID, 'Y-m-d' ) );
-	}
-);
-
-$featured    = array_slice( $featured, 0, 8 );
 $count       = count( $featured );
 $is_carousel = $count >= 5;
 ?>
