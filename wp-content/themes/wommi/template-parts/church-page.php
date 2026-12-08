@@ -12,7 +12,7 @@ $church = wommi_church_details();
 $engagements = wommi_engagements();
 $projects = wommi_projects();
 $forms = array(
-	'prayer-request' => array( 'We Believe in the Power of Prayer', 'Our prayer ministers will stand with you in prayer. You can also ask to speak with a member of the ministry in person.' ),
+	'prayer-request' => array( 'We Believe in the Power of Prayer', 'Our prayer ministers will stand with you in prayer. Share a request or ask a prayer minister to call you.' ),
 	'partner' => array( 'Partner for the Gospel', 'We welcome people who share our vision and want to spread the Gospel and serve their communities.' ),
 	'invite' => array( 'Book a Ministry Engagement', 'Our evangelists are available for praise, preaching, or teaching engagements at your church or ministry.' ),
 	'connect' => array( 'Take Your Next Step', 'If you prayed the prayer for salvation, we would love to support you in your spiritual growth.' ),
@@ -227,11 +227,14 @@ $forms = array(
 		default:
 			if ( isset( $forms[ $slug ] ) ) : ?>
 				<section class="reading-panel"><h2><?php echo esc_html( $forms[ $slug ][0] ); ?></h2><p><?php echo esc_html( $forms[ $slug ][1] ); ?></p>
-					<?php if ( '' === trim( $page->post_content ) ) : ?>
+					<?php if ( ! in_array( $slug, array( 'prayer-request', 'partner', 'invite' ), true ) && '' === trim( $page->post_content ) ) : ?>
 						<p>You can reach the ministry team when you visit the church.</p>
 						<?php wommi_button( 'Plan a Visit', wommi_page_url( 'visit' ) ); ?>
 					<?php endif; ?>
 				</section>
+				<?php if ( in_array( $slug, array( 'prayer-request', 'partner', 'invite' ), true ) ) : ?>
+					<?php get_template_part( 'template-parts/engagement-form', null, array( 'slug' => $slug ) ); ?>
+				<?php endif; ?>
 			<?php endif;
 			break;
 	endswitch; ?>

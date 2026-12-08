@@ -372,6 +372,22 @@ html:not(.js) .site-nav .menu-item-has-children:not(:hover):not(:focus-within) >
 .project-join-form label span { display: block; margin-bottom: 6px; font-size: .85rem; font-weight: 600; color: var(--deep); }
 .project-join-form__actions { margin: 22px 0 0; }
 .project-join-form__actions button { border: 0; cursor: pointer; font: inherit; font-weight: 700; }
+.engagement-form { max-width: 900px; margin: 24px auto 0; }
+.engagement-form h2 { margin-bottom: 12px; }
+.engagement-form__intro { margin-top: 0 !important; }
+.engagement-form__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; margin-top: 22px; }
+.engagement-form__field { display: block; color: var(--deep); font-size: .9rem; font-weight: 700; }
+.engagement-form__field > span { display: block; margin-bottom: 6px; }
+.engagement-form__field strong { color: #a33; }
+.engagement-form__field input, .engagement-form__field textarea { width: 100%; min-height: 46px; padding: 11px; color: var(--ink); border: 1px solid #799d90; border-radius: 5px; font: inherit; font-weight: 400; background: #fff; }
+.engagement-form__field textarea { min-height: 120px; resize: vertical; }
+.engagement-form__field input:focus, .engagement-form__field textarea:focus { outline: 2px solid var(--green); outline-offset: 2px; }
+.engagement-form__field small { display: block; margin-top: 7px; color: var(--muted); font-size: .84rem; font-weight: 400; }
+.engagement-form__field--full { grid-column: 1 / -1; }
+.engagement-form__privacy { color: var(--muted); font-size: .84rem; }
+.engagement-form__honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.engagement-form__actions { margin: 18px 0 0; }
+.engagement-form__actions button { border: 0; cursor: pointer; font: inherit; font-weight: 700; }
 .form-notice { margin-top: 18px; padding: 14px 16px; border-radius: 8px; font-weight: 600; }
 .form-notice--success { background: #e8f5ee; border: 1px solid #88c5a1; color: #154d2e; }
 .form-notice--error { background: #fdecec; border: 1px solid #e5a1a1; color: #7a1c1c; }
@@ -594,6 +610,8 @@ html:not(.js) .site-nav .menu-item-has-children:not(:hover):not(:focus-within) >
 @media (max-width: 1080px) {
 	.teachings-layout { grid-template-columns: minmax(0, 1fr) 280px; gap: 30px; }
 	.project-join-form__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.engagement-form__grid { grid-template-columns: 1fr; }
+	.engagement-form__field--full { grid-column: auto; }
 	.featured-teachings { --featured-visible: 3; }
 }
 @media (max-width: 900px) {
@@ -613,6 +631,7 @@ html:not(.js) .site-nav .menu-item-has-children:not(:hover):not(:focus-within) >
 	.post-navigation .nav-next { text-align: left; }
 	.project-navigation .project-nav-card--next { justify-content: flex-start; flex-direction: row-reverse; }
 	.project-join-form__grid { grid-template-columns: 1fr; }
+	.engagement-form__grid { grid-template-columns: 1fr; }
 	.giving-recipient-grid, .giving-donor-fields { grid-template-columns: 1fr; }
 	.giving-amount-input { max-width: 100%; }
 	.giving-bank-details div { grid-template-columns: 1fr; gap: 3px; }
