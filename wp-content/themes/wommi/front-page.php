@@ -49,12 +49,6 @@ $slides = array(
 		<?php endforeach; ?>
 	</section>
 
-	<?php if ( wommi_featured_teachings() ) : ?>
-		<div class="section wrap home-teachings">
-			<?php get_template_part( 'template-parts/teachings-featured' ); ?>
-		</div>
-	<?php endif; ?>
-
 	<section class="section section--about wrap" id="about">
 		<div class="split split--about">
 			<div class="photo-stack">
@@ -197,14 +191,11 @@ $slides = array(
 		</div>
 	</section>
 
-	<section class="section wrap" id="resources">
-		<div class="section-head section-head--split"><div><?php wommi_kicker( 'Food for Your Soul' ); ?><h2>Explore the Archives</h2></div><div><a class="text-link" href="<?php echo esc_url( wommi_page_url( 'archives' ) ); ?>">View All Resources <?php wommi_icon( 'arrow' ); ?></a></div></div>
-		<div class="tile-grid">
-			<?php foreach ( array( array( 'Messages from Our Pastor', 'community', 'messages' ), array( 'The Reality of You in Christ', 'fellowship', 'devotional' ), array( 'Prayer for Salvation', 'outreach', 'salvation' ) ) as $resource ) : ?>
-				<article class="tile tile--resource"><a href="<?php echo esc_url( wommi_page_url( 'archives', $resource[2] ) ); ?>"><img src="<?php echo esc_url( wommi_image( $resource[1] ) ); ?>" alt="" width="500" height="300" loading="lazy"><h3><?php echo esc_html( $resource[0] ); ?> <?php wommi_icon( 'arrow' ); ?></h3></a></article>
-			<?php endforeach; ?>
-		</div>
-	</section>
+	<?php if ( wommi_featured_teachings() ) : ?>
+		<section class="section wrap home-teachings">
+			<?php get_template_part( 'template-parts/teachings-featured' ); ?>
+		</section>
+	<?php endif; ?>
 
 	<?php get_template_part( 'template-parts/dynamic-content' ); ?>
 </main>
