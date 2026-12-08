@@ -8,6 +8,7 @@ if ( is_front_page() ) {
 
 $title = __( 'Articles', 'wommi' );
 $kicker = '';
+$kicker_url = '';
 $intro = '';
 $show_home = true;
 $photo = 'worship';
@@ -42,7 +43,8 @@ if ( is_404() ) {
 	$photo = 'study';
 } elseif ( $page instanceof WP_Post ) {
 	$title = get_the_title( $page );
-	$show_home = ! is_singular( array( 'teaching', 'vision_project' ) );
+	$project_slug = wommi_current_project_slug();
+	$show_home = ! is_singular( 'teaching' ) && ! is_page( 'vision-projects' ) && ! $project_slug;
 	$photos = array(
 		'about'           => 'community',
 		'ministry'        => 'partner',
@@ -52,19 +54,34 @@ if ( is_404() ) {
 		'give'            => 'outreach',
 		'contact'         => 'fellowship',
 		'prayer-request'  => 'prayer',
-		'partner'         => 'partner',
-		'invite'          => 'worship',
-		'connect'         => 'fellowship',
+		'partner'             => 'partner',
+		'invite'              => 'worship',
+		'connect'             => 'fellowship',
+		'join-vision-project' => 'partner',
 	);
 	$photo = $photos[ $page->post_name ] ?? ( is_page() ? 'worship' : 'study' );
 	if ( ! post_password_required( $page ) ) {
 		$featured_image_id = get_post_thumbnail_id( $page );
 	}
+	if ( is_page( 'vision-projects' ) ) {
+		$title  = __( 'Vision Projects', 'wommi' );
+		$kicker = __( 'Odinaka Agummadu Ministries', 'wommi' );
+		$intro  = __( 'Put God’s Word to work. Explore our outreach, discipleship, and ministry initiatives.', 'wommi' );
+	} elseif ( is_page( 'join-vision-project' ) ) {
+		$kicker = __( 'Odinaka Agummadu Ministries', 'wommi' );
+		$intro  = __( 'Choose a Vision Project and share your details below to get involved.', 'wommi' );
+	} elseif ( $project_slug ) {
+		$project    = wommi_project_details()[ $project_slug ];
+		$kicker     = __( 'All Projects', 'wommi' );
+		$kicker_url = wommi_page_url( 'vision-projects' );
+		$intro      = has_excerpt( $page ) ? get_the_excerpt( $page ) : $project['excerpt'];
+		$photo      = $project['banner_image'];
+	}
 }
 
 $banner = $featured_image_id ? wp_get_attachment_image_src( $featured_image_id, 'full' ) : false;
 if ( ! $banner ) {
-	$path = 'assets/images/banners/' . $photo . '.webp';
+	$path = str_starts_with( $photo, 'projects/' ) ? 'assets/images/' . $photo . '.webp' : 'assets/images/banners/' . $photo . '.webp';
 	$dimensions = wp_getimagesize( get_theme_file_path( $path ) );
 	if ( $dimensions ) {
 		$banner = array( get_theme_file_uri( $path ), $dimensions[0], $dimensions[1] );
@@ -86,7 +103,9 @@ if ( ! $banner ) {
 	<?php endif; ?>
 	<div class="wrap inner-hero__body">
 		<?php if ( $show_home ) : ?><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'wommi' ); ?></a><?php endif; ?>
-		<?php if ( $kicker ) : ?><p class="kicker"><?php wommi_icon( 'cross' ); ?><?php echo esc_html( $kicker ); ?></p><?php endif; ?>
+		<?php if ( $kicker ) : ?>
+			<p class="kicker"><?php wommi_icon( 'cross' ); ?><?php if ( $kicker_url ) : ?><a href="<?php echo esc_url( $kicker_url ); ?>"><?php echo esc_html( $kicker ); ?></a><?php else : ?><?php echo esc_html( $kicker ); ?><?php endif; ?></p>
+		<?php endif; ?>
 		<h1><?php echo esc_html( $title ?: __( 'Untitled', 'wommi' ) ); ?></h1>
 		<?php if ( $intro ) : ?><div class="inner-hero__intro"><?php echo wp_kses_post( $intro ); ?></div><?php endif; ?>
 	</div>

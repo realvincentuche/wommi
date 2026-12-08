@@ -48,12 +48,12 @@ function wommi_menu_fallback( $args = array() ) {
 	foreach ( $items as $slug => $label ) {
 		$is_teachings = 'teachings' === $slug;
 		$is_projects  = 'vision-projects' === $slug;
-		$page         = $is_teachings || $is_projects ? null : get_page_by_path( $slug );
-		$url          = $is_teachings ? get_post_type_archive_link( 'teaching' ) : ( $is_projects ? get_post_type_archive_link( 'vision_project' ) : wommi_page_url( $slug ) );
+		$page         = $is_teachings ? null : get_page_by_path( $slug );
+		$url          = $is_teachings ? get_post_type_archive_link( 'teaching' ) : wommi_page_url( $slug );
 		if ( $is_teachings ) {
 			$current = is_post_type_archive( 'teaching' ) || is_singular( 'teaching' ) || is_tax( array( 'teaching_category', 'teaching_tag' ) );
 		} elseif ( $is_projects ) {
-			$current = is_post_type_archive( 'vision_project' ) || is_singular( 'vision_project' );
+			$current = is_page( 'vision-projects' ) || '' !== wommi_current_project_slug();
 		} else {
 			$current = 'home' === $slug ? is_front_page() : ( $page && is_page( $page->ID ) );
 		}
@@ -118,6 +118,7 @@ function wommi_required_pages() {
 		'partner' => 'Partner With Us',
 		'invite' => 'Invite Us to Minister',
 		'connect' => 'Connect With Us',
+		'join-vision-project' => 'Join a Vision Project',
 	);
 }
 
@@ -153,6 +154,7 @@ function wommi_seed_pages() {
 		update_option( 'show_on_front', 'page' );
 		update_option( 'page_on_front', $ids['home'] );
 	}
+	wommi_seed_project_pages( $ids['vision-projects'] ?? 0 );
 	flush_rewrite_rules();
 }
 add_action( 'after_switch_theme', 'wommi_seed_pages' );

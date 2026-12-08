@@ -152,12 +152,13 @@ $slides = array(
 	<section class="section section--green brush-both" id="projects">
 		<div class="wrap">
 			<div class="section-head section-head--split">
-				<div><?php wommi_kicker( 'Odinaka Agummadu Ministries' ); ?><h2>Explore Our<br>Vision Projects</h2></div>
+				<div><?php wommi_kicker( 'Odinaka Agummadu Ministries' ); ?><h2>Explore Our Vision Projects</h2></div>
 				<div><?php wommi_button( 'View All Projects', wommi_page_url( 'vision-projects' ) ); ?></div>
 			</div>
 			<div class="photo-grid">
-				<?php foreach ( array( 'wisdom' => 'community', 'wow' => 'outreach', 'hope' => 'fellowship' ) as $slug => $photo ) : ?>
-					<?php get_template_part( 'template-parts/photo-card', null, array( 'title' => $projects[ $slug ][0], 'copy' => $projects[ $slug ][1], 'photo' => $photo, 'url' => wommi_page_url( 'vision-projects', $slug ) ) ); ?>
+				<?php foreach ( array( 'wisdom', 'wow', 'hope' ) as $slug ) : ?>
+					<?php $project = wommi_project_details()[ $slug ]; ?>
+					<?php get_template_part( 'template-parts/photo-card', null, array( 'title' => $project['title'], 'copy' => $project['excerpt'], 'photo' => $project['card_image'], 'url' => wommi_project_url( $slug ) ) ); ?>
 				<?php endforeach; ?>
 			</div>
 		</div>

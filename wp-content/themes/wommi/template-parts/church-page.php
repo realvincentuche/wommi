@@ -48,10 +48,16 @@ $forms = array(
 			</div>
 			<?php break;
 		case 'vision-projects': ?>
-			<div class="section-head section-head--split"><div><?php wommi_kicker( 'Odinaka Agummadu Ministries' ); ?><h2>Put God’s Word to Work</h2><p>Seven ways to serve through Odinaka Agummadu Ministries.</p></div><img class="projects-logo" src="<?php echo esc_url( wommi_image( 'oam-logo', 'jpg' ) ); ?>" width="1200" height="372" alt="Odinaka Agummadu Ministries"></div>
-			<div class="detail-grid">
-				<?php foreach ( $projects as $key => $project ) : ?>
-					<section id="<?php echo esc_attr( $key ); ?>" class="detail-card"><h2><?php echo esc_html( $project[0] ); ?></h2><p><?php echo esc_html( $project[1] ); ?></p><a class="text-link" href="<?php echo esc_url( wommi_page_url( 'partner' ) ); ?>">Get Involved <?php wommi_icon( 'arrow' ); ?></a></section>
+			<div class="photo-grid">
+				<?php foreach ( wommi_project_details() as $key => $project ) : ?>
+					<?php
+					get_template_part( 'template-parts/photo-card', null, array(
+						'title' => $project['title'],
+						'copy'  => $project['excerpt'],
+						'photo' => $project['card_image'],
+						'url'   => wommi_project_url( $key ),
+					) );
+					?>
 				<?php endforeach; ?>
 			</div>
 			<?php break;
@@ -124,6 +130,103 @@ $forms = array(
 					</section>
 				<?php endforeach; ?>
 			</div>
+			<?php break;
+		case 'join-vision-project':
+			$all_projects = wommi_project_details();
+			$selected     = sanitize_key( wp_unslash( $_GET['project'] ?? '' ) );
+			$status       = sanitize_key( wp_unslash( $_GET['joined'] ?? '' ) );
+			?>
+			<section class="reading-panel join-project-panel">
+				<?php wommi_kicker( 'Odinaka Agummadu Ministries' ); ?>
+				<h2><?php esc_html_e( 'Join a Vision Project', 'wommi' ); ?></h2>
+				<p><?php esc_html_e( 'Select a Vision Project and complete the form below. Submissions go directly to info@wommi.org.', 'wommi' ); ?></p>
+
+				<?php if ( '1' === $status ) : ?>
+					<p class="form-notice form-notice--success" role="status"><?php esc_html_e( 'Thank you! Your request to join a Vision Project has been sent to info@wommi.org.', 'wommi' ); ?></p>
+				<?php elseif ( 'invalid' === $status ) : ?>
+					<p class="form-notice form-notice--error" role="alert"><?php esc_html_e( 'Please complete all required fields with a valid email address.', 'wommi' ); ?></p>
+				<?php elseif ( 'error' === $status ) : ?>
+					<p class="form-notice form-notice--error" role="alert"><?php esc_html_e( 'We could not send your submission right now. Please try again or email info@wommi.org directly.', 'wommi' ); ?></p>
+				<?php endif; ?>
+
+				<form class="project-join-form" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" method="post">
+					<input type="hidden" name="action" value="wommi_join_project">
+					<?php wp_nonce_field( 'wommi_join_project' ); ?>
+
+					<div class="project-join-form__grid">
+						<label class="project-join-form__full">
+							<span><?php esc_html_e( 'Project', 'wommi' ); ?> *</span>
+							<select name="project" required>
+								<option value=""><?php esc_html_e( 'Select a Vision Project', 'wommi' ); ?></option>
+								<?php foreach ( $all_projects as $project_slug => $project_item ) : ?>
+									<option value="<?php echo esc_attr( $project_slug ); ?>" <?php selected( $selected, $project_slug ); ?>><?php echo esc_html( $project_item['title'] ); ?></option>
+								<?php endforeach; ?>
+							</select>
+						</label>
+
+						<label>
+							<span><?php esc_html_e( 'Name', 'wommi' ); ?> *</span>
+							<input type="text" name="name" required autocomplete="name">
+						</label>
+
+						<label>
+							<span><?php esc_html_e( 'Address', 'wommi' ); ?> *</span>
+							<input type="text" name="address" required autocomplete="street-address">
+						</label>
+
+						<label>
+							<span><?php esc_html_e( 'Profession', 'wommi' ); ?> *</span>
+							<input type="text" name="profession" required>
+						</label>
+
+						<label>
+							<span><?php esc_html_e( 'Age', 'wommi' ); ?> *</span>
+							<input type="number" name="age" min="1" max="120" required>
+						</label>
+
+						<label>
+							<span><?php esc_html_e( 'Dob', 'wommi' ); ?> *</span>
+							<input type="date" name="dob" required>
+						</label>
+
+						<label>
+							<span><?php esc_html_e( 'Pob', 'wommi' ); ?> *</span>
+							<input type="text" name="pob" required placeholder="<?php esc_attr_e( 'Place of birth', 'wommi' ); ?>">
+						</label>
+
+						<label>
+							<span><?php esc_html_e( 'Telephone', 'wommi' ); ?> *</span>
+							<input type="tel" name="telephone" required autocomplete="tel">
+						</label>
+
+						<label>
+							<span><?php esc_html_e( 'Email', 'wommi' ); ?> *</span>
+							<input type="email" name="email" required autocomplete="email">
+						</label>
+
+						<label>
+							<span><?php esc_html_e( 'Sex', 'wommi' ); ?> *</span>
+							<select name="sex" required>
+								<option value=""><?php esc_html_e( 'Select', 'wommi' ); ?></option>
+								<option value="Male"><?php esc_html_e( 'Male', 'wommi' ); ?></option>
+								<option value="Female"><?php esc_html_e( 'Female', 'wommi' ); ?></option>
+							</select>
+						</label>
+
+						<label class="project-join-form__full">
+							<span><?php esc_html_e( 'Reason for joining', 'wommi' ); ?> *</span>
+							<textarea name="reason" rows="4" required></textarea>
+						</label>
+					</div>
+
+					<p class="project-join-form__actions">
+						<button class="pill pill--gold" type="submit">
+							<span><?php esc_html_e( 'Submit Application', 'wommi' ); ?></span>
+							<span class="pill__icon"><?php wommi_icon( 'arrow' ); ?></span>
+						</button>
+					</p>
+				</form>
+			</section>
 			<?php break;
 		default:
 			if ( isset( $forms[ $slug ] ) ) : ?>

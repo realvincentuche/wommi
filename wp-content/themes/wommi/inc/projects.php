@@ -1,65 +1,229 @@
 <?php
-/** Vision projects post type, archive, and helper functions. */
+/** Fixed Vision Projects data, page seeding, and helper functions. */
 defined( 'ABSPATH' ) || exit;
 
-/** Register the vision_project post type. */
-function wommi_register_projects() {
-	$labels = array(
-		'name'               => __( 'Vision Projects', 'wommi' ),
-		'singular_name'      => __( 'Vision Project', 'wommi' ),
-		'add_new'            => __( 'Add Project', 'wommi' ),
-		'add_new_item'       => __( 'Add New Vision Project', 'wommi' ),
-		'edit_item'          => __( 'Edit Vision Project', 'wommi' ),
-		'new_item'           => __( 'New Vision Project', 'wommi' ),
-		'view_item'          => __( 'View Vision Project', 'wommi' ),
-		'search_items'       => __( 'Search Vision Projects', 'wommi' ),
-		'not_found'          => __( 'No vision projects found', 'wommi' ),
-		'not_found_in_trash' => __( 'No vision projects found in Trash', 'wommi' ),
-		'all_items'          => __( 'All Vision Projects', 'wommi' ),
-		'archives'           => __( 'Vision Project Archives', 'wommi' ),
-		'insert_into_item'   => __( 'Insert into vision project', 'wommi' ),
-		'uploaded_to_this_item' => __( 'Uploaded to this vision project', 'wommi' ),
-		'featured_image'     => __( 'Project image', 'wommi' ),
-		'set_featured_image' => __( 'Set project image', 'wommi' ),
-		'filter_items_list'  => __( 'Filter projects list', 'wommi' ),
-		'items_list_navigation' => __( 'Projects list navigation', 'wommi' ),
+/**
+ * Return the seven fixed Vision Projects with elaborated client copy and media slugs.
+ *
+ * @return array<string, array<string, string>>
+ */
+function wommi_project_details() {
+	return array(
+		'wisdom' => array(
+			'title'        => __( 'Wisdom Project', 'wommi' ),
+			'excerpt'      => __( 'Apply God’s wisdom to family, business, finances, mind, and body.', 'wommi' ),
+			'card_image'   => 'projects/wisdom-card',
+			'banner_image' => 'projects/wisdom-banner',
+			'content'      => '<p>The Wisdom Project is for believers who want to understand and apply God’s wisdom in every area of daily life—family, business, home, finances, mind, and body.</p>'
+				. '<h3>Family &amp; Home</h3>'
+				. '<p>We learn how to build Christ-centered households marked by peace, mutual honor, and godly order, letting the Word of God shape how we love and lead at home.</p>'
+				. '<h3>Business &amp; Finances</h3>'
+				. '<p>Through practical biblical teaching and fellowship, participants grow in stewardship, integrity, and Spirit-led decision-making in their work, careers, and enterprises.</p>'
+				. '<h3>Mind &amp; Body</h3>'
+				. '<p>Walking in wisdom includes renewing the mind through Scripture and honoring God with physical and emotional wholeness so we can serve Him fruitfully.</p>',
+		),
+		'wow' => array(
+			'title'        => __( 'W.O.W. Project', 'wommi' ),
+			'excerpt'      => __( 'Serve women, orphans, and widows through spiritual care, food, housing, and education.', 'wommi' ),
+			'card_image'   => 'projects/wow-card',
+			'banner_image' => 'projects/wow-banner',
+			'content'      => '<p>W.O.W. stands for Women, Orphans, and Widows. Yielding to the Holy Spirit, this initiative brings tangible hope and lasting change to vulnerable women, children, and families.</p>'
+				. '<h3>Spiritual Care &amp; Counseling</h3>'
+				. '<p>We walk alongside women and widows with biblical counseling, prayer, and encouragement—reminding every person that they are seen, valued, and equipped by God.</p>'
+				. '<h3>Essential Provision</h3>'
+				. '<p>Through generous partners and seed gifts, the W.O.W. Project helps meet urgent everyday needs including nutritious food, safe housing, and basic social support.</p>'
+				. '<h3>Education &amp; Future Building</h3>'
+				. '<p>We invest in schooling, literacy, and practical support for orphans and children so they can grow in confidence, faith, and opportunity.</p>',
+		),
+		'joseph' => array(
+			'title'        => __( 'Joseph Project', 'wommi' ),
+			'excerpt'      => __( 'Equip men for mentorship, entrepreneurship, fatherhood, and marketplace ministry.', 'wommi' ),
+			'card_image'   => 'projects/joseph-card',
+			'banner_image' => 'projects/joseph-banner',
+			'content'      => '<p>The Joseph Project equips men to step into their God-given calling as faithful husbands, fathers, mentors, builders, and ambassadors of the Gospel in the marketplace.</p>'
+				. '<h3>Mentorship &amp; Fatherhood</h3>'
+				. '<p>Men gather for honest encouragement and accountability around godly manhood, marriage, fatherhood, and raising up the next generation with strength and humility.</p>'
+				. '<h3>Entrepreneurship &amp; Practical Skills</h3>'
+				. '<p>We foster skill acquisition, entrepreneurship development, building and renovation trades, and agricultural and food sustainability initiatives.</p>'
+				. '<h3>Marketplace &amp; Civic Impact</h3>'
+				. '<p>Taking what we have learned from the Word of God into business, leadership, and civic life, men use their gifts to serve communities and create lasting impact.</p>',
+		),
+		'hope' => array(
+			'title'        => __( 'Hope Project', 'wommi' ),
+			'excerpt'      => __( 'Carry hope to the sick, the poor, and the incarcerated through the love of God.', 'wommi' ),
+			'card_image'   => 'projects/hope-card',
+			'banner_image' => 'projects/hope-banner',
+			'content'      => '<p>The Hope Project is about giving of ourselves in love—bringing the comforting presence and hope of Jesus Christ to the sick, the poor, the homeless, and the incarcerated.</p>'
+				. '<h3>Hospital &amp; Care Visitation</h3>'
+				. '<p>Our outreach teams visit patients in hospitals and care homes to pray, listen, and share the healing love of God with those walking through difficult seasons.</p>'
+				. '<h3>Prison &amp; Reentry Outreach</h3>'
+				. '<p>We minister to men and women in correctional facilities with the message of grace, forgiveness, and restoration—reminding them that their future in Christ is not over.</p>'
+				. '<h3>Serving the Poor &amp; Homeless</h3>'
+				. '<p>With compassion and practical care, we meet people in need right where they are, offering dignity, encouragement, and the assurance of God’s love.</p>',
+		),
+		'soul-winning' => array(
+			'title'        => __( 'Soul Winning Project', 'wommi' ),
+			'excerpt'      => __( 'Tell the world about the love of God and invite people into fellowship.', 'wommi' ),
+			'card_image'   => 'projects/soul-winning-card',
+			'banner_image' => 'projects/soul-winning-banner',
+			'content'      => '<p>Soul winning is the core of Word of Mouth Church International. Because souls are dearest to the heart of God, this project expresses His love by going out and sharing the Gospel of Jesus Christ.</p>'
+				. '<h3>Personal Evangelism</h3>'
+				. '<p>Believers are equipped to share the Good News simply, warmly, and boldly—telling people that Jesus has delivered us from darkness into the Kingdom of His love.</p>'
+				. '<h3>Community Outreach &amp; Invitation</h3>'
+				. '<p>Through neighborhood outreach and personal invitations, we welcome people from every background into genuine Christian fellowship and worship.</p>'
+				. '<h3>Discipleship &amp; Follow-Up</h3>'
+				. '<p>Every new believer is supported through prayer, Bible foundation classes, and house fellowship so they grow strong in the reality of Christ in them.</p>',
+		),
+		'pastors-vision' => array(
+			'title'        => __( 'Pastor’s Vision', 'wommi' ),
+			'excerpt'      => __( 'Reach one million souls for the Kingdom and build discipleship centers, schools, and job training for underserved communities.', 'wommi' ),
+			'card_image'   => 'projects/pastors-vision-card',
+			'banner_image' => 'projects/pastors-vision-banner',
+			'content'      => '<p>Pastor’s Vision is the Kingdom expansion mandate given to Evangelist Odinaka Christian Agummadu Sr.—targeting <strong>1,000,000 committed souls</strong> for the Kingdom of God and awakening Christ’s consciousness across the nations.</p>'
+				. '<h3>Discipleship Centers &amp; Food Pantries</h3>'
+				. '<p>We are working to open 50 discipling and fellowship centers alongside Abundant Life food pantries and outreach ministries—serving the homeless, orphans, and underprivileged with food, clothing, toiletries, and the Word of Truth.</p>'
+				. '<h3>Youth &amp; Economic Empowerment</h3>'
+				. '<p>To uplift inner-city youth and families, this vision includes recreation centers, gyms, computer labs, IT training centers, and skill acquisition hubs for job training and entrepreneurship.</p>'
+				. '<h3>Schools &amp; Senior Care</h3>'
+				. '<p>We are building toward daycare centers, pre-schools, junior and senior high schools with Bible-based instruction, and supportive senior citizen housing—taking the Gospel to every generation.</p>',
+		),
+		'rope' => array(
+			'title'        => __( 'R.O.P.E. Project', 'wommi' ),
+			'excerpt'      => __( 'A Rite of Passage Experience that takes teenagers and young men across the Atlantic to encounter the wider world.', 'wommi' ),
+			'card_image'   => 'projects/rope-card',
+			'banner_image' => 'projects/rope-banner',
+			'content'      => '<p>R.O.P.E. stands for the Rite of Passage Experience. At its core, this project takes teenagers, young men, and youth across the Atlantic to encounter the cultures, heritage, and values that shape our world.</p>'
+				. '<h3>Cross-Atlantic Cultural Immersion</h3>'
+				. '<p>By stepping outside familiar surroundings, young people gain a wider global perspective, deeper gratitude, and a firsthand understanding of different communities and histories.</p>'
+				. '<h3>Mentorship &amp; Character Formation</h3>'
+				. '<p>Guided by faithful mentors, participants are challenged to grow in responsibility, spiritual maturity, discipline, and godly leadership as they transition into adulthood.</p>'
+				. '<h3>Brotherhood &amp; Purpose</h3>'
+				. '<p>Shared travel, reflection, and fellowship forge lasting brotherhood and inspire young men to carry Christ’s purpose wherever God sends them.</p>',
+		),
 	);
-
-	register_post_type( 'vision_project', array(
-		'label'      => __( 'Vision Projects', 'wommi' ),
-		'labels'     => $labels,
-		'public'     => true,
-		'has_archive' => 'projects',
-		'rewrite'    => array( 'slug' => 'projects', 'with_front' => false ),
-		'supports'   => array( 'title', 'editor', 'thumbnail', 'revisions' ),
-		'show_in_rest' => true,
-		'menu_icon'  => 'dashicons-layout',
-		'menu_position' => 25,
-	) );
 }
-add_action( 'init', 'wommi_register_projects' );
 
-/** Flush rewrite rules once per theme version so /projects/ works after deploy. */
-function wommi_projects_flush_rewrites() {
-	$version = wp_get_theme()->get( 'Version' );
-	if ( get_option( 'wommi_projects_rewrite' ) === $version ) {
+/** Return the permalink for one fixed Vision Project page. */
+function wommi_project_url( $slug ) {
+	$page = get_page_by_path( 'vision-projects/' . $slug );
+	if ( $page && 'publish' === $page->post_status ) {
+		return get_permalink( $page );
+	}
+	return home_url( '/vision-projects/' . $slug . '/' );
+}
+
+/** Return the active project slug if viewing a Vision Project child page, else empty string. */
+function wommi_current_project_slug() {
+	if ( ! is_page() ) {
+		return '';
+	}
+	$page = get_queried_object();
+	if ( ! ( $page instanceof WP_Post ) || ! $page->post_parent ) {
+		return '';
+	}
+	$parent = get_post( $page->post_parent );
+	if ( ! ( $parent instanceof WP_Post ) || 'vision-projects' !== $parent->post_name ) {
+		return '';
+	}
+	$projects = wommi_project_details();
+	return isset( $projects[ $page->post_name ] ) ? $page->post_name : '';
+}
+
+/** Add body class on individual Vision Project pages for hero excerpt wrapping. */
+function wommi_project_body_class( $classes ) {
+	if ( wommi_current_project_slug() ) {
+		$classes[] = 'is-vision-project';
+	}
+	return $classes;
+}
+add_filter( 'body_class', 'wommi_project_body_class' );
+
+/** Seed the seven fixed Vision Project child pages under vision-projects. */
+function wommi_seed_project_pages( $parent_id = 0 ) {
+	if ( ! $parent_id ) {
+		$parent = get_page_by_path( 'vision-projects' );
+		$parent_id = $parent ? (int) $parent->ID : 0;
+	}
+	if ( ! $parent_id ) {
 		return;
 	}
-	flush_rewrite_rules( false );
-	update_option( 'wommi_projects_rewrite', $version );
-}
-add_action( 'init', 'wommi_projects_flush_rewrites', 99 );
 
-/** Get published vision projects, newest first by menu order then date. */
-function wommi_get_projects( $args = array() ) {
-	$defaults = array(
-		'post_type'      => 'vision_project',
-		'post_status'    => 'publish',
-		'posts_per_page' => -1,
-		'no_found_rows'  => true,
-		'orderby'        => 'menu_order',
-		'order'          => 'ASC',
-	);
-	$args = array_merge( $defaults, $args );
-	return get_posts( $args );
+	$order = 1;
+	foreach ( wommi_project_details() as $slug => $project ) {
+		$existing = get_page_by_path( 'vision-projects/' . $slug );
+		if ( ! $existing ) {
+			wp_insert_post( array(
+				'post_title'   => $project['title'],
+				'post_name'    => $slug,
+				'post_type'    => 'page',
+				'post_status'  => 'publish',
+				'post_parent'  => $parent_id,
+				'post_excerpt' => $project['excerpt'],
+				'post_content' => $project['content'],
+				'menu_order'   => $order,
+			), true );
+		}
+		++$order;
+	}
 }
+
+/** Handle the Join a Vision Project form submission and email info@wommi.org. */
+function wommi_handle_join_project() {
+	if ( 'POST' !== ( $_SERVER['REQUEST_METHOD'] ?? '' ) ) {
+		wp_safe_redirect( wommi_page_url( 'join-vision-project' ) );
+		exit;
+	}
+
+	check_admin_referer( 'wommi_join_project' );
+
+	$projects = wommi_project_details();
+	$slug     = sanitize_key( wp_unslash( $_POST['project'] ?? '' ) );
+	$redirect = wommi_page_url( 'join-vision-project' );
+
+	$fields = array(
+		'name'       => sanitize_text_field( wp_unslash( $_POST['name'] ?? '' ) ),
+		'address'    => sanitize_text_field( wp_unslash( $_POST['address'] ?? '' ) ),
+		'profession' => sanitize_text_field( wp_unslash( $_POST['profession'] ?? '' ) ),
+		'age'        => absint( $_POST['age'] ?? 0 ),
+		'dob'        => sanitize_text_field( wp_unslash( $_POST['dob'] ?? '' ) ),
+		'pob'        => sanitize_text_field( wp_unslash( $_POST['pob'] ?? '' ) ),
+		'telephone'  => sanitize_text_field( wp_unslash( $_POST['telephone'] ?? '' ) ),
+		'email'      => sanitize_email( wp_unslash( $_POST['email'] ?? '' ) ),
+		'sex'        => sanitize_text_field( wp_unslash( $_POST['sex'] ?? '' ) ),
+		'reason'     => sanitize_textarea_field( wp_unslash( $_POST['reason'] ?? '' ) ),
+	);
+
+	if ( ! isset( $projects[ $slug ] ) || ! is_email( $fields['email'] ) || '' === $fields['name'] || '' === $fields['telephone'] || '' === $fields['reason'] ) {
+		wp_safe_redirect( add_query_arg( array( 'project' => $slug, 'joined' => 'invalid' ), $redirect ) );
+		exit;
+	}
+
+	$project_title = $projects[ $slug ]['title'];
+	/* translators: %s is the Vision Project title. */
+	$subject = sprintf( __( 'Join a Vision Project: %s', 'wommi' ), $project_title );
+	$lines   = array(
+		'Project: ' . $project_title,
+		'Name: ' . $fields['name'],
+		'Address: ' . $fields['address'],
+		'Profession: ' . $fields['profession'],
+		'Age: ' . $fields['age'],
+		'Dob: ' . $fields['dob'],
+		'Pob: ' . $fields['pob'],
+		'Telephone: ' . $fields['telephone'],
+		'Email: ' . $fields['email'],
+		'Sex: ' . $fields['sex'],
+		'Reason for joining:',
+		$fields['reason'],
+	);
+	$headers = array(
+		'Content-Type: text/plain; charset=UTF-8',
+		sprintf( 'Reply-To: %s <%s>', $fields['name'], $fields['email'] ),
+	);
+
+	$sent = wp_mail( 'info@wommi.org', $subject, implode( "\n", $lines ), $headers );
+	wp_safe_redirect( add_query_arg( array( 'project' => $slug, 'joined' => $sent ? '1' : 'error' ), $redirect ) );
+	exit;
+}
+add_action( 'admin_post_wommi_join_project', 'wommi_handle_join_project' );
+add_action( 'admin_post_nopriv_wommi_join_project', 'wommi_handle_join_project' );
+
