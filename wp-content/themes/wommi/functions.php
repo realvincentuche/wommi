@@ -3,6 +3,7 @@
 defined( 'ABSPATH' ) || exit;
 
 require_once get_template_directory() . '/inc/content.php';
+require_once get_template_directory() . '/inc/teachings.php';
 
 function wommi_setup() {
 	add_theme_support( 'title-tag' );

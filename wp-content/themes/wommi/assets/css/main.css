@@ -396,4 +396,62 @@ html:not(.js) .site-nav .menu-item-has-children:not(:hover):not(:focus-within) >
 	*, *::before, *::after { transition: none !important; animation: none !important; }
 	.reveal-pending { opacity: 1; }
 }
+/* Teachings archive and single pages. */
+.teaching-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: -8px 0 clamp(26px, 3.4vw, 40px); }
+.teaching-filter { display: inline-flex; align-items: center; min-height: 40px; padding: 4px 16px; border: 1px solid var(--border); border-radius: 999px; background: #fff; color: var(--deep); font-size: .85rem; font-weight: 700; text-decoration: none; transition: background-color .2s, color .2s, border-color .2s; }
+.teaching-filter:hover, .teaching-filter[aria-current="page"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.teaching-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 26px); }
+.teaching-card { display: flex; flex-direction: column; overflow: hidden; background: #fff; border: 1px solid var(--border); border-radius: 10px; }
+.teaching-card__media { position: relative; display: block; aspect-ratio: 1.6; overflow: hidden; background: #183e37; }
+.teaching-card__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, #071c1940, transparent 55%); pointer-events: none; }
+.teaching-card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform .32s; }
+.teaching-card:hover .teaching-card__media img { transform: scale(1.045); }
+.teaching-card__badges { position: absolute; z-index: 1; top: 11px; left: 11px; display: flex; gap: 6px; }
+.teaching-card__badge { padding: 4px 10px; border-radius: 999px; background: #063e36e0; color: #fff; font-size: .68rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+.teaching-card__body { display: flex; flex: 1; flex-direction: column; gap: 9px; padding: clamp(16px, 2vw, 24px); }
+.teaching-card__meta { margin: 0; color: var(--muted); font-size: .76rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.teaching-card h2 { margin: 0; font-size: clamp(1.15rem, 1.7vw, 1.42rem); line-height: 1.22; }
+.teaching-card h2 a { color: inherit; text-decoration: none; }
+.teaching-card h2 a:hover { text-decoration: underline; }
+.teaching-card__excerpt { margin: 0; color: var(--muted); font-size: .93rem; }
+.teaching-card .text-link { margin-top: auto; padding-top: 6px; }
+.teaching-empty .pill { margin-top: 18px; }
+.nav-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: clamp(34px, 4.4vw, 54px); }
+.nav-links .page-numbers { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 44px; padding-inline: 14px; border: 1px solid var(--border); border-radius: 999px; background: #fff; color: var(--deep); font-size: .9rem; font-weight: 700; text-decoration: none; }
+.nav-links .page-numbers:hover, .nav-links .page-numbers.current { background: var(--ink); border-color: var(--ink); color: #fff; }
+.teaching-single.wrap { width: min(900px, 88.8%); }
+.teaching-single__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-bottom: clamp(22px, 3vw, 34px); color: var(--muted); font-size: .9rem; }
+.teaching-single__date { display: inline-flex; align-items: center; gap: .5em; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+.teaching-single__date .icon { color: #37775d; }
+.teaching-single__cats { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.teaching-single__cats a { color: var(--green); font-weight: 600; }
+.teaching-media { display: grid; gap: 18px; margin-bottom: clamp(26px, 3.6vw, 42px); }
+.teaching-media__item { padding: clamp(17px, 2.4vw, 28px); border: 1px solid var(--border); border-radius: 10px; background: var(--cream); }
+.teaching-media__item h2 { display: flex; align-items: center; gap: .45em; margin: 0 0 14px; color: #346757; font-size: .88rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.teaching-media__item audio, .teaching-media__item video { display: block; width: 100%; border-radius: 6px; }
+.teaching-media__link { margin: 13px 0 0; }
+.teaching-embed { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 6px; background: var(--deep); }
+.teaching-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.teaching-single__content { font-size: 1.04rem; }
+.teaching-single__content > * + * { margin-top: 1.15em; }
+.teaching-single__content h2, .teaching-single__content h3 { margin-top: 1.6em; }
+.teaching-single__content img { max-width: 100%; height: auto; border-radius: 8px; }
+.teaching-single__content blockquote { margin-inline: 0; padding: 4px 0 4px 22px; border-left: 3px solid var(--gold); color: #346757; font-size: 1.08em; }
+.teaching-single__terms { display: flex; flex-wrap: wrap; gap: 8px; margin-top: clamp(26px, 3.4vw, 42px); }
+.teaching-tag { display: inline-flex; align-items: center; min-height: 34px; padding: 2px 12px; border: 1px solid var(--border); border-radius: 999px; color: var(--muted); font-size: .78rem; font-weight: 600; text-decoration: none; }
+.teaching-tag:hover { border-color: var(--ink); color: var(--ink); }
+.post-navigation { margin-top: clamp(34px, 4vw, 52px); padding-top: 24px; border-top: 1px solid var(--border); }
+.post-navigation .nav-links { justify-content: space-between; margin-top: 0; }
+.post-navigation a { display: grid; gap: 3px; max-width: 46%; color: var(--ink); font-weight: 600; text-decoration: none; }
+.post-navigation a:hover { color: var(--green); }
+.post-navigation small { color: var(--muted); font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.post-navigation .nav-next { text-align: right; }
+@media (max-width: 960px) {
+	.teaching-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+	.teaching-grid { grid-template-columns: 1fr; }
+	.post-navigation a { max-width: 100%; }
+	.post-navigation .nav-links { gap: 20px; }
+}
 @media print { .reveal-pending { opacity: 1; } }
