@@ -10,17 +10,21 @@ function wommi_engagement_form_config( $slug ) {
 		'prayer-request' => array(
 			'label'   => 'Prayer request',
 			'subject' => 'Prayer request',
+			'card_title' => 'Share your prayer request',
+			'form_intro' => 'Share a request below. If you would like a call, write Please call me in your message.',
 			'fields'  => array(
 				'name'    => array( 'label' => 'Full name', 'type' => 'text', 'autocomplete' => 'name', 'required' => true, 'maxlength' => 120 ),
 				'email'   => array( 'label' => 'Email address', 'type' => 'email', 'autocomplete' => 'email', 'required' => true, 'maxlength' => 254 ),
 				'phone'   => array( 'label' => 'Phone number (optional)', 'type' => 'tel', 'autocomplete' => 'tel', 'required' => false, 'maxlength' => 40 ),
-				'request' => array( 'label' => 'Prayer request', 'type' => 'textarea', 'required' => true, 'maxlength' => 3000, 'rows' => 5, 'help' => 'Share your prayer request, or write Please call me if you would like a prayer minister to call.' ),
+				'request' => array( 'label' => 'Prayer request', 'type' => 'textarea', 'required' => true, 'maxlength' => 3000, 'rows' => 5 ),
 			),
 			'required' => array( 'name', 'email', 'request' ),
 		),
 		'partner' => array(
 			'label'   => 'Partnership inquiry',
 			'subject' => 'Partner with us inquiry',
+			'card_title' => 'Become a Partner',
+			'form_intro' => 'Leave your name and preferred contact details; our team will follow up about partnering.',
 			'fields'  => array(
 				'name'  => array( 'label' => 'Full name', 'type' => 'text', 'autocomplete' => 'name', 'required' => true, 'maxlength' => 120 ),
 				'email' => array( 'label' => 'Email address', 'type' => 'email', 'autocomplete' => 'email', 'required' => true, 'maxlength' => 254 ),
@@ -31,6 +35,8 @@ function wommi_engagement_form_config( $slug ) {
 		'invite' => array(
 			'label'   => 'Ministry engagement inquiry',
 			'subject' => 'Ministry engagement inquiry',
+			'card_title' => 'Tell us about your engagement',
+			'form_intro' => 'Tell us your ministry, where you would like us to come, and the dates you have in mind. We will follow up to discuss the engagement.',
 			'fields'  => array(
 				'name'          => array( 'label' => 'Full name', 'type' => 'text', 'autocomplete' => 'name', 'required' => true, 'maxlength' => 120 ),
 				'email'         => array( 'label' => 'Email address', 'type' => 'email', 'autocomplete' => 'email', 'required' => true, 'maxlength' => 254 ),

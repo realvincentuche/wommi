@@ -372,10 +372,11 @@ html:not(.js) .site-nav .menu-item-has-children:not(:hover):not(:focus-within) >
 .project-join-form label span { display: block; margin-bottom: 6px; font-size: .85rem; font-weight: 600; color: var(--deep); }
 .project-join-form__actions { margin: 22px 0 0; }
 .project-join-form__actions button { border: 0; cursor: pointer; font: inherit; font-weight: 700; }
-.engagement-form { max-width: 900px; margin: 24px auto 0; }
+.engagement-form { max-width: 780px; margin: 0 auto; }
 .engagement-form h2 { margin-bottom: 12px; }
 .engagement-form__intro { margin-top: 0 !important; }
-.engagement-form__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; margin-top: 22px; }
+.engagement-form__required-note { margin-top: 8px !important; color: var(--muted); font-size: .84rem; }
+.engagement-form__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 18px; margin-top: 22px; }
 .engagement-form__field { display: block; color: var(--deep); font-size: .9rem; font-weight: 700; }
 .engagement-form__field > span { display: block; margin-bottom: 6px; }
 .engagement-form__field strong { color: #a33; }
@@ -610,13 +611,12 @@ html:not(.js) .site-nav .menu-item-has-children:not(:hover):not(:focus-within) >
 @media (max-width: 1080px) {
 	.teachings-layout { grid-template-columns: minmax(0, 1fr) 280px; gap: 30px; }
 	.project-join-form__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-	.engagement-form__grid { grid-template-columns: 1fr; }
-	.engagement-form__field--full { grid-column: auto; }
 	.featured-teachings { --featured-visible: 3; }
 }
 @media (max-width: 900px) {
 	.teachings-layout { grid-template-columns: 1fr; }
 	.teachings-sidebar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.engagement-form__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	.featured-teachings { --featured-visible: 2; }
 }
 @media (max-width: 960px) {

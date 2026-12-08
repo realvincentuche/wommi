@@ -70,6 +70,12 @@ if ( is_404() ) {
 	} elseif ( is_page( 'join-vision-project' ) ) {
 		$kicker = __( 'Odinaka Agummadu Ministries', 'wommi' );
 		$intro  = __( 'Choose a Vision Project and share your details below to get involved.', 'wommi' );
+	} elseif ( is_page( 'prayer-request' ) ) {
+		$intro = __( 'We believe in the power of prayer. Share your need and our prayer ministers will stand with you.', 'wommi' );
+	} elseif ( is_page( 'partner' ) ) {
+		$intro = __( 'Join us in spreading the true Gospel and serving our communities.', 'wommi' );
+	} elseif ( is_page( 'invite' ) ) {
+		$intro = __( 'Our evangelists are available for praise, preaching, or teaching at your church or ministry.', 'wommi' );
 	} elseif ( $project_slug ) {
 		$project    = wommi_project_details()[ $project_slug ];
 		$kicker     = __( 'All Projects', 'wommi' );

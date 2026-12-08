@@ -11,8 +11,9 @@ $status_value = wp_unslash( $_GET['engagement_status'] ?? '' );
 $status       = is_string( $status_value ) ? sanitize_key( $status_value ) : '';
 ?>
 <form class="engagement-form reading-panel" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-	<h2><?php echo esc_html( $config['label'] ); ?></h2>
-	<p class="engagement-form__intro">Complete the form and our team will follow up by email. Fields marked with * are required.</p>
+	<h2><?php echo esc_html( $config['card_title'] ); ?></h2>
+	<p class="engagement-form__intro"><?php echo esc_html( $config['form_intro'] ); ?></p>
+	<p class="engagement-form__required-note">Fields marked with * are required.</p>
 	<?php if ( 'sent' === $status ) : ?>
 		<p class="form-notice form-notice--success" role="status">Thank you. Your message has been sent to info@wommi.org.</p>
 	<?php elseif ( 'invalid' === $status ) : ?>
