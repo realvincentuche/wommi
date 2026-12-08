@@ -6,10 +6,9 @@ $current_id = is_singular( 'teaching' ) ? get_the_ID() : 0;
 
 /** How many items each widget may show. */
 $limits = array(
-	'latest'   => 4,
-	'featured' => 3,
-	'topics'   => 6,
-	'tags'     => 12,
+	'latest' => 4,
+	'topics' => 6,
+	'tags'   => 12,
 );
 
 $latest = get_posts( array(
@@ -19,18 +18,6 @@ $latest = get_posts( array(
 	'post__not_in'   => $current_id ? array( $current_id ) : array(),
 	'meta_key'       => '_wommi_teaching_date',
 	'orderby'        => array( 'meta_value' => 'DESC', 'date' => 'DESC' ),
-	'no_found_rows'  => true,
-) );
-
-$featured = get_posts( array(
-	'post_type'      => 'teaching',
-	'posts_per_page' => $limits['featured'],
-	'post_status'    => 'publish',
-	'post__not_in'   => $current_id ? array( $current_id ) : array(),
-	'meta_key'       => '_wommi_teaching_featured',
-	'meta_value'     => '1',
-	'orderby'        => 'date',
-	'order'          => 'DESC',
 	'no_found_rows'  => true,
 ) );
 
@@ -97,16 +84,6 @@ $render_list = static function ( $items ) {
 			<?php endif; ?>
 		<?php else : ?>
 			<p class="teaching-widget__empty"><?php esc_html_e( 'New teachings will appear here.', 'wommi' ); ?></p>
-		<?php endif; ?>
-	</section>
-
-	<section class="teaching-widget teaching-widget--featured">
-		<h2 class="teaching-widget__title"><?php esc_html_e( 'Featured Teachings', 'wommi' ); ?></h2>
-		<p class="teaching-widget__note"><?php esc_html_e( 'Selected by the pastor.', 'wommi' ); ?></p>
-		<?php if ( $featured ) : ?>
-			<?php $render_list( $featured ); ?>
-		<?php else : ?>
-			<p class="teaching-widget__empty"><?php esc_html_e( 'The pastor’s featured teachings will appear here.', 'wommi' ); ?></p>
 		<?php endif; ?>
 	</section>
 

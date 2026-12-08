@@ -112,7 +112,7 @@ function wommi_is_video_url( $url ) {
 
 /** Replace the default "Archives: Teachings" title with the ministry heading. */
 function wommi_teaching_archive_title( $title ) {
-	if ( is_post_type_archive( 'teaching' ) ) {
+	if ( is_post_type_archive( 'teaching' ) && ! is_search() ) {
 		return __( 'Teachings from Our Pastor', 'wommi' );
 	}
 	if ( is_tax( array( 'teaching_category', 'teaching_tag' ) ) ) {
@@ -126,7 +126,7 @@ function wommi_teaching_archive_title( $title ) {
 add_filter( 'get_the_archive_title', 'wommi_teaching_archive_title' );
 
 function wommi_teaching_document_title( $parts ) {
-	if ( is_post_type_archive( 'teaching' ) ) {
+	if ( is_post_type_archive( 'teaching' ) && ! is_search() ) {
 		$parts['title'] = __( 'Teachings from Our Pastor', 'wommi' );
 	}
 	return $parts;
