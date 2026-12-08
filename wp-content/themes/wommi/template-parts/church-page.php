@@ -127,16 +127,11 @@ $forms = array(
 			$recipient         = isset( $giving_recipients[ $recipient ] ) ? $recipient : '';
 			$purpose_value     = wp_unslash( $_GET['purpose'] ?? '' );
 			$purpose           = is_string( $purpose_value ) ? sanitize_key( $purpose_value ) : '';
-			$giving_purposes    = array(
-				'general' => array( 'General support', 'Support the ongoing work of the selected recipient.' ),
-				'seed'    => array( $engagements['seed'][0], $engagements['seed'][1] ),
-				'kingdom' => array( 'Kingdom Expansion', $engagements['give'][1] ),
-			);
+			$giving_purposes   = wommi_giving_purposes();
 			$vision_projects    = wommi_project_details();
-			foreach ( $vision_projects as $project_slug => $project ) {
-				$giving_purposes[ 'project-' . $project_slug ] = array( $project['title'], $project['excerpt'] );
-			}
 			$purpose = isset( $giving_purposes[ $purpose ] ) ? $purpose : ( '' !== $recipient ? 'general' : '' );
+			$gift_status_value = wp_unslash( $_GET['gift_status'] ?? '' );
+			$gift_status       = is_string( $gift_status_value ) ? sanitize_key( $gift_status_value ) : '';
 			?>
 			<div class="section-head">
 				<?php wommi_kicker( 'Ways to Give' ); ?>
@@ -203,6 +198,39 @@ $forms = array(
 									<div><dt>Routing number</dt><dd><?php echo esc_html( $giving_recipients[ $recipient ]['account']['routing_number'] ); ?></dd></div>
 									<div><dt>SWIFT/BIC</dt><dd><?php echo esc_html( $giving_recipients[ $recipient ]['account']['swift'] ); ?></dd></div>
 								</dl>
+								<div class="giving-notice">
+									<h3>After you make the transfer</h3>
+									<p>Tell us the amount you sent so the ministry can identify your gift. This notice does not make or verify a payment.</p>
+									<?php if ( 'sent' === $gift_status ) : ?>
+										<p class="form-notice form-notice--success" role="status">Your transfer notice was emailed to info@wommi.org. The ministry will confirm the transfer against its bank records.</p>
+									<?php elseif ( 'invalid' === $gift_status ) : ?>
+										<p class="form-notice form-notice--error" role="alert">Please check the amount and, if you chose to share details, provide your name and a valid email address.</p>
+									<?php elseif ( 'error' === $gift_status ) : ?>
+										<p class="form-notice form-notice--error" role="alert">We could not email your transfer notice. Please contact info@wommi.org.</p>
+									<?php endif; ?>
+									<form class="giving-notice-form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" data-gift-notice>
+										<input type="hidden" name="action" value="wommi_gift_notice">
+										<input type="hidden" name="recipient" value="<?php echo esc_attr( $recipient ); ?>">
+										<input type="hidden" name="purpose" value="<?php echo esc_attr( $purpose ); ?>">
+										<?php wp_nonce_field( 'wommi_gift_notice' ); ?>
+										<label for="giving-amount">Amount sent (include currency)</label>
+										<input id="giving-amount" name="amount" type="text" inputmode="decimal" maxlength="40" pattern="(?:[A-Za-z]{3}\s*[0-9]+(?:\.[0-9]{1,2})?|[0-9]+(?:\.[0-9]{1,2})?\s*[A-Za-z]{3})" placeholder="e.g. USD 50.00" title="Enter an amount and a three-letter currency code, such as USD 50.00." required>
+										<fieldset class="giving-donor-choice">
+											<legend>Donor details</legend>
+											<label><input type="radio" name="anonymous" value="0" checked> Include my contact details</label>
+											<label><input type="radio" name="anonymous" value="1"> Send this notice anonymously</label>
+										</fieldset>
+										<div class="giving-donor-fields" data-gift-donor-fields>
+											<div><label for="giving-donor-name">Full name (required if sharing details)</label><input id="giving-donor-name" name="donor_name" type="text" autocomplete="name" maxlength="120"></div>
+											<div><label for="giving-donor-email">Email address (required if sharing details)</label><input id="giving-donor-email" name="donor_email" type="email" autocomplete="email" maxlength="254"></div>
+											<div><label for="giving-donor-phone">Phone number (optional)</label><input id="giving-donor-phone" name="donor_phone" type="tel" autocomplete="tel" maxlength="40"></div>
+											<div><label for="giving-donor-address">Address (optional)</label><input id="giving-donor-address" name="donor_address" type="text" autocomplete="street-address" maxlength="240"></div>
+										</div>
+										<p class="giving-privacy-note">If you include your details, they will be emailed to info@wommi.org to help identify your gift and won’t be saved in the site database. An anonymous notice omits your contact details, though your bank may still show sender information on the transfer.</p>
+										<div class="giving-honeypot" aria-hidden="true"><label for="giving-website">Leave this field blank</label><input id="giving-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+										<p class="giving-form__actions"><button class="pill pill--gold" type="submit"><span>Email transfer notice</span><span class="pill__icon"><?php wommi_icon( 'arrow' ); ?></span></button></p>
+									</form>
+								</div>
 							<?php else : ?>
 								<p class="giving-details-pending" role="status">Payment details for Word of Mouth Church International are not available yet. Please contact <a href="mailto:info@wommi.org">info@wommi.org</a> for giving instructions. Do not use the Odinaka Agummadu Ministries account for this recipient.</p>
 							<?php endif; ?>

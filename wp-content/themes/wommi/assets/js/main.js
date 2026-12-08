@@ -528,3 +528,21 @@ if (backToTop && siteTop) {
 		window.scrollTo({top: 0, behavior: motionPreference.matches ? 'instant' : 'smooth'});
 	});
 }
+
+document.querySelectorAll('[data-gift-notice]').forEach((form) => {
+	const choices = [...form.querySelectorAll('input[name="anonymous"]')];
+	const donorFields = form.querySelector('[data-gift-donor-fields]');
+	if (!choices.length || !donorFields) return;
+
+	const updateDonorFields = () => {
+		const anonymous = form.querySelector('input[name="anonymous"]:checked')?.value === '1';
+		donorFields.hidden = anonymous;
+		donorFields.querySelectorAll('input').forEach((input) => {
+			input.disabled = anonymous;
+			input.required = !anonymous && ['donor_name', 'donor_email'].includes(input.name);
+		});
+	};
+
+	choices.forEach((choice) => choice.addEventListener('change', updateDonorFields));
+	updateDonorFields();
+});

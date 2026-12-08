@@ -62,6 +62,19 @@ function wommi_giving_recipients() {
 	);
 }
 
+function wommi_giving_purposes() {
+	$engagements = wommi_engagements();
+	$purposes    = array(
+		'general' => array( 'General support', 'Support the ongoing work of the selected recipient.' ),
+		'seed'    => array( $engagements['seed'][0], $engagements['seed'][1] ),
+		'kingdom' => array( 'Kingdom Expansion', $engagements['give'][1] ),
+	);
+	foreach ( wommi_project_details() as $project_slug => $project ) {
+		$purposes[ 'project-' . $project_slug ] = array( $project['title'], $project['excerpt'] );
+	}
+	return $purposes;
+}
+
 function wommi_projects() {
 	return array(
 		'wisdom' => array( 'Wisdom Project', 'Apply God’s wisdom to family, business, finances, mind, and body.' ),
