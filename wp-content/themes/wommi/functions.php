@@ -46,6 +46,10 @@ function wommi_image( $name, $extension = 'webp' ) {
 function wommi_menu_fallback( $args = array() ) {
 	$items = array( 'home' => 'Home', 'about' => 'Who We Are', 'ministry' => 'Ministry', 'vision-projects' => 'Projects', 'archives' => 'Resources', 'teachings' => 'Teachings', 'contact' => 'Contact Us' );
 	$ministry_links = array( 'prayer-request' => 'Prayer Request', 'partner' => 'Partner With Us', 'invite' => 'Invite Us to Minister' );
+	$project_links  = array();
+	foreach ( wommi_project_details() as $project_slug => $project ) {
+		$project_links[ $project_slug ] = $project['title'];
+	}
 	$has_submenus = 'primary' === ( $args['theme_location'] ?? '' ) && 1 !== (int) ( $args['depth'] ?? 1 );
 	echo '<ul class="menu">';
 	foreach ( $items as $slug => $label ) {
@@ -60,13 +64,19 @@ function wommi_menu_fallback( $args = array() ) {
 		} else {
 			$current = 'home' === $slug ? is_front_page() : ( $page && is_page( $page->ID ) );
 		}
-		$has_children = $has_submenus && 'ministry' === $slug;
+		$has_children = $has_submenus && ( 'ministry' === $slug || $is_projects );
 		printf( '<li%s><a href="%s"%s>%s</a>', $has_children ? ' class="menu-item-has-children"' : '', esc_url( $url ), $current ? ' aria-current="page"' : '', esc_html( $label ) );
 		if ( $has_children ) {
 			echo '<ul class="sub-menu">';
-			foreach ( $ministry_links as $child_slug => $child_label ) {
-				$child = get_page_by_path( $child_slug );
-				printf( '<li><a href="%s"%s>%s</a></li>', esc_url( wommi_page_url( $child_slug ) ), $child && is_page( $child->ID ) ? ' aria-current="page"' : '', esc_html( $child_label ) );
+			if ( $is_projects ) {
+				foreach ( $project_links as $child_slug => $child_label ) {
+					printf( '<li><a href="%s"%s>%s</a></li>', esc_url( wommi_project_url( $child_slug ) ), wommi_current_project_slug() === $child_slug ? ' aria-current="page"' : '', esc_html( $child_label ) );
+				}
+			} else {
+				foreach ( $ministry_links as $child_slug => $child_label ) {
+					$child = get_page_by_path( $child_slug );
+					printf( '<li><a href="%s"%s>%s</a></li>', esc_url( wommi_page_url( $child_slug ) ), $child && is_page( $child->ID ) ? ' aria-current="page"' : '', esc_html( $child_label ) );
+				}
 			}
 			echo '</ul>';
 		}
