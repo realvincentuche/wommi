@@ -270,7 +270,7 @@ html:not(.js) .site-nav .menu-item-has-children:not(:hover):not(:focus-within) >
 .giving-preview p { max-width: 530px; margin: 10px 0 0; color: var(--muted); }
 .giving-preview .kicker { margin-bottom: 8px; }
 .founder { gap: clamp(24px, 5vw, 70px); }
-.founder__logo { display: grid; place-items: center; background: #050505; border-radius: 10px; padding: clamp(12px, 2vw, 28px); }
+.founder__logo { display: grid; place-items: center; padding: clamp(12px, 2vw, 28px); }
 .devotional p:not(.kicker) { margin-top: 16px; }
 .devotional blockquote { margin: 0; padding: clamp(22px, 5vw, 70px); border-radius: 10px; color: #fff; background: #104d41; }
 .devotional blockquote p { color: var(--gold); font: 500 clamp(1.9rem, 4vw, 4rem)/1.1 var(--heading); margin: 0 0 16px; }
@@ -397,7 +397,7 @@ html:not(.js) .site-nav .menu-item-has-children:not(:hover):not(:focus-within) >
 .about-mandate__note strong { font: 600 clamp(1.2rem, 2vw, 1.6rem)/1.2 var(--heading); }
 .about-mandate__note cite { margin-top: 5px; color: #e6efeb; font-size: .9rem; font-style: normal; }
 .about-founder { display: grid; grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr); gap: clamp(28px, 5vw, 70px); align-items: center; padding: clamp(26px, 4vw, 48px); border: 1px solid var(--border); border-radius: 16px; background: var(--cream); scroll-margin-top: calc(var(--header-height) + 24px); }
-.about-founder__logo { max-width: 390px; margin-inline: auto; padding: clamp(14px, 2.6vw, 28px); border-radius: 12px; background: #050505; }
+.about-founder__logo { max-width: 390px; margin-inline: auto; padding: clamp(14px, 2.6vw, 28px); }
 .about-founder__logo img { width: 100%; height: auto; }
 .about-founder__fact { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: center; max-width: 390px; margin: 14px auto 0; padding: 14px 16px; border: 1px solid var(--border); border-radius: 10px; background: #fff; }
 .about-founder__fact strong { color: var(--deep); font: 600 1.7rem/1 var(--heading); }
