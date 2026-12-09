@@ -12,25 +12,96 @@ $church = wommi_church_details();
 $engagements = wommi_engagements();
 $projects = wommi_projects();
 ?>
-<div class="section wrap inner-content">
+<div class="section wrap inner-content<?php echo 'about' === $slug ? ' inner-content--about' : ''; ?>">
 	<?php switch ( $slug ) :
 		case 'about': ?>
-			<div class="split inner-about">
-				<div>
+			<?php $beliefs = wommi_beliefs(); ?>
+			<section class="split inner-about about-intro" aria-labelledby="about-intro-title">
+				<div class="about-intro__copy">
 					<?php wommi_kicker( '2 Peter 1:4' ); ?>
-					<h2>Unveiling Your Divine Nature</h2>
+					<h2 id="about-intro-title">Unveiling Your Divine Nature</h2>
 					<p class="section-intro">Christ in you. That’s the whole message. At Word of Mouth Church International, we help people discover the life of Christ within them and carry that reality into every corner of the world.</p>
+					<div class="about-intro__actions">
+						<?php wommi_button( 'What We Believe', '#beliefs' ); ?>
+						<?php wommi_button( 'Meet the Founder', '#founder', 'outline' ); ?>
+					</div>
 				</div>
-				<img class="inner-photo" src="<?php echo esc_url( wommi_image( 'community' ) ); ?>" alt="" width="640" height="800">
-			</div>
-			<div class="detail-grid">
-				<?php foreach ( wommi_beliefs() as $key => $belief ) : ?>
-					<section class="detail-card" id="<?php echo esc_attr( $key ); ?>"><h2><?php echo esc_html( $belief[0] ); ?></h2><p><?php echo esc_html( $belief[1] ); ?></p><?php if ( $belief[2] ) : ?><p class="scripture"><?php echo esc_html( $belief[2] ); ?></p><?php endif; ?></section>
-				<?php endforeach; ?>
-			</div>
-			<section class="split inner-founder" id="founder">
-				<div class="founder__logo"><img src="<?php echo esc_url( wommi_image( 'oam-logo', 'jpg' ) ); ?>" alt="Odinaka Agummadu Ministries" width="1200" height="372" loading="lazy"></div>
-				<div><?php wommi_kicker( 'Meet the Founder' ); ?><h2>Evangelist Odinaka Christian Agummadu Sr.</h2><p><?php echo esc_html( wommi_founder_bio() ); ?></p></div>
+				<img class="inner-photo" src="<?php echo esc_url( wommi_image( 'community' ) ); ?>" alt="" width="640" height="800" loading="lazy">
+			</section>
+
+			<section class="about-purpose" aria-labelledby="about-purpose-title">
+				<header class="about-section-head">
+					<?php wommi_kicker( 'Our Purpose' ); ?>
+					<h2 id="about-purpose-title">Our Vision and Mission</h2>
+				</header>
+				<div class="about-purpose__grid">
+					<?php foreach ( array( 'vision', 'mission' ) as $index => $key ) : ?>
+						<article class="about-purpose__card" id="<?php echo esc_attr( $key ); ?>">
+							<span class="about-purpose__number" aria-hidden="true"><?php echo esc_html( sprintf( '%02d', $index + 1 ) ); ?></span>
+							<h3><?php echo esc_html( $beliefs[ $key ][0] ); ?></h3>
+							<p><?php echo esc_html( $beliefs[ $key ][1] ); ?></p>
+							<p class="scripture"><?php echo esc_html( $beliefs[ $key ][2] ); ?></p>
+						</article>
+					<?php endforeach; ?>
+				</div>
+			</section>
+
+			<blockquote class="about-scripture">
+				<p>“Christ in you, the hope of glory.”</p>
+				<cite>Colossians 1:27</cite>
+			</blockquote>
+
+			<section class="about-beliefs" id="beliefs" aria-labelledby="about-beliefs-title">
+				<header class="about-section-head">
+					<?php wommi_kicker( 'Our Faith' ); ?>
+					<h2 id="about-beliefs-title">What We Believe</h2>
+				</header>
+				<div class="about-beliefs__feature">
+					<p><?php echo esc_html( $beliefs['beliefs'][1] ); ?></p>
+					<p class="scripture"><?php echo esc_html( $beliefs['beliefs'][2] ); ?></p>
+				</div>
+				<div class="about-beliefs__support">
+					<?php foreach ( array( 'philosophy', 'doctrine' ) as $key ) : ?>
+						<article class="about-belief-card" id="<?php echo esc_attr( $key ); ?>">
+							<h3><?php echo esc_html( $beliefs[ $key ][0] ); ?></h3>
+							<p><?php echo esc_html( $beliefs[ $key ][1] ); ?></p>
+							<?php if ( $beliefs[ $key ][2] ) : ?><p class="scripture"><?php echo esc_html( $beliefs[ $key ][2] ); ?></p><?php endif; ?>
+						</article>
+					<?php endforeach; ?>
+				</div>
+			</section>
+
+			<section class="about-mandate" id="mandate" aria-labelledby="about-mandate-title">
+				<div class="about-mandate__copy">
+					<?php wommi_kicker( 'Our Mandate' ); ?>
+					<h2 id="about-mandate-title">A ministry rooted in York</h2>
+					<p><?php echo esc_html( $beliefs['mandate'][1] ); ?></p>
+				</div>
+				<aside class="about-mandate__note">
+					<span>Where the ministry began</span>
+					<strong>York, Pennsylvania</strong>
+					<cite><?php echo esc_html( $beliefs['mandate'][2] ); ?></cite>
+				</aside>
+			</section>
+
+			<section class="about-founder" id="founder" aria-labelledby="about-founder-title">
+				<div class="about-founder__identity">
+					<div class="about-founder__logo"><img src="<?php echo esc_url( wommi_image( 'oam-logo', 'jpg' ) ); ?>" alt="Odinaka Agummadu Ministries" width="1200" height="372" loading="lazy"></div>
+					<div class="about-founder__fact"><strong>1987</strong><span>Called into ministry as an evangelist, teacher, and preacher</span></div>
+				</div>
+				<div class="about-founder__copy">
+					<?php wommi_kicker( 'Meet the Founder' ); ?>
+					<h2 id="about-founder-title">Evangelist Odinaka Christian Agummadu Sr.</h2>
+					<p>Born in Enugu, Nigeria, and educated in Nigeria and the United States, he has devoted his life to expanding the Kingdom of God. He is married to Paris Agummadu, and together they are blessed with Joy, Odinaka Jr., and Ebuka. He also serves as an international business consultant and a visionary for Kingdom expansion worldwide.</p>
+				</div>
+			</section>
+
+			<section class="about-next" aria-labelledby="about-next-title">
+				<h2 id="about-next-title">Plan a Visit or Explore Vision Projects</h2>
+				<div class="about-next__actions">
+					<?php wommi_button( 'Plan a Visit', wommi_page_url( 'visit' ) ); ?>
+					<?php wommi_button( 'Explore Vision Projects', wommi_page_url( 'vision-projects' ), 'outline' ); ?>
+				</div>
 			</section>
 			<?php break;
 		case 'ministry': ?>

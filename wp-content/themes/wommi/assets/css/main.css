@@ -346,9 +346,51 @@ html:not(.js) .site-nav .menu-item-has-children:not(:hover):not(:focus-within) >
 .inner-hero__body a { color: var(--gold); font-size: .92rem; }
 .inner-hero h1 { max-inline-size: 20ch; margin-top: 10px; font-size: clamp(2.8rem, 5.3vw, 5.5rem); letter-spacing: -.035em; overflow-wrap: anywhere; text-wrap: balance; }
 .inner-content { padding-block: clamp(40px, 6vw, 92px); }
+.inner-content--about > section + section { margin-top: clamp(38px, 5.5vw, 72px); }
 .inner-content .split { align-items: start; }
 .inner-content .inner-about { align-items: center; margin-bottom: 38px; }
 .inner-photo { aspect-ratio: 1.55; width: 100%; object-fit: cover; object-position: center 30%; border-radius: 10px; }
+.about-intro { gap: clamp(28px, 5vw, 72px); }
+.about-intro__copy { max-width: 590px; }
+.about-intro__actions, .about-next__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 24px; }
+.about-section-head { max-width: 720px; margin: 0 auto clamp(22px, 3vw, 34px); text-align: center; }
+.about-section-head .kicker { justify-content: center; }
+.about-section-head h2 { margin: 0; font-size: clamp(2rem, 3.5vw, 3rem); text-wrap: balance; }
+.about-purpose__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.about-purpose__card { position: relative; min-height: 250px; padding: clamp(24px, 3.4vw, 42px); overflow: hidden; border: 1px solid var(--border); border-radius: 14px; background: #fff; box-shadow: 0 12px 34px #173d2b0c; }
+.about-purpose__card::before { position: absolute; inset: 0 auto 0 0; width: 5px; background: var(--gold); content: ""; }
+.about-purpose__number { display: block; margin-bottom: 27px; color: #789287; font-size: .78rem; font-weight: 700; letter-spacing: .15em; }
+.about-purpose__card h3, .about-belief-card h3 { margin: 0; color: var(--deep); font-size: clamp(1.45rem, 2.3vw, 2rem); text-wrap: balance; }
+.about-purpose__card p, .about-belief-card p { max-width: 60ch; margin: 12px 0 0; color: var(--muted); line-height: 1.7; }
+.about-purpose__card .scripture, .about-belief-card .scripture { color: #346757; font-weight: 700; }
+.about-scripture { display: grid; justify-items: center; gap: 12px; margin: clamp(36px, 6vw, 78px) 0; padding: clamp(34px, 6vw, 72px) 24px; border-radius: 16px; color: #fff; background: radial-gradient(ellipse at 75% 0%, #176356, transparent 62%), var(--deep); text-align: center; }
+.about-scripture p { max-width: 24ch; margin: 0; color: #fff; font: 500 clamp(1.8rem, 4vw, 3.25rem)/1.12 var(--heading); letter-spacing: -.025em; text-wrap: balance; }
+.about-scripture cite { color: var(--gold); font-size: .95rem; font-style: normal; font-weight: 700; }
+.about-beliefs { scroll-margin-top: calc(var(--header-height) + 24px); }
+.about-beliefs__feature { max-width: 960px; margin-inline: auto; padding: clamp(26px, 4vw, 50px); border-radius: 14px; color: #fff; background: #104d41; }
+.about-beliefs__feature > p:first-child { max-width: 62ch; margin: 0; color: #fff; font: 500 clamp(1.25rem, 2.4vw, 1.8rem)/1.5 var(--heading); }
+.about-beliefs__feature .scripture { margin: 18px 0 0; color: var(--gold); font-weight: 700; }
+.about-beliefs__support { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 18px; }
+.about-belief-card { padding: clamp(22px, 3vw, 34px); border: 1px solid var(--border); border-radius: 12px; background: var(--cream); }
+.about-mandate { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, .42fr); gap: clamp(24px, 4vw, 54px); align-items: center; padding: clamp(26px, 4vw, 48px); border-left: 5px solid var(--gold); border-radius: 0 14px 14px 0; background: #eef3ed; }
+.about-mandate h2 { margin: 0; color: var(--deep); font-size: clamp(1.8rem, 3vw, 2.5rem); }
+.about-mandate__copy > p:last-child { max-width: 68ch; margin: 14px 0 0; color: var(--muted); line-height: 1.7; }
+.about-mandate__note { display: grid; gap: 8px; padding: 22px; border-radius: 10px; color: #fff; background: var(--deep); }
+.about-mandate__note span { color: var(--gold); font-size: .8rem; font-weight: 700; letter-spacing: .04em; }
+.about-mandate__note strong { font: 600 clamp(1.2rem, 2vw, 1.6rem)/1.2 var(--heading); }
+.about-mandate__note cite { margin-top: 5px; color: #e6efeb; font-size: .9rem; font-style: normal; }
+.about-founder { display: grid; grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr); gap: clamp(28px, 5vw, 70px); align-items: center; padding: clamp(26px, 4vw, 48px); border: 1px solid var(--border); border-radius: 16px; background: var(--cream); scroll-margin-top: calc(var(--header-height) + 24px); }
+.about-founder__logo { max-width: 390px; margin-inline: auto; padding: clamp(14px, 2.6vw, 28px); border-radius: 12px; background: #050505; }
+.about-founder__logo img { width: 100%; height: auto; }
+.about-founder__fact { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: center; max-width: 390px; margin: 14px auto 0; padding: 14px 16px; border: 1px solid var(--border); border-radius: 10px; background: #fff; }
+.about-founder__fact strong { color: var(--deep); font: 600 1.7rem/1 var(--heading); }
+.about-founder__fact span { color: var(--muted); font-size: .86rem; line-height: 1.4; }
+.about-founder__copy h2 { max-width: 18ch; margin: 0; color: var(--deep); font-size: clamp(1.9rem, 3vw, 2.7rem); text-wrap: balance; }
+.about-founder__copy > p { max-width: 66ch; margin: 16px 0 0; color: var(--muted); line-height: 1.75; }
+.about-next { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 22px 30px; padding: clamp(24px, 4vw, 42px); border-radius: 14px; color: #fff; background: var(--deep); }
+.about-next h2 { max-width: 22ch; margin: 0; color: #fff; font-size: clamp(1.65rem, 2.7vw, 2.35rem); text-wrap: balance; }
+.about-next__actions { margin-top: 0; }
+.about-next .pill--outline { border-color: #ffffff8c; }
 .detail-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .detail-card, .reading-panel { background: var(--cream); padding: clamp(18px, 2.8vw, 38px); border: 1px solid var(--border); border-radius: 10px; }
 .detail-card h2, .reading-panel h2 { font-size: clamp(1.55rem, 2.6vw, 2.25rem); }
@@ -515,6 +557,9 @@ html:not(.js) .site-nav .menu-item-has-children:not(:hover):not(:focus-within) >
 	.inner-hero { --banner-shade: linear-gradient(90deg, #062824d4, #062824a6 66%, #06282457); }
 	.inner-hero__image { object-position: 62% center; }
 	.split--about { gap: 25px; }
+	.about-founder, .about-mandate { grid-template-columns: minmax(0, 1fr); }
+	.about-founder__identity { width: min(100%, 420px); margin-inline: auto; }
+	.about-next { align-items: flex-start; flex-direction: column; }
 	.about-copy { align-self: center; padding-top: 0; }
 	.photo-grid, .tile-grid, .detail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	.footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -541,6 +586,11 @@ html:not(.js) .site-nav .menu-item-has-children:not(:hover):not(:focus-within) >
 	.hero__avatars img + img { margin-left: -13px; }
 	.section { padding-block: 58px; }
 	.split, .section-head--split, .photo-grid, .tile-grid, .detail-grid, .gathering-grid { grid-template-columns: minmax(0, 1fr); }
+	.about-purpose__grid, .about-beliefs__support { grid-template-columns: minmax(0, 1fr); }
+	.about-purpose__card { min-height: 0; }
+	.about-purpose__number { margin-bottom: 18px; }
+	.about-intro__actions, .about-next__actions { gap: 10px; }
+	.about-founder, .about-mandate, .about-next { padding: 22px; }
 	#projects .section-head--split { grid-template-columns: minmax(0, 1fr); }
 	#projects .section-head--split > :last-child { justify-self: start; }
 	.photo-stack { width: min(92%, 420px); margin-inline: auto; aspect-ratio: 1 / 1.03; }
