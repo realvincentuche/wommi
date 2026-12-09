@@ -8,7 +8,6 @@ $archive_url  = get_post_type_archive_link( 'teaching' );
 $current_term = $is_term ? get_queried_object_id() : 0;
 ?>
 <div class="section wrap teachings-shell">
-	<?php get_template_part( 'template-parts/teachings-featured' ); ?>
 	<div class="teachings-layout">
 		<div class="teachings-main">
 			<?php if ( $categories && ! is_wp_error( $categories ) && ! is_search() ) : ?>
@@ -47,8 +46,8 @@ $current_term = $is_term ? get_queried_object_id() : 0;
 					<div class="reading-panel teaching-empty">
 						<?php wommi_kicker( 'Coming Soon' ); ?>
 						<h2><?php esc_html_e( 'Teachings are on the way', 'wommi' ); ?></h2>
-						<p><?php esc_html_e( 'New messages from our pastor will appear here. In the meantime, explore the articles and devotional in the archives.', 'wommi' ); ?></p>
-						<?php wommi_button( 'Explore the Archives', wommi_page_url( 'archives' ) ); ?>
+						<p><?php esc_html_e( 'New messages from our pastor will appear here. In the meantime, explore the articles and devotional in Resources.', 'wommi' ); ?></p>
+						<?php wommi_button( 'Explore Resources', wommi_page_url( 'archives' ) ); ?>
 					</div>
 				<?php endif; ?>
 			<?php endif; ?>

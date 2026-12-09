@@ -38,6 +38,13 @@ if ( is_404() ) {
 	$intro = $term instanceof WP_Term ? $term->description : '';
 	$show_home = false;
 	$photo = 'study';
+} elseif ( is_category() ) {
+	$term = get_queried_object();
+	$title = $term instanceof WP_Term ? $term->name : __( 'Resources', 'wommi' );
+	$resource_categories = wommi_resource_categories();
+	$kicker = $term instanceof WP_Term && isset( $resource_categories[ $term->slug ] ) ? __( 'Resources', 'wommi' ) : __( 'Articles', 'wommi' );
+	$intro = $term instanceof WP_Term && $term->description ? $term->description : '';
+	$photo = 'study';
 } elseif ( is_archive() ) {
 	$title = wp_strip_all_tags( get_the_archive_title() );
 	$photo = 'study';
@@ -79,6 +86,14 @@ if ( is_404() ) {
 		$intro = __( 'Join us in spreading the true Gospel and serving our communities.', 'wommi' );
 	} elseif ( is_page( 'invite' ) ) {
 		$intro = __( 'Our evangelists are available for praise, preaching, or teaching at your church or ministry.', 'wommi' );
+	} elseif ( is_page( 'archives' ) ) {
+		$title = __( 'Resources', 'wommi' );
+		$kicker = __( 'Explore and Grow', 'wommi' );
+		$intro = __( 'Explore teachings, articles, testimonies, and spiritual materials to strengthen your walk with God.', 'wommi' );
+	} elseif ( is_page( 'connect' ) ) {
+		$title = __( 'Connect With Us', 'wommi' );
+		$kicker = __( 'Your Next Step', 'wommi' );
+		$intro = __( 'If you have prayed to receive salvation, we would be glad to walk with you as you begin your life in Christ.', 'wommi' );
 	} elseif ( $project_slug ) {
 		$project    = wommi_project_details()[ $project_slug ];
 		$kicker     = __( 'All Projects', 'wommi' );

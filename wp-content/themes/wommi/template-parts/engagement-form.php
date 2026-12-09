@@ -50,5 +50,5 @@ $status       = is_string( $status_value ) ? sanitize_key( $status_value ) : '';
 	</div>
 	<div class="engagement-form__honeypot" aria-hidden="true"><label for="engagement-website">Leave this field blank</label><input id="engagement-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
 	<p class="engagement-form__privacy">Your submission is emailed to info@wommi.org and is not stored in this website's database.</p>
-	<p class="engagement-form__actions"><button class="pill pill--gold" type="submit"><span><?php echo esc_html( 'invite' === $slug ? 'Send Engagement Inquiry' : ( 'partner' === $slug ? 'Send Partnership Inquiry' : ( 'membership' === $slug ? 'Send Inquiry' : ( 'prayer-request' === $slug ? 'Send Prayer Request' : 'Send' ) ) ) ); ?></span><span class="pill__icon"><?php wommi_icon( 'arrow' ); ?></span></button></p>
+	<p class="engagement-form__actions"><button class="pill pill--gold" type="submit"><span><?php echo esc_html( 'invite' === $slug ? 'Send Engagement Inquiry' : ( 'partner' === $slug ? 'Send Partnership Inquiry' : ( 'membership' === $slug ? 'Send Inquiry' : ( 'prayer-request' === $slug ? 'Send Prayer Request' : ( 'connect' === $slug ? 'Send My Details' : 'Send' ) ) ) ) ); ?></span><span class="pill__icon"><?php wommi_icon( 'arrow' ); ?></span></button></p>
 </form>

@@ -69,7 +69,7 @@ function wommi_beliefs() {
 
 function wommi_engagements() {
 	return array(
-		'archives' => array( 'Food for Your Soul', 'Messages, articles, testimonies, and spiritual materials to strengthen your walk with God.', 'Explore the Archives', 'study' ),
+		'archives' => array( 'Resources', 'Explore teachings, articles, testimonies, and spiritual materials to strengthen your walk with God.', 'Explore Resources', 'study' ),
 		'prayer' => array( 'Prayer Requests', 'Share your need, and our prayer ministers will stand with you before the Lord.', 'Request Prayer', 'prayer' ),
 		'partner' => array( 'Partner With Us', 'Join a family committed to saving souls and spreading the true Gospel to the world.', 'Become a Partner', 'partner' ),
 		'seed' => array( 'Sow a Seed', 'Help support women, orphans and widows, schools, and new believers in Christ.', 'Sow a Seed', 'outreach' ),
@@ -77,6 +77,68 @@ function wommi_engagements() {
 		'invite' => array( 'Invite Us to Minister', 'Invite our evangelists to minister in praise, preaching, or teaching at your church or ministry.', 'Book an Engagement', 'fellowship' ),
 	);
 }
+
+function wommi_resource_categories() {
+	return array(
+		'articles'           => array( 'Articles', 'Written reflections and teaching to encourage your walk with Christ.' ),
+		'testimonies'        => array( 'Testimonies', 'Stories of faith and God’s faithfulness in the lives of our community.' ),
+		'spiritual-materials' => array( 'Spiritual Materials', 'Study resources and downloads to support your growth in faith.' ),
+	);
+}
+
+function wommi_resource_category_url( $slug ) {
+	$category = get_category_by_slug( sanitize_title( $slug ) );
+	if ( $category && ! is_wp_error( $category ) ) {
+		$url = get_category_link( $category->term_id );
+		if ( ! is_wp_error( $url ) ) {
+			return $url;
+		}
+	}
+
+	return add_query_arg( 'category_name', sanitize_title( $slug ), home_url( '/' ) );
+}
+
+function wommi_seed_resource_categories() {
+	if ( get_option( 'wommi_resource_categories_seeded' ) ) {
+		return;
+	}
+	$term_ids = array();
+	foreach ( wommi_resource_categories() as $slug => $resource ) {
+		$term = get_term_by( 'slug', $slug, 'category' );
+		if ( ! $term ) {
+			$term = wp_insert_term( $resource[0], 'category', array( 'slug' => $slug, 'description' => $resource[1] ) );
+			if ( is_wp_error( $term ) ) {
+				return;
+			}
+			$term_ids[ $slug ] = (int) $term['term_id'];
+		} else {
+			$term_ids[ $slug ] = (int) $term->term_id;
+		}
+	}
+
+	$classified_ids = array_values( $term_ids );
+	$articles_id    = $term_ids['articles'];
+	$posts          = get_posts( array(
+		'post_type'      => 'post',
+		'post_status'    => 'publish',
+		'posts_per_page' => -1,
+		'fields'         => 'ids',
+		'post_name__not_in' => array( 'hello-world' ),
+		'no_found_rows'  => true,
+	) );
+	foreach ( $posts as $post_id ) {
+		$current_ids = wp_get_post_categories( $post_id );
+		if ( array_intersect( $current_ids, array_diff( $classified_ids, array( $articles_id ) ) ) ) {
+			continue;
+		}
+		if ( ! in_array( $articles_id, $current_ids, true ) ) {
+			$current_ids[] = $articles_id;
+			wp_set_post_categories( $post_id, $current_ids );
+		}
+	}
+	update_option( 'wommi_resource_categories_seeded', 1, false );
+}
+add_action( 'init', 'wommi_seed_resource_categories', 20 );
 
 function wommi_giving_recipients() {
 	return array(

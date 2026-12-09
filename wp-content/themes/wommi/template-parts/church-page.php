@@ -11,9 +11,6 @@ if ( 'home' === $slug || ! isset( wommi_required_pages()[ $slug ] ) ) {
 $church = wommi_church_details();
 $engagements = wommi_engagements();
 $projects = wommi_projects();
-$forms = array(
-	'connect' => array( 'Take Your Next Step', 'If you prayed the prayer for salvation, we would love to support you in your spiritual growth.' ),
-);
 ?>
 <div class="section wrap inner-content">
 	<?php switch ( $slug ) :
@@ -109,29 +106,41 @@ $forms = array(
 			</div>
 			<?php break;
 		case 'archives': ?>
-			<div class="section-head"><?php wommi_kicker( 'Food for Your Soul' ); ?><h2>Messages, Articles, and Testimonies</h2></div>
-			<div class="detail-grid">
-				<?php foreach ( array( 'messages' => 'Messages from Our Pastor', 'testimonies' => 'Testimonies', 'materials' => 'Spiritual Materials' ) as $key => $title ) : ?>
-					<section class="detail-card" id="<?php echo esc_attr( $key ); ?>"><h2><?php echo esc_html( $title ); ?></h2>
-						<?php if ( 'messages' === $key ) : ?>
-							<a class="text-link" href="<?php echo esc_url( get_post_type_archive_link( 'teaching' ) ); ?>">Explore Teachings <?php wommi_icon( 'arrow' ); ?></a>
-						<?php elseif ( wommi_external_url( $key . '_url' ) ) : ?>
-							<a class="text-link" href="<?php echo esc_url( wommi_external_url( $key . '_url' ) ); ?>">Explore <?php wommi_icon( 'arrow' ); ?></a>
-						<?php else : ?><p>Coming soon.</p><?php endif; ?>
-					</section>
-				<?php endforeach; ?>
-			</div>
-			<section class="reading-panel" id="articles">
-				<h2>Articles</h2>
+			<section class="resource-hub" aria-label="Browse resources">
+				<div class="section-head"><h2>Explore the Library</h2><p>Choose a collection to find messages, stories, and study resources for your walk with God.</p></div>
+				<div class="resource-hub-grid">
+					<?php
+					$teaching_count = (int) wp_count_posts( 'teaching' )->publish;
+					$hub_items = array(
+						array( 'Teachings', 'Messages from our pastor to encourage and build your faith.', get_post_type_archive_link( 'teaching' ), $teaching_count ),
+					);
+					foreach ( wommi_resource_categories() as $category_slug => $resource ) :
+						$category = get_category_by_slug( $category_slug );
+						$hub_items[] = array( $resource[0], $resource[1], wommi_resource_category_url( $category_slug ), $category ? (int) $category->count : 0 );
+					endforeach;
+					foreach ( $hub_items as $hub_item ) : ?>
+						<a class="resource-hub-card" href="<?php echo esc_url( $hub_item[2] ); ?>">
+							<span class="resource-hub-card__eyebrow"><?php echo esc_html( number_format_i18n( $hub_item[3] ) . ' ' . ( 1 === $hub_item[3] ? 'item' : 'items' ) ); ?></span>
+							<h3><?php echo esc_html( $hub_item[0] ); ?></h3>
+							<p><?php echo esc_html( $hub_item[1] ); ?></p>
+							<span class="resource-hub-card__link">Browse collection <?php wommi_icon( 'arrow' ); ?></span>
+						</a>
+					<?php endforeach; ?>
+				</div>
+			</section>
+			<section class="resource-latest" id="articles" aria-labelledby="resource-latest-title">
+				<div class="section-head resource-latest__head"><div><?php wommi_kicker( 'From the Blog' ); ?><h2 id="resource-latest-title">Latest Articles</h2></div><?php wommi_button( 'View All Articles', wommi_resource_category_url( 'articles' ), 'outline' ); ?></div>
 				<?php
-				$starter_post = get_page_by_path( 'hello-world', OBJECT, 'post' );
-				$articles = get_posts( array( 'posts_per_page' => 6, 'post__not_in' => $starter_post ? array( $starter_post->ID ) : array() ) );
+				$article_category = get_category_by_slug( 'articles' );
+				$latest_articles = $article_category ? get_posts( array( 'category' => $article_category->term_id, 'posts_per_page' => 3, 'post_status' => 'publish' ) ) : array();
 				?>
-				<?php if ( $articles ) : ?>
-					<ul class="plain-list"><?php foreach ( $articles as $article ) : ?>
-						<li><a href="<?php echo esc_url( get_permalink( $article ) ); ?>"><?php echo esc_html( get_the_title( $article ) ); ?></a></li>
-					<?php endforeach; ?></ul>
-				<?php else : ?><p>Read the devotional below.</p><?php endif; ?>
+				<?php if ( $latest_articles ) : ?>
+					<div class="resource-post-grid">
+						<?php foreach ( $latest_articles as $resource_post ) : get_template_part( 'template-parts/resource-post-card', null, array( 'post' => $resource_post ) ); endforeach; ?>
+					</div>
+				<?php else : ?>
+					<div class="reading-panel resource-empty"><h3>Articles are on the way</h3><p>New articles will appear here as they are published.</p></div>
+				<?php endif; ?>
 			</section>
 			<section class="reading-panel" id="devotional">
 				<?php wommi_kicker( 'Meditate on This' ); ?>
@@ -139,10 +148,15 @@ $forms = array(
 				<p>When you were born again, your old self died with Christ and was raised to new life (Galatians 2:20; Romans 6:4). In that moment, God gave you a new nature, His own nature. You are born of Him. You carry His life inside you. You are His child.</p>
 				<p>God has reconciled us to Himself through Jesus Christ and has given us the ministry of reconciliation (2 Corinthians 5:18–19).</p>
 			</section>
-			<section class="reading-panel" id="salvation">
-				<h2>Prayer for Salvation and the Baptism of the Holy Spirit</h2><p><?php echo esc_html( wommi_salvation_prayer() ); ?></p>
-				<?php wommi_button( 'I Prayed This Prayer', wommi_page_url( 'connect' ) ); ?>
+			<section class="resource-next-step"><div><h2>Looking for a new beginning?</h2><p>Read a prayer of salvation and let us know if you would like someone from the church to follow up with you.</p></div><?php wommi_button( 'Connect With Us', wommi_page_url( 'connect' ) ); ?></section>
+			<?php break;
+		case 'connect': ?>
+			<section class="reading-panel salvation-panel">
+				<?php wommi_kicker( 'A New Beginning' ); ?>
+				<h2>Prayer for Salvation and the Baptism of the Holy Spirit</h2>
+				<p><?php echo esc_html( wommi_salvation_prayer() ); ?></p>
 			</section>
+			<?php get_template_part( 'template-parts/engagement-form', null, array( 'slug' => 'connect' ) ); ?>
 			<?php break;
 		case 'give': ?>
 			<?php get_template_part( 'template-parts/giving-flow' ); ?>
@@ -260,13 +274,6 @@ $forms = array(
 		default:
 			if ( in_array( $slug, array( 'prayer-request', 'partner', 'invite' ), true ) ) : ?>
 				<?php get_template_part( 'template-parts/engagement-form', null, array( 'slug' => $slug ) ); ?>
-			<?php elseif ( isset( $forms[ $slug ] ) ) : ?>
-				<section class="reading-panel"><h2><?php echo esc_html( $forms[ $slug ][0] ); ?></h2><p><?php echo esc_html( $forms[ $slug ][1] ); ?></p>
-					<?php if ( '' === trim( $page->post_content ) ) : ?>
-						<p>You can reach the ministry team when you visit the church.</p>
-						<?php wommi_button( 'Plan a Visit', wommi_page_url( 'visit' ) ); ?>
-					<?php endif; ?>
-				</section>
 			<?php endif;
 			break;
 	endswitch; ?>

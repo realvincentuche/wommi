@@ -57,9 +57,9 @@ function wommi_menu_fallback( $args = array() ) {
 	}
 	$resource_links = array(
 		'teachings'  => array( 'Teachings', get_post_type_archive_link( 'teaching' ) ),
-		'articles'   => array( 'Articles', wommi_page_url( 'archives', 'articles' ) ),
-		'testimonies' => array( 'Testimonies', wommi_page_url( 'archives', 'testimonies' ) ),
-		'materials'  => array( 'Spiritual Materials', wommi_page_url( 'archives', 'materials' ) ),
+		'articles'   => array( 'Articles', wommi_resource_category_url( 'articles' ) ),
+		'testimonies' => array( 'Testimonies', wommi_resource_category_url( 'testimonies' ) ),
+		'materials'  => array( 'Spiritual Materials', wommi_resource_category_url( 'spiritual-materials' ) ),
 	);
 	$has_submenus = 'primary' === $location && 1 !== (int) ( $args['depth'] ?? 1 );
 	echo '<ul class="menu">';
@@ -83,6 +83,9 @@ function wommi_menu_fallback( $args = array() ) {
 			} elseif ( 'archives' === $slug ) {
 				foreach ( $resource_links as $child_slug => $resource ) {
 					$is_current = 'teachings' === $child_slug && ( is_post_type_archive( 'teaching' ) || is_singular( 'teaching' ) || is_tax( array( 'teaching_category', 'teaching_tag' ) ) );
+					$is_current = $is_current || ( 'articles' === $child_slug && is_category( 'articles' ) );
+					$is_current = $is_current || ( 'testimonies' === $child_slug && is_category( 'testimonies' ) );
+					$is_current = $is_current || ( 'materials' === $child_slug && is_category( 'spiritual-materials' ) );
 					printf( '<li><a href="%s"%s>%s</a></li>', esc_url( $resource[1] ), $is_current ? ' aria-current="page"' : '', esc_html( $resource[0] ) );
 				}
 			} else {
@@ -137,7 +140,7 @@ function wommi_required_pages() {
 		'ministry' => 'Our Ministry',
 		'vision-projects' => 'Vision Projects',
 		'visit' => 'Plan a Visit',
-		'archives' => 'Archives',
+		'archives' => 'Resources',
 		'give' => 'Give',
 		'contact' => 'Contact Us',
 		'prayer-request' => 'Prayer Request',
@@ -149,11 +152,12 @@ function wommi_required_pages() {
 }
 
 function wommi_customize( $customizer ) {
-	$customizer->add_section( 'wommi_contact', array( 'title' => __( 'Wommi links', 'wommi' ) ) );
-	foreach ( array( 'giving_url' => 'Online giving URL', 'seed_url' => 'Sow a Seed URL', 'messages_url' => 'Sermon archive URL', 'testimonies_url' => 'Testimonies URL', 'materials_url' => 'Spiritual materials URL', 'youtube_url' => 'YouTube URL', 'facebook_url' => 'Facebook URL', 'instagram_url' => 'Instagram URL' ) as $key => $label ) {
+	$customizer->add_section( 'wommi_social', array( 'title' => __( 'WOMMI Social Profiles', 'wommi' ) ) );
+	foreach ( array( 'youtube_url' => 'YouTube URL', 'facebook_url' => 'Facebook URL', 'instagram_url' => 'Instagram URL' ) as $key => $label ) {
 		$customizer->add_setting( 'wommi_' . $key, array( 'sanitize_callback' => 'esc_url_raw' ) );
-		$customizer->add_control( 'wommi_' . $key, array( 'section' => 'wommi_contact', 'label' => $label, 'type' => 'url' ) );
+		$customizer->add_control( 'wommi_' . $key, array( 'section' => 'wommi_social', 'label' => $label, 'type' => 'url' ) );
 	}
+	$customizer->add_section( 'wommi_contact', array( 'title' => __( 'WOMMI Contact Details', 'wommi' ) ) );
 	$customizer->add_setting( 'wommi_public_email', array( 'default' => wommi_church_details()['email'], 'sanitize_callback' => 'sanitize_email' ) );
 	$customizer->add_control( 'wommi_public_email', array( 'section' => 'wommi_contact', 'label' => __( 'Public email address', 'wommi' ), 'type' => 'email' ) );
 	$customizer->add_setting( 'wommi_public_phone', array( 'sanitize_callback' => 'sanitize_text_field' ) );
@@ -161,9 +165,40 @@ function wommi_customize( $customizer ) {
 }
 add_action( 'customize_register', 'wommi_customize' );
 
-function wommi_external_url( $key ) {
+function wommi_social_profile_url( $key ) {
 	return get_theme_mod( 'wommi_' . $key, '' );
 }
+
+function wommi_clean_resource_menu_items( $items, $args ) {
+	if ( empty( $args->theme_location ) || 'primary' !== $args->theme_location ) {
+		return $items;
+	}
+	$resource_parent_ids = array();
+	foreach ( $items as $item ) {
+		$page = 'page' === $item->object ? get_post( $item->object_id ) : null;
+		if ( ( $page && 'archives' === $page->post_name ) || in_array( strtolower( trim( $item->title ) ), array( 'archives', 'resources' ), true ) ) {
+			$item->title = __( 'Resources', 'wommi' );
+			$resource_parent_ids[] = (int) $item->ID;
+		}
+	}
+	$resource_targets = array(
+		'teachings' => get_post_type_archive_link( 'teaching' ),
+		'articles' => wommi_resource_category_url( 'articles' ),
+		'testimonies' => wommi_resource_category_url( 'testimonies' ),
+		'spiritual materials' => wommi_resource_category_url( 'spiritual-materials' ),
+	);
+	foreach ( $items as $item ) {
+		if ( ! in_array( (int) $item->menu_item_parent, $resource_parent_ids, true ) ) {
+			continue;
+		}
+		$label = strtolower( trim( wp_strip_all_tags( $item->title ) ) );
+		if ( isset( $resource_targets[ $label ] ) && $resource_targets[ $label ] ) {
+			$item->url = $resource_targets[ $label ];
+		}
+	}
+	return $items;
+}
+add_filter( 'wp_nav_menu_objects', 'wommi_clean_resource_menu_items', 10, 2 );
 
 function wommi_seed_pages() {
 	$ids = array();

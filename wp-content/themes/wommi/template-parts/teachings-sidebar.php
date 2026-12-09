@@ -75,6 +75,7 @@ $render_list = static function ( $items ) {
 		</form>
 	</section>
 
+	<?php if ( is_singular( 'teaching' ) ) : ?>
 	<section class="teaching-widget">
 		<h2 class="teaching-widget__title"><?php esc_html_e( 'Latest Teachings', 'wommi' ); ?></h2>
 		<?php if ( $latest ) : ?>
@@ -86,6 +87,7 @@ $render_list = static function ( $items ) {
 			<p class="teaching-widget__empty"><?php esc_html_e( 'New teachings will appear here.', 'wommi' ); ?></p>
 		<?php endif; ?>
 	</section>
+	<?php endif; ?>
 
 	<section class="teaching-widget">
 		<h2 class="teaching-widget__title"><?php esc_html_e( 'Topics', 'wommi' ); ?></h2>

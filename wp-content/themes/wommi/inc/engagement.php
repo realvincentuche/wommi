@@ -47,6 +47,18 @@ function wommi_engagement_form_config( $slug ) {
 			),
 			'required' => array( 'name', 'email', 'ministry_name', 'desired_dates' ),
 		),
+		'connect' => array(
+			'label'   => 'Salvation prayer follow-up',
+			'subject' => 'Salvation prayer follow-up',
+			'card_title' => 'Take Your Next Step',
+			'form_intro' => 'If you prayed the prayer above, share your details and someone from our church will contact you to support your next steps in faith.',
+			'fields'  => array(
+				'name'  => array( 'label' => 'Full name', 'type' => 'text', 'autocomplete' => 'name', 'required' => true, 'maxlength' => 120 ),
+				'email' => array( 'label' => 'Email address', 'type' => 'email', 'autocomplete' => 'email', 'required' => true, 'maxlength' => 254 ),
+				'phone' => array( 'label' => 'Phone number', 'type' => 'tel', 'autocomplete' => 'tel', 'required' => true, 'maxlength' => 40 ),
+			),
+			'required' => array( 'name', 'email', 'phone' ),
+		),
 		'membership' => array(
 			'label'   => 'Membership inquiry',
 			'subject' => 'Membership inquiry',

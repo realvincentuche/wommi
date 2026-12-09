@@ -21,7 +21,7 @@ get_template_part( 'template-parts/site-cta' );
 			<nav class="footer-social" aria-label="Social media">
 				<?php foreach ( $socials as $key => $social ) : ?>
 					<?php
-					$profile_url = wommi_external_url( $key . '_url' );
+					$profile_url = wommi_social_profile_url( $key . '_url' );
 					$label = $profile_url ? $social[0] : $social[0] . ' homepage';
 					?>
 					<a href="<?php echo esc_url( $profile_url ?: $social[1] ); ?>" aria-label="<?php echo esc_attr( $label ); ?>"><?php wommi_icon( $key ); ?></a>
