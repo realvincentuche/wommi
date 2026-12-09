@@ -319,7 +319,7 @@ html:not(.js) .site-nav .menu-item-has-children:not(:hover):not(:focus-within) >
 .footer-base { color: var(--ink); background: var(--gold); font-size: .82rem; padding-block: 12px; }
 .footer-base > .wrap { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding-inline-end: 38px; }
 .footer-credit { display: inline-flex; align-items: center; gap: 4px; }
-.footer-credit > .icon { width: 1em; height: 1em; color: #a61b1b; }
+.footer-credit > .icon { width: 1em; height: 1em; color: #a61b1b; fill: currentColor; }
 .footer-credit__link { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; }
 .footer-credit__link .icon { width: .9em; height: .9em; }
 .back-to-top { position: fixed; right: max(17px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom)); z-index: 20; display: grid; place-items: center; width: 55px; height: 55px; border-radius: 50%; background: conic-gradient(var(--gold) var(--scroll-progress, 0%), #397b6e var(--scroll-progress, 0%)); box-shadow: 0 7px 24px #092d2770; color: var(--gold); opacity: 0; visibility: hidden; translate: 0 8px; transition: opacity .24s, translate .24s, visibility .24s; }
