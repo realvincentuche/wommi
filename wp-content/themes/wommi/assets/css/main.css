@@ -507,8 +507,20 @@ html:not(.js) .site-nav .menu-item-has-children:not(:hover):not(:focus-within) >
 	.back-to-top > span { width: 41px; height: 41px; }
 }
 @media (max-width: 355px) {
+	.announcement { gap: 5px; padding: 4px 8px; font-size: .75rem; }
+	.announcement .announcement__give { padding-inline: 8px; }
 	.header-cta { display: none; }
 	.menu-toggle { margin-left: auto; }
+	.back-to-top { display: none; }
+	.membership-section { padding-inline: 16px; }
+	.membership-section__layout, .membership-section__layout > *, .membership-timeline,
+	.membership-timeline li, .membership-timeline__content, .membership-section__inquiry,
+	.membership-section__inquiry .engagement-form { min-width: 0; }
+	.membership-timeline li { grid-template-columns: 44px minmax(0, 1fr); gap: 12px; }
+	.membership-timeline::before { top: 22px; bottom: 22px; left: 21px; }
+	.membership-timeline__number { width: 44px; height: 44px; }
+	.membership-timeline__content h3, .membership-timeline__content p { overflow-wrap: anywhere; }
+	.membership-section__inquiry .engagement-form { width: 100%; }
 }
 @media (max-width: 880px), (hover: none) and (pointer: coarse) {
 	.hero__controls { display: none; }
