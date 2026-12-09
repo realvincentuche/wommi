@@ -62,7 +62,15 @@ function wommi_beliefs() {
 		'mission' => array( 'Our Mission', 'To seek and save the lost. We teach and preach the uncompromising Word of God simply, practically, and deeply so every soul can meet Jesus.', 'Mark 16:15' ),
 		'beliefs' => array( 'What We Believe', 'Christianity is the life of Christ in you. Through the Holy Spirit, we are made one spirit with Him, heavenly sons and daughters of God, right here on earth.', 'Colossians 3:3' ),
 		'philosophy' => array( 'Our Philosophy', 'God is love. We love the world He loves, and we go after the lost until they’re found. People are the point.', '' ),
-		'doctrine' => array( 'Our Doctrine', 'The Holy Spirit is our only teacher. Jesus is Lord, the Word who was with God and was God. We hold to the Trinity: Father, Son, and Holy Spirit. We believe Scripture is God’s living, present voice and that baptism is by full immersion. We walk daily in God’s purpose and in the abundant life Jesus died to give us.', 'John 1:1' ),
+		'doctrine' => array(
+			'Our Doctrine',
+			array(
+				array( 'The Holy Spirit', 'Our only teacher.', '' ),
+				array( 'Jesus and the Trinity', 'Jesus is Lord, the Word who was with God and was God. We hold to the Trinity: Father, Son, and Holy Spirit.', 'John 1:1' ),
+				array( 'Scripture and baptism', 'Scripture is God’s living, present voice. Baptism is by full immersion.', '' ),
+				array( 'The Christian life', 'We walk daily in God’s purpose and in the abundant life Jesus died to give us.', '' ),
+			),
+		),
 		'mandate' => array( 'Our Mandate', 'Word of Mouth Ministries was born in York, Pennsylvania, in a quiet-time encounter with the Lord through 2 Corinthians 5:17–18. God was calling His people back to their true reality in Christ. Every message we preach flows from that encounter with His love.', 'Jeremiah 1:5' ),
 	);
 }

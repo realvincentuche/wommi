@@ -61,13 +61,25 @@ $projects = wommi_projects();
 					<p class="scripture"><?php echo esc_html( $beliefs['beliefs'][2] ); ?></p>
 				</div>
 				<div class="about-beliefs__support">
-					<?php foreach ( array( 'philosophy', 'doctrine' ) as $key ) : ?>
-						<article class="about-belief-card" id="<?php echo esc_attr( $key ); ?>">
-							<h3><?php echo esc_html( $beliefs[ $key ][0] ); ?></h3>
-							<p><?php echo esc_html( $beliefs[ $key ][1] ); ?></p>
-							<?php if ( $beliefs[ $key ][2] ) : ?><p class="scripture"><?php echo esc_html( $beliefs[ $key ][2] ); ?></p><?php endif; ?>
-						</article>
-					<?php endforeach; ?>
+					<section class="about-philosophy" id="philosophy" aria-labelledby="about-philosophy-title">
+						<h3 id="about-philosophy-title"><?php echo esc_html( $beliefs['philosophy'][0] ); ?></h3>
+						<blockquote><p><?php echo esc_html( $beliefs['philosophy'][1] ); ?></p></blockquote>
+					</section>
+					<section class="about-doctrine" id="doctrine" aria-labelledby="about-doctrine-title">
+						<h3 id="about-doctrine-title"><?php echo esc_html( $beliefs['doctrine'][0] ); ?></h3>
+						<ol class="about-doctrine__list">
+							<?php foreach ( $beliefs['doctrine'][1] as $index => $principle ) : ?>
+								<li class="about-doctrine__item">
+									<span class="about-doctrine__number" aria-hidden="true"><?php echo esc_html( sprintf( '%02d', $index + 1 ) ); ?></span>
+									<div>
+										<strong><?php echo esc_html( $principle[0] ); ?></strong>
+										<p><?php echo esc_html( $principle[1] ); ?></p>
+										<?php if ( $principle[2] ) : ?><p class="scripture"><?php echo esc_html( $principle[2] ); ?></p><?php endif; ?>
+									</div>
+								</li>
+							<?php endforeach; ?>
+						</ol>
+					</section>
 				</div>
 			</section>
 
@@ -96,13 +108,12 @@ $projects = wommi_projects();
 				</div>
 			</section>
 
-			<section class="about-next" aria-labelledby="about-next-title">
-				<h2 id="about-next-title">Plan a Visit or Explore Vision Projects</h2>
+			<nav class="about-next" aria-label="Explore the church">
 				<div class="about-next__actions">
 					<?php wommi_button( 'Plan a Visit', wommi_page_url( 'visit' ) ); ?>
 					<?php wommi_button( 'Explore Vision Projects', wommi_page_url( 'vision-projects' ), 'outline' ); ?>
 				</div>
-			</section>
+			</nav>
 			<?php break;
 		case 'ministry': ?>
 			<div class="section-head"><h2>Ways to Engage</h2><p>However the Lord leads you, there’s a place for you here.</p></div>

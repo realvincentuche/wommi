@@ -370,8 +370,20 @@ html:not(.js) .site-nav .menu-item-has-children:not(:hover):not(:focus-within) >
 .about-beliefs__feature { max-width: 960px; margin-inline: auto; padding: clamp(26px, 4vw, 50px); border-radius: 14px; color: #fff; background: #104d41; }
 .about-beliefs__feature > p:first-child { max-width: 62ch; margin: 0; color: #fff; font: 500 clamp(1.25rem, 2.4vw, 1.8rem)/1.5 var(--heading); }
 .about-beliefs__feature .scripture { margin: 18px 0 0; color: var(--gold); font-weight: 700; }
-.about-beliefs__support { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 18px; }
-.about-belief-card { padding: clamp(22px, 3vw, 34px); border: 1px solid var(--border); border-radius: 12px; background: var(--cream); }
+.about-beliefs__support { display: grid; grid-template-columns: minmax(250px, .78fr) minmax(0, 1.22fr); gap: clamp(20px, 3vw, 34px); align-items: stretch; margin-top: 18px; }
+.about-philosophy { display: flex; flex-direction: column; justify-content: center; min-height: 100%; padding: clamp(26px, 3.8vw, 44px); overflow: hidden; border-radius: 14px; color: #fff; background: radial-gradient(circle at 100% 0, #176356, transparent 54%), var(--deep); }
+.about-philosophy h3, .about-doctrine h3 { margin: 0; color: var(--deep); font-size: clamp(1.45rem, 2.3vw, 2rem); }
+.about-philosophy h3 { color: var(--gold); }
+.about-philosophy blockquote { margin: 22px 0 0; padding: 0; border: 0; }
+.about-philosophy blockquote p { margin: 0; color: #fff; font: 500 clamp(1.25rem, 2.2vw, 1.8rem)/1.55 var(--heading); text-wrap: pretty; }
+.about-doctrine { min-width: 0; padding: 4px 0; }
+.about-doctrine__list { display: grid; gap: 0; margin: 8px 0 0; padding: 0; list-style: none; }
+.about-doctrine__item { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 13px; align-items: start; padding: 14px 0; border-bottom: 1px solid var(--border); }
+.about-doctrine__number { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; color: var(--deep); background: #e7eee8; font-size: .72rem; font-weight: 700; }
+.about-doctrine__item > div { min-width: 0; }
+.about-doctrine__item strong { color: var(--deep); font-weight: 700; }
+.about-doctrine__item p { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
+.about-doctrine__item .scripture { color: #346757; font-size: .84rem; font-weight: 700; }
 .about-mandate { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, .42fr); gap: clamp(24px, 4vw, 54px); align-items: center; padding: clamp(26px, 4vw, 48px); border-left: 5px solid var(--gold); border-radius: 0 14px 14px 0; background: #eef3ed; }
 .about-mandate h2 { margin: 0; color: var(--deep); font-size: clamp(1.8rem, 3vw, 2.5rem); }
 .about-mandate__copy > p:last-child { max-width: 68ch; margin: 14px 0 0; color: var(--muted); line-height: 1.7; }
@@ -387,9 +399,8 @@ html:not(.js) .site-nav .menu-item-has-children:not(:hover):not(:focus-within) >
 .about-founder__fact span { color: var(--muted); font-size: .86rem; line-height: 1.4; }
 .about-founder__copy h2 { max-width: 18ch; margin: 0; color: var(--deep); font-size: clamp(1.9rem, 3vw, 2.7rem); text-wrap: balance; }
 .about-founder__copy > p { max-width: 66ch; margin: 16px 0 0; color: var(--muted); line-height: 1.75; }
-.about-next { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 22px 30px; padding: clamp(24px, 4vw, 42px); border-radius: 14px; color: #fff; background: var(--deep); }
-.about-next h2 { max-width: 22ch; margin: 0; color: #fff; font-size: clamp(1.65rem, 2.7vw, 2.35rem); text-wrap: balance; }
-.about-next__actions { margin-top: 0; }
+.about-next { display: grid; justify-items: center; padding: clamp(24px, 4vw, 42px); border-radius: 14px; background: var(--deep); }
+.about-next__actions { justify-content: center; width: 100%; margin-top: 0; }
 .about-next .pill--outline { border-color: #ffffff8c; }
 .detail-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .detail-card, .reading-panel { background: var(--cream); padding: clamp(18px, 2.8vw, 38px); border: 1px solid var(--border); border-radius: 10px; }
@@ -559,7 +570,6 @@ html:not(.js) .site-nav .menu-item-has-children:not(:hover):not(:focus-within) >
 	.split--about { gap: 25px; }
 	.about-founder, .about-mandate { grid-template-columns: minmax(0, 1fr); }
 	.about-founder__identity { width: min(100%, 420px); margin-inline: auto; }
-	.about-next { align-items: flex-start; flex-direction: column; }
 	.about-copy { align-self: center; padding-top: 0; }
 	.photo-grid, .tile-grid, .detail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	.footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
