@@ -10,7 +10,7 @@
 <?php wp_body_open(); ?>
 <a class="skip-link" href="#main"><?php esc_html_e( 'Skip to content', 'wommi' ); ?></a>
 <div class="announcement" id="site-top" tabindex="-1">
-	<a href="<?php echo esc_url( is_front_page() ? '#visit' : wommi_page_url( 'visit' ) ); ?>"><?php wommi_icon( 'calendar' ); ?> <span>Join us this Sunday at 9:00 a.m.</span></a>
+	<a href="<?php echo esc_url( is_front_page() ? '#visit' : wommi_page_url( 'visit' ) ); ?>"><?php wommi_icon( 'calendar' ); ?> <span>Join us for Sunday worship in York, PA</span></a>
 	<a class="announcement__give" href="<?php echo esc_url( wommi_page_url( 'give' ) ); ?>">Ways to Give</a>
 </div>
 <header class="site-header">

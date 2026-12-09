@@ -7,7 +7,7 @@ if ( ! $on_archive && ! is_front_page() ) {
 	return;
 }
 
-$featured = wommi_featured_teachings();
+$featured = wommi_featured_teachings( is_front_page() ? 3 : 8 );
 
 if ( ! $featured ) {
 	return;
@@ -22,6 +22,9 @@ $is_carousel = $count >= 5;
 			<h2 class="featured-teachings__title" id="featured-teachings-title"><?php esc_html_e( 'Featured Teachings', 'wommi' ); ?></h2>
 			<p class="featured-teachings__note"><?php esc_html_e( 'Selected by the pastor.', 'wommi' ); ?></p>
 		</div>
+		<?php if ( is_front_page() ) : ?>
+			<a class="text-link" href="<?php echo esc_url( get_post_type_archive_link( 'teaching' ) ); ?>">All Teachings <?php wommi_icon( 'arrow' ); ?></a>
+		<?php endif; ?>
 		<?php if ( $is_carousel ) : ?>
 			<div class="featured-teachings__controls">
 				<button class="featured-teachings__control featured-teachings__control--prev" type="button" data-featured-step="-1" aria-label="<?php esc_attr_e( 'Previous featured teaching', 'wommi' ); ?>"><?php wommi_icon( 'arrow' ); ?></button>
