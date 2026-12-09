@@ -93,6 +93,7 @@ if ( is_404() ) {
 		$title = __( 'Resources', 'wommi' );
 		$kicker = __( 'Explore and Grow', 'wommi' );
 		$intro = __( 'Explore teachings, articles, testimonies, and spiritual materials to strengthen your walk with God.', 'wommi' );
+		$show_home = false;
 	} elseif ( is_page( 'connect' ) ) {
 		$title = __( 'Connect With Us', 'wommi' );
 		$kicker = __( 'Your Next Step', 'wommi' );
