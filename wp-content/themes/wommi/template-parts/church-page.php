@@ -54,32 +54,33 @@ $projects = wommi_projects();
 			<section class="about-beliefs" id="beliefs" aria-labelledby="about-beliefs-title">
 				<header class="about-section-head">
 					<?php wommi_kicker( 'Our Faith' ); ?>
-					<h2 id="about-beliefs-title">What We Believe</h2>
+					<h2 id="about-beliefs-title">What guides our church</h2>
 				</header>
-				<div class="about-beliefs__feature">
-					<p><?php echo esc_html( $beliefs['beliefs'][1] ); ?></p>
-					<p class="scripture"><?php echo esc_html( $beliefs['beliefs'][2] ); ?></p>
-				</div>
-				<div class="about-beliefs__support">
-					<section class="about-philosophy" id="philosophy" aria-labelledby="about-philosophy-title">
-						<h3 id="about-philosophy-title"><?php echo esc_html( $beliefs['philosophy'][0] ); ?></h3>
-						<blockquote><p><?php echo esc_html( $beliefs['philosophy'][1] ); ?></p></blockquote>
-					</section>
-					<section class="about-doctrine" id="doctrine" aria-labelledby="about-doctrine-title">
-						<h3 id="about-doctrine-title"><?php echo esc_html( $beliefs['doctrine'][0] ); ?></h3>
+				<div class="about-beliefs__cards">
+					<article class="about-belief-card about-belief-card--beliefs">
+						<span class="about-belief-card__index" aria-hidden="true">01</span>
+						<h3><?php echo esc_html( $beliefs['beliefs'][0] ); ?></h3>
+						<p class="about-belief-card__statement"><?php echo esc_html( $beliefs['beliefs'][1] ); ?></p>
+						<p class="scripture"><?php echo esc_html( $beliefs['beliefs'][2] ); ?></p>
+					</article>
+					<article class="about-belief-card about-belief-card--philosophy" id="philosophy">
+						<span class="about-belief-card__index" aria-hidden="true">02</span>
+						<h3><?php echo esc_html( $beliefs['philosophy'][0] ); ?></h3>
+						<p class="about-belief-card__statement"><?php echo esc_html( $beliefs['philosophy'][1] ); ?></p>
+					</article>
+					<article class="about-belief-card about-belief-card--doctrine" id="doctrine">
+						<span class="about-belief-card__index" aria-hidden="true">03</span>
+						<h3><?php echo esc_html( $beliefs['doctrine'][0] ); ?></h3>
 						<ol class="about-doctrine__list">
-							<?php foreach ( $beliefs['doctrine'][1] as $index => $principle ) : ?>
+							<?php foreach ( $beliefs['doctrine'][1] as $principle ) : ?>
 								<li class="about-doctrine__item">
-									<span class="about-doctrine__number" aria-hidden="true"><?php echo esc_html( sprintf( '%02d', $index + 1 ) ); ?></span>
-									<div>
-										<strong><?php echo esc_html( $principle[0] ); ?></strong>
-										<p><?php echo esc_html( $principle[1] ); ?></p>
-										<?php if ( $principle[2] ) : ?><p class="scripture"><?php echo esc_html( $principle[2] ); ?></p><?php endif; ?>
-									</div>
+									<strong><?php echo esc_html( $principle[0] ); ?></strong>
+									<p><?php echo esc_html( $principle[1] ); ?></p>
+									<?php if ( $principle[2] ) : ?><p class="scripture"><?php echo esc_html( $principle[2] ); ?></p><?php endif; ?>
 								</li>
 							<?php endforeach; ?>
 						</ol>
-					</section>
+					</article>
 				</div>
 			</section>
 
@@ -108,12 +109,17 @@ $projects = wommi_projects();
 				</div>
 			</section>
 
-			<nav class="about-next" aria-label="Explore the church">
+			<section class="about-next" aria-labelledby="about-next-title">
+				<div class="about-next__copy">
+					<?php wommi_kicker( 'Keep exploring' ); ?>
+					<h2 id="about-next-title">The ministry in practice</h2>
+					<p>Word of Mouth Church International is based in York, Pennsylvania. The seven vision projects put its ministry into practice in communities.</p>
+				</div>
 				<div class="about-next__actions">
 					<?php wommi_button( 'Plan a Visit', wommi_page_url( 'visit' ) ); ?>
 					<?php wommi_button( 'Explore Vision Projects', wommi_page_url( 'vision-projects' ), 'outline' ); ?>
 				</div>
-			</nav>
+			</section>
 			<?php break;
 		case 'ministry': ?>
 			<div class="section-head"><h2>Ways to Engage</h2><p>However the Lord leads you, there’s a place for you here.</p></div>

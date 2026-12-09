@@ -367,23 +367,25 @@ html:not(.js) .site-nav .menu-item-has-children:not(:hover):not(:focus-within) >
 .about-scripture p { max-width: 24ch; margin: 0; color: #fff; font: 500 clamp(1.8rem, 4vw, 3.25rem)/1.12 var(--heading); letter-spacing: -.025em; text-wrap: balance; }
 .about-scripture cite { color: var(--gold); font-size: .95rem; font-style: normal; font-weight: 700; }
 .about-beliefs { scroll-margin-top: calc(var(--header-height) + 24px); }
-.about-beliefs__feature { max-width: 960px; margin-inline: auto; padding: clamp(26px, 4vw, 50px); border-radius: 14px; color: #fff; background: #104d41; }
-.about-beliefs__feature > p:first-child { max-width: 62ch; margin: 0; color: #fff; font: 500 clamp(1.25rem, 2.4vw, 1.8rem)/1.5 var(--heading); }
-.about-beliefs__feature .scripture { margin: 18px 0 0; color: var(--gold); font-weight: 700; }
-.about-beliefs__support { display: grid; grid-template-columns: minmax(250px, .78fr) minmax(0, 1.22fr); gap: clamp(20px, 3vw, 34px); align-items: stretch; margin-top: 18px; }
-.about-philosophy { display: flex; flex-direction: column; justify-content: center; min-height: 100%; padding: clamp(26px, 3.8vw, 44px); overflow: hidden; border-radius: 14px; color: #fff; background: radial-gradient(circle at 100% 0, #176356, transparent 54%), var(--deep); }
-.about-philosophy h3, .about-doctrine h3 { margin: 0; color: var(--deep); font-size: clamp(1.45rem, 2.3vw, 2rem); }
-.about-philosophy h3 { color: var(--gold); }
-.about-philosophy blockquote { margin: 22px 0 0; padding: 0; border: 0; }
-.about-philosophy blockquote p { margin: 0; color: #fff; font: 500 clamp(1.25rem, 2.2vw, 1.8rem)/1.55 var(--heading); text-wrap: pretty; }
-.about-doctrine { min-width: 0; padding: 4px 0; }
-.about-doctrine__list { display: grid; gap: 0; margin: 8px 0 0; padding: 0; list-style: none; }
-.about-doctrine__item { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 13px; align-items: start; padding: 14px 0; border-bottom: 1px solid var(--border); }
-.about-doctrine__number { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; color: var(--deep); background: #e7eee8; font-size: .72rem; font-weight: 700; }
-.about-doctrine__item > div { min-width: 0; }
-.about-doctrine__item strong { color: var(--deep); font-weight: 700; }
-.about-doctrine__item p { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
-.about-doctrine__item .scripture { color: #346757; font-size: .84rem; font-weight: 700; }
+.about-beliefs__cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
+.about-belief-card { position: relative; display: flex; min-width: 0; flex-direction: column; padding: clamp(23px, 2.6vw, 34px); overflow: hidden; border: 1px solid var(--border); border-radius: 15px; background: linear-gradient(145deg, #fff, #f2f5f0); box-shadow: 0 12px 34px #173d2b0c; }
+.about-belief-card::before { position: absolute; inset: 0 0 auto; height: 4px; background: var(--gold); content: ""; }
+.about-belief-card__index { display: grid; place-items: center; width: 38px; height: 38px; margin-bottom: 24px; border: 1px solid #dbe4dc; border-radius: 50%; color: #346757; background: #fff; font-size: .75rem; font-weight: 700; }
+.about-belief-card h3 { margin: 0; color: var(--deep); font-size: clamp(1.3rem, 1.8vw, 1.65rem); line-height: 1.2; text-wrap: balance; }
+.about-belief-card p { margin: 14px 0 0; color: var(--muted); line-height: 1.65; }
+.about-belief-card .about-belief-card__statement { font: 500 clamp(1.08rem, 1.4vw, 1.28rem)/1.55 var(--heading); text-wrap: pretty; }
+.about-belief-card .scripture { margin-top: auto; padding-top: 20px; color: #346757; font-size: .9rem; font-weight: 700; }
+.about-belief-card--beliefs .about-belief-card__statement { color: var(--deep); }
+.about-belief-card--philosophy { justify-content: center; border-color: #104d41; color: #fff; background: radial-gradient(circle at 100% 0, #176356, transparent 54%), var(--deep); }
+.about-belief-card--philosophy::before { background: var(--gold); }
+.about-belief-card--philosophy .about-belief-card__index { border-color: #ffffff40; color: var(--gold); background: #ffffff0d; }
+.about-belief-card--philosophy h3 { color: #fff; }
+.about-belief-card--philosophy .about-belief-card__statement { margin-top: 20px; color: #fff; font-size: clamp(1.25rem, 1.8vw, 1.65rem); }
+.about-doctrine__list { display: grid; gap: 0; margin: 13px 0 0; padding: 0; list-style: none; }
+.about-doctrine__item { padding: 9px 0; border-top: 1px solid var(--border); }
+.about-doctrine__item strong { color: var(--deep); font-size: .9rem; font-weight: 700; }
+.about-doctrine__item p { margin: 3px 0 0; font-size: .82rem; line-height: 1.45; }
+.about-doctrine__item .scripture { margin-top: 4px; padding-top: 0; color: #346757; font-size: .78rem; font-weight: 700; }
 .about-mandate { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, .42fr); gap: clamp(24px, 4vw, 54px); align-items: center; padding: clamp(26px, 4vw, 48px); border-left: 5px solid var(--gold); border-radius: 0 14px 14px 0; background: #eef3ed; }
 .about-mandate h2 { margin: 0; color: var(--deep); font-size: clamp(1.8rem, 3vw, 2.5rem); }
 .about-mandate__copy > p:last-child { max-width: 68ch; margin: 14px 0 0; color: var(--muted); line-height: 1.7; }
@@ -399,9 +401,20 @@ html:not(.js) .site-nav .menu-item-has-children:not(:hover):not(:focus-within) >
 .about-founder__fact span { color: var(--muted); font-size: .86rem; line-height: 1.4; }
 .about-founder__copy h2 { max-width: 18ch; margin: 0; color: var(--deep); font-size: clamp(1.9rem, 3vw, 2.7rem); text-wrap: balance; }
 .about-founder__copy > p { max-width: 66ch; margin: 16px 0 0; color: var(--muted); line-height: 1.75; }
-.about-next { display: grid; justify-items: center; padding: clamp(24px, 4vw, 42px); border-radius: 14px; background: var(--deep); }
-.about-next__actions { justify-content: center; width: 100%; margin-top: 0; }
+.about-next { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(24px, 4vw, 48px); align-items: center; padding: clamp(28px, 4.5vw, 52px); border-radius: 16px; background: radial-gradient(circle at 100% 0, #176356, transparent 48%), var(--deep); }
+.about-next__copy { max-width: 620px; }
+.about-next__copy .kicker { color: var(--gold); }
+.about-next__copy h2 { margin: 0; color: #fff; font-size: clamp(1.8rem, 3vw, 2.6rem); text-wrap: balance; }
+.about-next__copy > p:last-child { max-width: 60ch; margin: 12px 0 0; color: #e6efeb; line-height: 1.7; }
+.about-next__actions { justify-content: flex-end; width: 100%; margin-top: 0; }
 .about-next .pill--outline { border-color: #ffffff8c; }
+@media (max-width: 960px) {
+	.about-beliefs__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.about-belief-card--doctrine { grid-column: 1 / -1; }
+	.about-doctrine__list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 22px; }
+	.about-next { grid-template-columns: minmax(0, 1fr); }
+	.about-next__actions { justify-content: flex-start; }
+}
 .detail-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .detail-card, .reading-panel { background: var(--cream); padding: clamp(18px, 2.8vw, 38px); border: 1px solid var(--border); border-radius: 10px; }
 .detail-card h2, .reading-panel h2 { font-size: clamp(1.55rem, 2.6vw, 2.25rem); }
@@ -596,7 +609,8 @@ html:not(.js) .site-nav .menu-item-has-children:not(:hover):not(:focus-within) >
 	.hero__avatars img + img { margin-left: -13px; }
 	.section { padding-block: 58px; }
 	.split, .section-head--split, .photo-grid, .tile-grid, .detail-grid, .gathering-grid { grid-template-columns: minmax(0, 1fr); }
-	.about-purpose__grid, .about-beliefs__support { grid-template-columns: minmax(0, 1fr); }
+	.about-purpose__grid, .about-beliefs__cards, .about-doctrine__list { grid-template-columns: minmax(0, 1fr); }
+	.about-belief-card--doctrine { grid-column: auto; }
 	.about-purpose__card { min-height: 0; }
 	.about-purpose__number { margin-bottom: 18px; }
 	.about-intro__actions, .about-next__actions { gap: 10px; }
