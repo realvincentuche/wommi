@@ -17,6 +17,18 @@ function wommi_setup() {
 }
 add_action( 'after_setup_theme', 'wommi_setup' );
 
+function wommi_theme_site_icon() {
+	remove_action( 'wp_head', 'wp_site_icon', 99 );
+	add_action( 'wp_head', 'wommi_print_site_icon', 99 );
+}
+add_action( 'after_setup_theme', 'wommi_theme_site_icon', 20 );
+
+function wommi_print_site_icon() {
+	$icon_url = get_theme_file_uri( 'assets/images/wommi-favicon.png' );
+	echo '<link rel="icon" href="' . esc_url( $icon_url ) . '" type="image/png" sizes="512x512">' . "\n";
+	echo '<link rel="apple-touch-icon" href="' . esc_url( $icon_url ) . '">' . "\n";
+}
+
 function wommi_assets() {
 	$version = wp_get_theme()->get( 'Version' );
 	wp_enqueue_style( 'wommi-fonts', 'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap', array(), null );
@@ -330,6 +342,7 @@ function wommi_icon( $name ) {
 		'pin' => '<path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
 		'book' => '<path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1v14"/>',
 		'heart' => '<path d="M12 20 4.5 12.7a4.8 4.8 0 1 1 6.8-6.8l.7.7.7-.7a4.8 4.8 0 1 1 6.8 6.8Z"/>',
+		'external' => '<path d="M14 3h7v7m0-7-10 10"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
 		'people' => '<circle cx="9" cy="8" r="3"/><path d="M3 21v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2m1-16a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v2"/>',
 		'cross' => '<path d="M12 3v18M6 9h12"/>',
 		'menu' => '<path d="M4 6h16M4 12h16M4 18h16"/>',
@@ -353,13 +366,9 @@ function wommi_kicker( $text ) {
 }
 
 function wommi_brand() {
-	if ( has_custom_logo() ) {
-		the_custom_logo();
-		return;
-	}
 	?>
 	<a class="brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="<?php esc_attr_e( 'WOMMI home', 'wommi' ); ?>">
-		<span class="brand__mark" aria-hidden="true"></span>
+		<img class="brand__mark" src="<?php echo esc_url( get_theme_file_uri( 'assets/images/wommi-logo2.png' ) ); ?>" alt="" width="661" height="371">
 		<span>WOMMI</span>
 	</a>
 	<?php

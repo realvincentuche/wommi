@@ -11,8 +11,8 @@ get_template_part( 'template-parts/site-cta' );
 	<div class="wrap footer-grid">
 		<div class="footer-brand">
 			<?php wommi_brand(); ?>
-			<p>Word of Mouth Church International</p>
-			<p>Speak the Word Only.</p>
+			<p class="footer-brand__name">Word of Mouth Church International</p>
+			<p class="footer-brand__tagline">Speak the Word Only.</p>
 			<?php get_template_part( 'template-parts/social-links', null, array( 'variant' => 'footer' ) ); ?>
 		</div>
 		<div>
@@ -48,7 +48,12 @@ get_template_part( 'template-parts/site-cta' );
 			</address>
 		</div>
 	</div>
-	<div class="footer-base"><div class="wrap"><span>&copy; <?php echo esc_html( wp_date( 'Y' ) ); ?> WOMMI. All rights reserved.</span><a href="<?php echo esc_url( wommi_page_url( 'contact' ) ); ?>">Contact Us</a></div></div>
+	<div class="footer-base">
+		<div class="wrap">
+			<span>&copy; <?php echo esc_html( wp_date( 'Y' ) ); ?> WOMMI. All rights reserved.</span>
+			<span class="footer-credit"><span>Powered with</span><?php wommi_icon( 'heart' ); ?><span>by</span><a class="footer-credit__link" href="https://octravo.com">Octravo <?php wommi_icon( 'external' ); ?></a></span>
+		</div>
+	</div>
 </footer>
 <a class="back-to-top" href="#site-top" aria-label="Back to top" hidden><span><?php wommi_icon( 'up' ); ?></span></a>
 <?php wp_footer(); ?>
