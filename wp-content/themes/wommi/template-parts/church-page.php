@@ -142,7 +142,7 @@ $projects = wommi_projects();
 					<div class="reading-panel resource-empty"><h3>Articles are on the way</h3><p>New articles will appear here as they are published.</p></div>
 				<?php endif; ?>
 			</section>
-			<section class="reading-panel" id="devotional">
+			<section class="reading-panel resource-devotional" id="devotional">
 				<?php wommi_kicker( 'Meditate on This' ); ?>
 				<h2>The Reality of You in Christ</h2>
 				<p>When you were born again, your old self died with Christ and was raised to new life (Galatians 2:20; Romans 6:4). In that moment, God gave you a new nature, His own nature. You are born of Him. You carry His life inside you. You are His child.</p>

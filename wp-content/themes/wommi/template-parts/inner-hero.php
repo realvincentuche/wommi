@@ -43,6 +43,9 @@ if ( is_404() ) {
 	$title = $term instanceof WP_Term ? $term->name : __( 'Resources', 'wommi' );
 	$resource_categories = wommi_resource_categories();
 	$kicker = $term instanceof WP_Term && isset( $resource_categories[ $term->slug ] ) ? __( 'Resources', 'wommi' ) : __( 'Articles', 'wommi' );
+	if ( $term instanceof WP_Term && isset( $resource_categories[ $term->slug ] ) ) {
+		$show_home = false;
+	}
 	$intro = $term instanceof WP_Term && $term->description ? $term->description : '';
 	$photo = 'study';
 } elseif ( is_archive() ) {
