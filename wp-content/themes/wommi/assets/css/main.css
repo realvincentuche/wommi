@@ -409,6 +409,8 @@ html:not(.js) .site-nav .menu-item-has-children:not(:hover):not(:focus-within) >
 .project-join-form__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 20px; }
 .project-join-form__full { grid-column: 1 / -1; }
 .project-join-form label span { display: block; margin-bottom: 6px; font-size: .85rem; font-weight: 600; color: var(--deep); }
+.project-join-form label small { display: block; margin-top: 6px; color: var(--muted); font-size: .78rem; font-weight: 400; line-height: 1.45; }
+.project-join-form__privacy { margin: 0 0 18px !important; color: var(--muted); font-size: .84rem; }
 .project-join-form__actions { margin: 22px 0 0; }
 .project-join-form__actions button { border: 0; cursor: pointer; font: inherit; font-weight: 700; }
 .engagement-form { max-width: 780px; margin: 0 auto; }

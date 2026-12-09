@@ -180,12 +180,15 @@ function wommi_handle_join_project() {
 	$projects = wommi_project_details();
 	$slug     = sanitize_key( wp_unslash( $_POST['project'] ?? '' ) );
 	$redirect = wommi_page_url( 'join-vision-project' );
+	$age_value = wp_unslash( $_POST['age'] ?? '' );
+	$age_value = is_scalar( $age_value ) ? trim( (string) $age_value ) : '';
+	$age       = '' === $age_value ? '' : ( ctype_digit( $age_value ) ? (int) $age_value : 0 );
 
 	$fields = array(
 		'name'       => sanitize_text_field( wp_unslash( $_POST['name'] ?? '' ) ),
 		'address'    => sanitize_text_field( wp_unslash( $_POST['address'] ?? '' ) ),
 		'profession' => sanitize_text_field( wp_unslash( $_POST['profession'] ?? '' ) ),
-		'age'        => absint( $_POST['age'] ?? 0 ),
+		'age'        => $age,
 		'dob'        => sanitize_text_field( wp_unslash( $_POST['dob'] ?? '' ) ),
 		'pob'        => sanitize_text_field( wp_unslash( $_POST['pob'] ?? '' ) ),
 		'telephone'  => sanitize_text_field( wp_unslash( $_POST['telephone'] ?? '' ) ),
@@ -194,28 +197,45 @@ function wommi_handle_join_project() {
 		'reason'     => sanitize_textarea_field( wp_unslash( $_POST['reason'] ?? '' ) ),
 	);
 
-	if ( ! isset( $projects[ $slug ] ) || ! is_email( $fields['email'] ) || '' === $fields['name'] || '' === $fields['telephone'] || '' === $fields['reason'] ) {
+	$invalid_age = '' !== $fields['age'] && ( 1 > $fields['age'] || 120 < $fields['age'] );
+	$invalid_sex = ! in_array( $fields['sex'], array( '', 'Male', 'Female' ), true );
+
+	if (
+		! isset( $projects[ $slug ] ) ||
+		! is_email( $fields['email'] ) ||
+		'' === $fields['name'] ||
+		'' === $fields['reason'] ||
+		$invalid_age ||
+		$invalid_sex
+	) {
 		wp_safe_redirect( add_query_arg( array( 'project' => $slug, 'joined' => 'invalid' ), $redirect ) );
 		exit;
 	}
 
 	$project_title = $projects[ $slug ]['title'];
 	/* translators: %s is the Vision Project title. */
-	$subject = sprintf( __( 'Join a Vision Project: %s', 'wommi' ), $project_title );
+	$subject = sprintf( __( 'Vision Project inquiry: %s', 'wommi' ), $project_title );
 	$lines   = array(
 		'Project: ' . $project_title,
 		'Name: ' . $fields['name'],
-		'Address: ' . $fields['address'],
-		'Profession: ' . $fields['profession'],
-		'Age: ' . $fields['age'],
-		'Dob: ' . $fields['dob'],
-		'Pob: ' . $fields['pob'],
-		'Telephone: ' . $fields['telephone'],
 		'Email: ' . $fields['email'],
-		'Sex: ' . $fields['sex'],
-		'Reason for joining:',
+		'Reason for interest:',
 		$fields['reason'],
 	);
+	$optional_fields = array(
+		'address'    => 'Home address',
+		'profession' => 'Profession or trade',
+		'age'        => 'Age',
+		'dob'        => 'Date of birth',
+		'pob'        => 'Place of birth',
+		'telephone'  => 'Phone number',
+		'sex'        => 'Sex',
+	);
+	foreach ( $optional_fields as $field => $label ) {
+		if ( '' !== (string) $fields[ $field ] ) {
+			$lines[] = $label . ': ' . $fields[ $field ];
+		}
+	}
 	$headers = array(
 		'Content-Type: text/plain; charset=UTF-8',
 		sprintf( 'Reply-To: %s <%s>', $fields['name'], $fields['email'] ),
