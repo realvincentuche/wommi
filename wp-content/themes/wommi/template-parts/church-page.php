@@ -181,15 +181,47 @@ $projects = wommi_projects();
 			</section>
 			<?php break;
 		case 'contact': ?>
-			<div class="split inner-visit">
-				<div>
-					<?php wommi_kicker( 'Word of Mouth Church International' ); ?>
-					<h2>Join Us in York</h2>
-					<address><?php echo esc_html( $church['address'] ); ?></address>
-					<p><?php wommi_button( 'Get Directions', $church['map'] ); ?></p>
-				</div>
-				<section class="detail-card" id="weekly-schedule"><h2>Weekly Schedule</h2>
-					<?php get_template_part( 'template-parts/weekly-schedule' ); ?>
+			<?php
+			$sunday_service = null;
+			foreach ( wommi_weekly_schedule() as $event ) {
+				if ( 'Sunday' === $event['day'] && 'Worship service' === $event['title'] ) {
+					$sunday_service = $event;
+					break;
+				}
+			}
+			?>
+			<div class="contact-page">
+				<section class="contact-main" aria-label="Contact the church">
+					<div class="contact-main__intro">
+						<?php wommi_kicker( 'Get in touch' ); ?>
+						<h2>How can we help?</h2>
+						<p>For a general question, send us a message or email the church directly.</p>
+						<a class="contact-main__email" href="<?php echo esc_url( 'mailto:' . $church['email'] ); ?>">
+							<span>Email the church</span>
+							<strong><?php echo esc_html( $church['email'] ); ?></strong>
+						</a>
+					</div>
+					<div class="contact-main__form">
+						<?php get_template_part( 'template-parts/engagement-form', null, array( 'slug' => 'contact' ) ); ?>
+					</div>
+				</section>
+
+				<section class="contact-visit" aria-labelledby="contact-visit-title">
+					<div class="contact-visit__address">
+						<?php wommi_kicker( 'Visit us in York' ); ?>
+						<h2 id="contact-visit-title">Come worship with us</h2>
+						<address><?php echo esc_html( $church['address'] ); ?></address>
+					</div>
+					<?php if ( $sunday_service ) : ?>
+						<div class="contact-visit__service">
+							<span>Sunday worship</span>
+							<strong><?php echo esc_html( $sunday_service['time'] ); ?></strong>
+						</div>
+					<?php endif; ?>
+					<div class="contact-visit__actions">
+						<?php wommi_button( 'Get Directions', $church['map'], 'outline' ); ?>
+						<?php wommi_button( 'Plan a Visit', wommi_page_url( 'visit' ) ); ?>
+					</div>
 				</section>
 			</div>
 			<?php break;

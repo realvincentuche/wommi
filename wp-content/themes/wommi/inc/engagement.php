@@ -1,5 +1,5 @@
 <?php
-/** Public engagement forms for prayer, partnership, and ministry invitations. */
+/** Public contact and engagement forms for church visitors. */
 defined( 'ABSPATH' ) || exit;
 
 function wommi_engagement_form_config( $slug ) {
@@ -58,6 +58,19 @@ function wommi_engagement_form_config( $slug ) {
 				'phone' => array( 'label' => 'Phone number', 'type' => 'tel', 'autocomplete' => 'tel', 'required' => true, 'maxlength' => 40 ),
 			),
 			'required' => array( 'name', 'email', 'phone' ),
+		),
+		'contact' => array(
+			'label'      => 'General contact inquiry',
+			'subject'    => 'General contact inquiry',
+			'anchor'     => 'contact-form',
+			'card_title' => 'Send us a message',
+			'form_intro' => 'Share a general question and our church team will reply by email.',
+			'fields'     => array(
+				'name'    => array( 'label' => 'Full name', 'type' => 'text', 'autocomplete' => 'name', 'required' => true, 'maxlength' => 120 ),
+				'email'   => array( 'label' => 'Email address', 'type' => 'email', 'autocomplete' => 'email', 'required' => true, 'maxlength' => 254 ),
+				'message' => array( 'label' => 'Message', 'type' => 'textarea', 'required' => true, 'maxlength' => 2000, 'rows' => 5 ),
+			),
+			'required'   => array( 'name', 'email', 'message' ),
 		),
 		'membership' => array(
 			'label'   => 'Membership inquiry',

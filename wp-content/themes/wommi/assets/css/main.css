@@ -479,6 +479,28 @@ html:not(.js) .site-nav .menu-item-has-children:not(:hover):not(:focus-within) >
 .visit-location-card address { display: flex; align-items: flex-start; gap: 10px; margin: 22px 0 24px; color: #f5f7f3; line-height: 1.5; }
 .visit-location-card address .icon { margin-top: .15em; color: var(--gold); }
 .visit-location-card .pill { margin-top: auto; }
+.contact-page { display: grid; gap: clamp(28px, 4vw, 48px); }
+.contact-main { display: grid; grid-template-columns: minmax(250px, .78fr) minmax(0, 1.22fr); gap: 20px; align-items: stretch; }
+.contact-main__intro { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(24px, 3.2vw, 42px); border-radius: 12px; color: #fff; background: var(--deep); }
+.contact-main__intro .kicker { color: var(--gold); }
+.contact-main__intro h2 { max-width: 13ch; color: #fff; font-size: clamp(1.8rem, 2.8vw, 2.55rem); text-wrap: balance; }
+.contact-main__intro > p { margin: 14px 0 0; color: #e5efea; line-height: 1.65; }
+.contact-main__email { display: grid; gap: 6px; margin-top: auto; padding-top: 32px; color: #fff; text-decoration: none; }
+.contact-main__email > span { color: var(--gold); font-size: .82rem; font-weight: 700; }
+.contact-main__email strong { overflow-wrap: anywhere; font-size: clamp(1rem, 1.4vw, 1.2rem); }
+.contact-main__email:hover strong { text-decoration: underline; }
+.contact-main__email:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 3px; }
+.contact-main__form { min-width: 0; }
+.contact-main__form .engagement-form { width: 100%; max-width: none; height: 100%; margin: 0; background: #fff; box-shadow: 0 12px 34px #173d2b0c; }
+.contact-main__form .engagement-form__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.contact-visit { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(170px, .65fr) auto; gap: clamp(18px, 3vw, 34px); align-items: center; padding: clamp(22px, 3.5vw, 38px); border-top: 4px solid var(--gold); border-radius: 12px; background: #eef3ed; }
+.contact-visit__address .kicker { color: #346757; }
+.contact-visit__address h2 { color: var(--deep); font-size: clamp(1.6rem, 2.4vw, 2.1rem); text-wrap: balance; }
+.contact-visit__address address { margin-top: 10px; color: var(--muted); font-style: normal; line-height: 1.55; }
+.contact-visit__service { display: grid; gap: 8px; padding-left: 20px; border-left: 1px solid #cbd8ce; }
+.contact-visit__service span { color: #346757; font-size: .84rem; font-weight: 700; }
+.contact-visit__service strong { color: var(--deep); font-size: clamp(1rem, 1.35vw, 1.18rem); }
+.contact-visit__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
 .membership-section { margin-top: clamp(44px, 6vw, 78px); padding: clamp(22px, 4vw, 48px); border: 1px solid var(--border); border-radius: 12px; background: var(--cream); scroll-margin-top: calc(var(--header-height) + 28px); }
 .membership-section__header { max-width: 700px; margin-bottom: clamp(24px, 3vw, 36px); }
 .membership-section__header h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); }
@@ -574,6 +596,8 @@ html:not(.js) .site-nav .menu-item-has-children:not(:hover):not(:focus-within) >
 	.site-nav .sub-menu { position: static; min-width: 0; }
 	.site-nav a { font-size: .88rem; }
 	.plan-visit-layout, .membership-section__layout { grid-template-columns: 1fr; }
+	.contact-visit { grid-template-columns: minmax(0, 1fr) minmax(170px, .7fr); }
+	.contact-visit__actions { grid-column: 1 / -1; justify-content: flex-start; }
 	.header-menu-panel { right: 0; width: 100%; border-inline: 0; border-radius: 0 0 12px 12px; padding-inline: 4%; }
 	.hero { min-height: 520px; }
 	.hero__image { object-position: 62% center; }
@@ -588,6 +612,9 @@ html:not(.js) .site-nav .menu-item-has-children:not(:hover):not(:focus-within) >
 	.photo-grid, .tile-grid, .detail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	.footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	.giving-preview { max-width: 760px; }
+}
+@media (max-width: 760px) {
+	.contact-main { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 782px) {
 	html:has(body.admin-bar) { --admin-toolbar-height: 46px; }
@@ -612,6 +639,10 @@ html:not(.js) .site-nav .menu-item-has-children:not(:hover):not(:focus-within) >
 	.split, .section-head--split, .photo-grid, .tile-grid, .detail-grid, .gathering-grid { grid-template-columns: minmax(0, 1fr); }
 	.about-purpose__grid, .about-beliefs__cards, .about-doctrine__list { grid-template-columns: minmax(0, 1fr); }
 	.about-belief-card--doctrine { grid-column: auto; }
+	.contact-visit { grid-template-columns: minmax(0, 1fr); }
+	.contact-main__form .engagement-form__grid { grid-template-columns: minmax(0, 1fr); }
+	.contact-visit__service { padding: 16px 0 0; border-top: 1px solid #cbd8ce; border-left: 0; }
+	.contact-visit__actions { grid-column: auto; justify-content: flex-start; }
 	.about-purpose__card { min-height: 0; }
 	.about-purpose__number { margin-bottom: 18px; }
 	.about-intro__actions, .about-next__actions { gap: 10px; }

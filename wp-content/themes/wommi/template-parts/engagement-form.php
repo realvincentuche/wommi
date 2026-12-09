@@ -9,6 +9,15 @@ if ( ! $config ) {
 }
 $status_value = wp_unslash( $_GET['engagement_status'] ?? '' );
 $status       = is_string( $status_value ) ? sanitize_key( $status_value ) : '';
+$submit_labels = array(
+	'invite'        => 'Send Engagement Inquiry',
+	'partner'       => 'Send Partnership Inquiry',
+	'membership'    => 'Send Inquiry',
+	'prayer-request' => 'Send Prayer Request',
+	'connect'       => 'Send My Details',
+	'contact'       => 'Send Message',
+);
+$submit_label = $submit_labels[ $slug ] ?? 'Send';
 ?>
 <form class="engagement-form reading-panel"<?php if ( ! empty( $config['anchor'] ) ) : ?> id="<?php echo esc_attr( $config['anchor'] ); ?>"<?php endif; ?> method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 	<h2><?php echo esc_html( $config['card_title'] ); ?></h2>
@@ -50,5 +59,5 @@ $status       = is_string( $status_value ) ? sanitize_key( $status_value ) : '';
 	</div>
 	<div class="engagement-form__honeypot" aria-hidden="true"><label for="engagement-website">Leave this field blank</label><input id="engagement-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
 	<p class="engagement-form__privacy">Your submission is emailed to info@wommi.org and is not stored in this website's database.</p>
-	<p class="engagement-form__actions"><button class="pill pill--gold" type="submit"><span><?php echo esc_html( 'invite' === $slug ? 'Send Engagement Inquiry' : ( 'partner' === $slug ? 'Send Partnership Inquiry' : ( 'membership' === $slug ? 'Send Inquiry' : ( 'prayer-request' === $slug ? 'Send Prayer Request' : ( 'connect' === $slug ? 'Send My Details' : 'Send' ) ) ) ) ); ?></span><span class="pill__icon"><?php wommi_icon( 'arrow' ); ?></span></button></p>
+	<p class="engagement-form__actions"><button class="pill pill--gold" type="submit"><span><?php echo esc_html( $submit_label ); ?></span><span class="pill__icon"><?php wommi_icon( 'arrow' ); ?></span></button></p>
 </form>
