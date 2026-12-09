@@ -5,11 +5,6 @@ $email = sanitize_email( get_theme_mod( 'wommi_public_email', $church['email'] )
 $phone = trim( get_theme_mod( 'wommi_public_phone', '' ) );
 $phone_digits = preg_replace( '/[^0-9]/', '', $phone );
 $phone_link = $phone_digits ? 'tel:' . ( str_starts_with( $phone, '+' ) ? '+' : '' ) . $phone_digits : '';
-$socials = array(
-	'youtube'   => array( 'YouTube', 'https://www.youtube.com/' ),
-	'facebook'  => array( 'Facebook', 'https://www.facebook.com/' ),
-	'instagram' => array( 'Instagram', 'https://www.instagram.com/' ),
-);
 get_template_part( 'template-parts/site-cta' );
 ?>
 <footer class="site-footer" id="contact">
@@ -18,15 +13,7 @@ get_template_part( 'template-parts/site-cta' );
 			<?php wommi_brand(); ?>
 			<p>Word of Mouth Church International</p>
 			<p>Speak the Word Only.</p>
-			<nav class="footer-social" aria-label="Social media">
-				<?php foreach ( $socials as $key => $social ) : ?>
-					<?php
-					$profile_url = wommi_social_profile_url( $key . '_url' );
-					$label = $profile_url ? $social[0] : $social[0] . ' homepage';
-					?>
-					<a href="<?php echo esc_url( $profile_url ?: $social[1] ); ?>" aria-label="<?php echo esc_attr( $label ); ?>"><?php wommi_icon( $key ); ?></a>
-				<?php endforeach; ?>
-			</nav>
+			<?php get_template_part( 'template-parts/social-links', null, array( 'variant' => 'footer' ) ); ?>
 		</div>
 		<div>
 			<h2>Explore</h2>

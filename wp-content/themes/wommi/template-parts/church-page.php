@@ -196,10 +196,16 @@ $projects = wommi_projects();
 						<?php wommi_kicker( 'Get in touch' ); ?>
 						<h2>How can we help?</h2>
 						<p>For a general question, send us a message or email the church directly.</p>
-						<a class="contact-main__email" href="<?php echo esc_url( 'mailto:' . $church['email'] ); ?>">
-							<span>Email the church</span>
-							<strong><?php echo esc_html( $church['email'] ); ?></strong>
-						</a>
+						<div class="contact-main__reach">
+							<a class="contact-main__email" href="<?php echo esc_url( 'mailto:' . $church['email'] ); ?>">
+								<span>Email the church</span>
+								<strong><?php echo esc_html( $church['email'] ); ?></strong>
+							</a>
+							<div class="contact-main__social">
+								<h3>Follow us</h3>
+								<?php get_template_part( 'template-parts/social-links', null, array( 'variant' => 'contact' ) ); ?>
+							</div>
+						</div>
 					</div>
 					<div class="contact-main__form">
 						<?php get_template_part( 'template-parts/engagement-form', null, array( 'slug' => 'contact' ) ); ?>
