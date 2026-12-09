@@ -84,7 +84,7 @@ $engagements = wommi_engagements();
 	<section class="section wrap" id="founder">
 		<div class="section-head section-head--center"><?php wommi_kicker( 'Meet the Founder' ); ?><h2>Evangelist Odinaka Christian Agummadu Sr.</h2></div>
 		<div class="split founder founder--preview">
-			<div class="founder__logo"><img src="<?php echo esc_url( wommi_image( 'oam-logo', 'jpg' ) ); ?>" alt="Odinaka Agummadu Ministries" width="1200" height="372" loading="lazy"></div>
+			<div class="founder__logo"><img src="<?php echo esc_url( wommi_image( 'oam-logo', 'png' ) ); ?>" alt="Odinaka Agummadu Ministries" width="2000" height="667" loading="lazy"></div>
 			<div><p><?php echo esc_html( wp_trim_words( wommi_founder_bio(), 34 ) ); ?></p><?php wommi_button( 'Our Story', wommi_page_url( 'about', 'founder' ), 'outline' ); ?></div>
 		</div>
 	</section>

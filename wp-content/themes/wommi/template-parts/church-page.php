@@ -99,7 +99,7 @@ $projects = wommi_projects();
 
 			<section class="about-founder" id="founder" aria-labelledby="about-founder-title">
 				<div class="about-founder__identity">
-					<div class="about-founder__logo"><img src="<?php echo esc_url( wommi_image( 'oam-logo', 'jpg' ) ); ?>" alt="Odinaka Agummadu Ministries" width="1200" height="372" loading="lazy"></div>
+					<div class="about-founder__logo"><img src="<?php echo esc_url( wommi_image( 'oam-logo', 'png' ) ); ?>" alt="Odinaka Agummadu Ministries" width="2000" height="667" loading="lazy"></div>
 					<div class="about-founder__fact"><strong>1987</strong><span>Called into ministry as an evangelist, teacher, and preacher</span></div>
 				</div>
 				<div class="about-founder__copy">
