@@ -68,7 +68,7 @@ function wommi_engagement_form_config( $slug ) {
 				),
 				'name'    => array( 'label' => 'Full name', 'type' => 'text', 'autocomplete' => 'name', 'required' => true, 'maxlength' => 120 ),
 				'email'   => array( 'label' => 'Email address', 'type' => 'email', 'autocomplete' => 'email', 'required' => true, 'maxlength' => 254 ),
-				'phone'   => array( 'label' => 'Phone number (optional)', 'type' => 'tel', 'autocomplete' => 'tel', 'required' => false, 'maxlength' => 40 ),
+				'phone'   => array( 'label' => 'Phone number', 'type' => 'tel', 'autocomplete' => 'tel', 'required' => false, 'maxlength' => 40 ),
 				'message' => array( 'label' => 'Message (optional)', 'type' => 'textarea', 'required' => false, 'maxlength' => 1500, 'rows' => 4 ),
 			),
 			'required' => array( 'interest', 'name', 'email' ),
