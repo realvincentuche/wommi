@@ -46,33 +46,44 @@ function wommi_image( $name, $extension = 'webp' ) {
 }
 
 function wommi_menu_fallback( $args = array() ) {
-	$items = array( 'home' => 'Home', 'about' => 'Who We Are', 'ministry' => 'Ministry', 'vision-projects' => 'Projects', 'archives' => 'Resources', 'teachings' => 'Teachings', 'contact' => 'Contact Us' );
+	$location = $args['theme_location'] ?? '';
+	$items    = 'primary' === $location
+		? array( 'about' => 'Who We Are', 'ministry' => 'Ministry', 'vision-projects' => 'Projects', 'archives' => 'Resources', 'visit' => 'Plan a Visit', 'give' => 'Give', 'contact' => 'Contact Us' )
+		: array( 'home' => 'Home', 'about' => 'Who We Are', 'ministry' => 'Ministry', 'vision-projects' => 'Projects', 'archives' => 'Resources', 'contact' => 'Contact Us' );
 	$ministry_links = array( 'prayer-request' => 'Prayer Request', 'partner' => 'Partner With Us', 'invite' => 'Invite Us to Minister' );
 	$project_links  = array();
 	foreach ( wommi_project_details() as $project_slug => $project ) {
 		$project_links[ $project_slug ] = $project['title'];
 	}
-	$has_submenus = 'primary' === ( $args['theme_location'] ?? '' ) && 1 !== (int) ( $args['depth'] ?? 1 );
+	$resource_links = array(
+		'teachings'  => array( 'Teachings', get_post_type_archive_link( 'teaching' ) ),
+		'articles'   => array( 'Articles', wommi_page_url( 'archives', 'articles' ) ),
+		'testimonies' => array( 'Testimonies', wommi_page_url( 'archives', 'testimonies' ) ),
+		'materials'  => array( 'Spiritual Materials', wommi_page_url( 'archives', 'materials' ) ),
+	);
+	$has_submenus = 'primary' === $location && 1 !== (int) ( $args['depth'] ?? 1 );
 	echo '<ul class="menu">';
 	foreach ( $items as $slug => $label ) {
-		$is_teachings = 'teachings' === $slug;
-		$is_projects  = 'vision-projects' === $slug;
-		$page         = $is_teachings ? null : get_page_by_path( $slug );
-		$url          = $is_teachings ? get_post_type_archive_link( 'teaching' ) : wommi_page_url( $slug );
-		if ( $is_teachings ) {
-			$current = is_post_type_archive( 'teaching' ) || is_singular( 'teaching' ) || is_tax( array( 'teaching_category', 'teaching_tag' ) );
-		} elseif ( $is_projects ) {
+		$is_projects = 'vision-projects' === $slug;
+		$page        = 'home' === $slug ? null : get_page_by_path( $slug );
+		$url         = wommi_page_url( $slug );
+		if ( $is_projects ) {
 			$current = is_page( 'vision-projects' ) || '' !== wommi_current_project_slug();
 		} else {
 			$current = 'home' === $slug ? is_front_page() : ( $page && is_page( $page->ID ) );
 		}
-		$has_children = $has_submenus && ( 'ministry' === $slug || $is_projects );
+		$has_children = $has_submenus && in_array( $slug, array( 'ministry', 'vision-projects', 'archives' ), true );
 		printf( '<li%s><a href="%s"%s>%s</a>', $has_children ? ' class="menu-item-has-children"' : '', esc_url( $url ), $current ? ' aria-current="page"' : '', esc_html( $label ) );
 		if ( $has_children ) {
 			echo '<ul class="sub-menu">';
 			if ( $is_projects ) {
 				foreach ( $project_links as $child_slug => $child_label ) {
 					printf( '<li><a href="%s"%s>%s</a></li>', esc_url( wommi_project_url( $child_slug ) ), wommi_current_project_slug() === $child_slug ? ' aria-current="page"' : '', esc_html( $child_label ) );
+				}
+			} elseif ( 'archives' === $slug ) {
+				foreach ( $resource_links as $child_slug => $resource ) {
+					$is_current = 'teachings' === $child_slug && ( is_post_type_archive( 'teaching' ) || is_singular( 'teaching' ) || is_tax( array( 'teaching_category', 'teaching_tag' ) ) );
+					printf( '<li><a href="%s"%s>%s</a></li>', esc_url( $resource[1] ), $is_current ? ' aria-current="page"' : '', esc_html( $resource[0] ) );
 				}
 			} else {
 				foreach ( $ministry_links as $child_slug => $child_label ) {
