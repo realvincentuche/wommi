@@ -51,7 +51,7 @@ get_template_part( 'template-parts/site-cta' );
 	<div class="footer-base">
 		<div class="wrap">
 			<span>&copy; <?php echo esc_html( wp_date( 'Y' ) ); ?> WOMMI. All rights reserved.</span>
-			<span class="footer-credit"><span>Powered with</span><?php wommi_icon( 'heart' ); ?><span>by</span><a class="footer-credit__link" href="https://octravo.com">Octravo <?php wommi_icon( 'external' ); ?></a></span>
+			<span class="footer-credit"><span>Powered with</span><?php wommi_icon( 'heart' ); ?><span>by</span><a class="footer-credit__link" href="https://octravo.com" target="_blank" rel="noopener noreferrer">Octravo <?php wommi_icon( 'external' ); ?></a></span>
 		</div>
 	</div>
 </footer>
