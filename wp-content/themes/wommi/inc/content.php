@@ -8,15 +8,50 @@ function wommi_church_details() {
 		'email'    => 'info@wommi.org',
 		'address'  => '42 East Princess St, York, PA 17401, USA',
 		'map'      => 'https://www.google.com/maps/search/?api=1&query=42+East+Princess+St%2C+York%2C+PA+17401',
-		'services' => array(
-			array( 'Sunday', 'Worship service', '9:00 a.m. to noon' ),
-			array( 'Monday', 'Counseling', '5:30 to 7:30 p.m.' ),
-			array( 'Wednesday', 'Midweek service and Bible study', '6:00 to 8:00 p.m.' ),
+	);
+}
+
+function wommi_weekly_schedule() {
+	return array(
+		array(
+			'day'          => 'Sunday',
+			'title'        => 'Worship service',
+			'details'      => '',
+			'time'         => '9:00 a.m. to noon',
+			'image'        => 'worship',
+			'home_preview' => true,
 		),
-		'ministry' => array(
-			'Monday'    => 'Evangelism and visitation',
-			'Wednesday' => 'Hour of the Word, praise and prayer',
-			'Saturday'  => 'Praise, prayer and counseling',
+		array(
+			'day'          => 'Monday',
+			'title'        => 'Counseling',
+			'details'      => '',
+			'time'         => '5:30 to 7:30 p.m.',
+			'image'        => 'community',
+			'home_preview' => true,
+		),
+		array(
+			'day'          => 'Monday',
+			'title'        => 'Evangelism and visitation',
+			'details'      => '',
+			'time'         => '',
+			'image'        => '',
+			'home_preview' => false,
+		),
+		array(
+			'day'          => 'Wednesday',
+			'title'        => 'Midweek service and Bible study',
+			'details'      => 'The Hour of the Word, praise and prayer.',
+			'time'         => '6:00 to 8:00 p.m.',
+			'image'        => 'study',
+			'home_preview' => true,
+		),
+		array(
+			'day'          => 'Saturday',
+			'title'        => 'Praise, prayer and counseling',
+			'details'      => '',
+			'time'         => '',
+			'image'        => '',
+			'home_preview' => false,
 		),
 	);
 }

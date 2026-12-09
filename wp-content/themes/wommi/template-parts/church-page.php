@@ -67,17 +67,12 @@ $forms = array(
 					<address><?php echo esc_html( $church['address'] ); ?></address>
 					<p><?php wommi_button( 'Get Directions', $church['map'] ); ?></p>
 				</div>
-				<div class="detail-card"><h2>Worship and Service Hours</h2>
-					<ul class="schedule"><?php foreach ( $church['services'] as $service ) : ?>
-						<li><span class="schedule__icon"><?php wommi_icon( 'calendar' ); ?></span><span><strong><?php echo esc_html( $service[0] . ' · ' . $service[1] ); ?></strong><small><?php echo esc_html( $service[2] ); ?></small></span></li>
-					<?php endforeach; ?></ul>
-				</div>
+				<section class="detail-card" id="weekly-schedule"><h2>Weekly Schedule</h2>
+					<?php get_template_part( 'template-parts/weekly-schedule' ); ?>
+				</section>
 			</div>
 			<?php if ( 'visit' === $slug ) : ?>
-				<div class="split visit-details">
-					<section class="detail-card" id="membership"><h2>Become a Member</h2><ol><?php foreach ( wommi_membership_steps() as $step ) : ?><li><?php echo esc_html( $step ); ?></li><?php endforeach; ?></ol></section>
-					<section class="detail-card"><h2>Ministry Schedule</h2><ul class="plain-list"><?php foreach ( $church['ministry'] as $day => $activity ) : ?><li><strong><?php echo esc_html( $day ); ?></strong><?php echo esc_html( $activity ); ?></li><?php endforeach; ?></ul></section>
-				</div>
+				<section class="reading-panel visit-membership" id="membership"><h2>Become a Member</h2><ol><?php foreach ( wommi_membership_steps() as $step ) : ?><li><?php echo esc_html( $step ); ?></li><?php endforeach; ?></ol></section>
 			<?php endif; ?>
 			<?php break;
 		case 'archives': ?>

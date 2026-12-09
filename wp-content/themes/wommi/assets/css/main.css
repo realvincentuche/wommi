@@ -207,6 +207,11 @@ html:not(.js) .site-nav .menu-item-has-children:not(:hover):not(:focus-within) >
 .schedule__icon { margin-bottom: 0; width: 39px; height: 39px; flex: 0 0 auto; }
 .schedule strong, .schedule small { display: block; }
 .schedule small { margin-top: 3px; color: var(--muted); }
+.schedule--full { margin: 18px 0 0; }
+.schedule--full li { align-items: flex-start; }
+.schedule--full .schedule__icon { margin-top: 2px; }
+.schedule--full a { color: var(--green); font-weight: 600; }
+.visit-membership { margin-top: 35px; }
 .tile { background: #fff; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
 .tile > img, .tile > a > img { width: 100%; aspect-ratio: 1.7; object-fit: cover; object-position: center 35%; }
 .tile__body { display: flex; flex-direction: column; align-items: start; flex: 1; padding: clamp(16px, 2.2vw, 32px); }
@@ -230,7 +235,7 @@ html:not(.js) .site-nav .menu-item-has-children:not(:hover):not(:focus-within) >
 .connect-banner__card { width: min(440px, 100%); background: #0b4d40ed; padding: clamp(25px, 4.5vw, 54px); border-radius: 9px; }
 .connect-banner .kicker { color: var(--gold); }
 .connect-banner__card p:not(.kicker) { margin-block: 12px 22px; }
-.gathering-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.5vw, 36px); }
+.gathering-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.5vw, 36px); }
 .gathering { overflow: hidden; border-radius: 9px; border: 1px solid var(--border); background: var(--cream); }
 .gathering img { width: 100%; aspect-ratio: 1.9; object-fit: cover; object-position: center 34%; }
 .gathering__body { padding: clamp(13px, 2vw, 26px); }
@@ -612,6 +617,7 @@ html:not(.js) .site-nav .menu-item-has-children:not(:hover):not(:focus-within) >
 @media (max-width: 1080px) {
 	.teachings-layout { grid-template-columns: minmax(0, 1fr) 280px; gap: 30px; }
 	.project-join-form__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.gathering-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	.featured-teachings { --featured-visible: 3; }
 }
 @media (max-width: 900px) {

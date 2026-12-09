@@ -2,7 +2,10 @@
 defined( 'ABSPATH' ) || exit;
 get_header();
 
-$church = wommi_church_details();
+$weekly_schedule = wommi_weekly_schedule();
+$home_gatherings = array_values( array_filter( $weekly_schedule, static function ( $event ) {
+	return $event['home_preview'];
+} ) );
 $beliefs = wommi_beliefs();
 $engagements = wommi_engagements();
 $projects = wommi_projects();
@@ -80,7 +83,7 @@ $slides = array(
 			</div>
 		</div>
 		<div class="number-row">
-			<?php foreach ( array( array( 'cross', '1987', 'Founder’s call to ministry' ), array( 'heart', '7', 'Vision projects' ), array( 'calendar', '3', 'Weekly gatherings' ), array( 'people', '5', 'Steps to membership' ) ) as $number ) : ?>
+			<?php foreach ( array( array( 'cross', '1987', 'Founder’s call to ministry' ), array( 'heart', '7', 'Vision projects' ), array( 'calendar', (string) count( $home_gatherings ), 'Weekly gatherings' ), array( 'people', '5', 'Steps to membership' ) ) as $number ) : ?>
 				<div>
 					<span class="number-row__icon"><?php wommi_icon( $number[0] ); ?></span>
 					<strong><span class="sr-only"><?php echo esc_html( $number[1] ); ?></span><span data-count-to="<?php echo esc_attr( $number[1] ); ?>" aria-hidden="true"><?php echo esc_html( $number[1] ); ?></span></strong>
@@ -113,13 +116,8 @@ $slides = array(
 			<div>
 				<?php wommi_kicker( 'Join Us in York' ); ?>
 				<h2>Worship With Us</h2>
-				<p class="section-intro">Join us for worship, Bible study, or counseling.</p>
-				<ul class="schedule">
-					<?php foreach ( $church['services'] as $service ) : ?>
-						<li><span class="schedule__icon"><?php wommi_icon( 'calendar' ); ?></span><span><strong><?php echo esc_html( $service[0] . ' · ' . $service[1] ); ?></strong><small><?php echo esc_html( $service[2] ); ?></small></span></li>
-					<?php endforeach; ?>
-				</ul>
-				<?php wommi_button( 'Plan a Visit', wommi_page_url( 'visit' ) ); ?>
+				<p class="section-intro">Join us for worship, Bible study, counseling, or ministry activities. View the full schedule before you visit.</p>
+				<?php wommi_button( 'Plan a Visit', wommi_page_url( 'visit', 'weekly-schedule' ) ); ?>
 			</div>
 		</div>
 	</section>
@@ -179,13 +177,14 @@ $slides = array(
 	<section class="section wrap">
 		<div class="section-head section-head--center"><?php wommi_kicker( 'Weekly Gatherings' ); ?><h2>Join Us This Week</h2></div>
 		<div class="gathering-grid">
-			<?php foreach ( array( array( $church['services'][0], 'worship' ), array( $church['services'][2], 'study' ) ) as $gathering ) : ?>
+			<?php foreach ( $home_gatherings as $gathering ) : ?>
 				<article class="gathering">
-					<img src="<?php echo esc_url( wommi_image( $gathering[1] ) ); ?>" alt="" width="640" height="365" loading="lazy">
+					<img src="<?php echo esc_url( wommi_image( $gathering['image'] ) ); ?>" alt="" width="640" height="365" loading="lazy">
 					<div class="gathering__body">
-						<p><?php wommi_icon( 'calendar' ); ?> <?php echo esc_html( $gathering[0][0] . ' · ' . $gathering[0][2] ); ?></p>
-						<h3><?php echo esc_html( $gathering[0][1] ); ?></h3>
-						<a class="text-link" href="<?php echo esc_url( wommi_page_url( 'visit' ) ); ?>">Plan a Visit <?php wommi_icon( 'arrow' ); ?></a>
+						<p><?php wommi_icon( 'calendar' ); ?> <?php echo esc_html( $gathering['day'] . ' | ' . $gathering['time'] ); ?></p>
+						<h3><?php echo esc_html( $gathering['title'] ); ?></h3>
+						<?php if ( $gathering['details'] ) : ?><p><?php echo esc_html( $gathering['details'] ); ?></p><?php endif; ?>
+						<a class="text-link" href="<?php echo esc_url( wommi_page_url( 'visit', 'weekly-schedule' ) ); ?>">See Full Schedule <?php wommi_icon( 'arrow' ); ?></a>
 					</div>
 				</article>
 			<?php endforeach; ?>
