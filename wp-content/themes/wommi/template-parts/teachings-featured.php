@@ -1,5 +1,5 @@
 <?php
-/** Featured teachings strip on the teachings archive and the home page. */
+/** Featured teachings strip on the home page. */
 defined( 'ABSPATH' ) || exit;
 
 $on_archive = is_post_type_archive( 'teaching' ) && ! is_search();

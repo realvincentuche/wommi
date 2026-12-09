@@ -26,9 +26,9 @@ if ( is_404() ) {
 	}
 	$photo = 'study';
 } elseif ( is_post_type_archive( 'teaching' ) ) {
-	$title = __( 'Teachings from Our Pastor', 'wommi' );
+	$title = __( 'Teachings', 'wommi' );
 	$kicker = __( 'Food for Your Soul', 'wommi' );
-	$intro = __( 'Messages that encourage, inspire, and build your faith. Listen, watch, or read at your own pace.', 'wommi' );
+	$intro = __( 'Teachings that encourage, inspire, and build your faith. Listen, watch, or read at your own pace.', 'wommi' );
 	$show_home = false;
 	$photo = 'study';
 } elseif ( is_tax( array( 'teaching_category', 'teaching_tag' ) ) ) {
@@ -40,8 +40,10 @@ if ( is_404() ) {
 	$photo = 'study';
 } elseif ( is_category() ) {
 	$term = get_queried_object();
-	$title = $term instanceof WP_Term ? $term->name : __( 'Resources', 'wommi' );
 	$resource_categories = wommi_resource_categories();
+	$title = $term instanceof WP_Term && isset( $resource_categories[ $term->slug ] )
+		? __( $resource_categories[ $term->slug ][0], 'wommi' )
+		: ( $term instanceof WP_Term ? $term->name : __( 'Resources', 'wommi' ) );
 	$kicker = $term instanceof WP_Term && isset( $resource_categories[ $term->slug ] ) ? __( 'Resources', 'wommi' ) : __( 'Articles', 'wommi' );
 	if ( $term instanceof WP_Term && isset( $resource_categories[ $term->slug ] ) ) {
 		$show_home = false;
@@ -52,7 +54,8 @@ if ( is_404() ) {
 	$title = wp_strip_all_tags( get_the_archive_title() );
 	$photo = 'study';
 } elseif ( $page instanceof WP_Post ) {
-	$title = get_the_title( $page );
+	$page_titles = wommi_required_pages();
+	$title = isset( $page_titles[ $page->post_name ] ) ? __( $page_titles[ $page->post_name ], 'wommi' ) : get_the_title( $page );
 	$project_slug = wommi_current_project_slug();
 	$show_home = ! is_singular( 'teaching' ) && ! is_page( 'vision-projects' ) && ! is_page( 'join-vision-project' ) && ! $project_slug;
 	$photos = array(
@@ -100,7 +103,7 @@ if ( is_404() ) {
 		$intro = __( 'If you have prayed to receive salvation, we would be glad to walk with you as you begin your life in Christ.', 'wommi' );
 	} elseif ( $project_slug ) {
 		$project    = wommi_project_details()[ $project_slug ];
-		$kicker     = __( 'All Projects', 'wommi' );
+		$kicker     = __( 'All Vision Projects', 'wommi' );
 		$kicker_url = wommi_page_url( 'vision-projects' );
 		$intro      = has_excerpt( $page ) ? get_the_excerpt( $page ) : $project['excerpt'];
 		$photo      = $project['banner_image'];

@@ -17,7 +17,7 @@ function wommi_register_teachings() {
 		'not_found'          => __( 'No teachings found.', 'wommi' ),
 		'not_found_in_trash' => __( 'No teachings found in Trash.', 'wommi' ),
 		'all_items'          => __( 'All Teachings', 'wommi' ),
-		'archives'           => __( 'Teaching Archive', 'wommi' ),
+		'archives'           => __( 'Teachings Archive', 'wommi' ),
 		'featured_image'     => __( 'Teaching photo', 'wommi' ),
 		'set_featured_image' => __( 'Set teaching photo', 'wommi' ),
 		'remove_featured_image' => __( 'Remove teaching photo', 'wommi' ),
@@ -140,10 +140,10 @@ function wommi_is_video_url( $url ) {
 	return (bool) preg_match( '/(^|\.)(youtube\.com|youtu\.be|vimeo\.com)$/i', $host );
 }
 
-/** Replace the default "Archives: Teachings" title with the ministry heading. */
+/** Replace the default archive title with the canonical Teachings label. */
 function wommi_teaching_archive_title( $title ) {
 	if ( is_post_type_archive( 'teaching' ) && ! is_search() ) {
-		return __( 'Teachings from Our Pastor', 'wommi' );
+		return __( 'Teachings', 'wommi' );
 	}
 	if ( is_tax( array( 'teaching_category', 'teaching_tag' ) ) ) {
 		$term = get_queried_object();
@@ -157,7 +157,7 @@ add_filter( 'get_the_archive_title', 'wommi_teaching_archive_title' );
 
 function wommi_teaching_document_title( $parts ) {
 	if ( is_post_type_archive( 'teaching' ) && ! is_search() ) {
-		$parts['title'] = __( 'Teachings from Our Pastor', 'wommi' );
+		$parts['title'] = __( 'Teachings', 'wommi' );
 	}
 	return $parts;
 }
@@ -197,7 +197,7 @@ function wommi_teaching_meta_box( $post ) {
 		</p>
 		<p>
 			<label><input type="checkbox" name="wommi_teaching_featured" value="1"<?php checked( '1', $featured ); ?>> <strong><?php esc_html_e( 'Feature this teaching', 'wommi' ); ?></strong></label><br>
-			<span class="description"><?php esc_html_e( 'Featured teachings appear in the strip on the Teachings page and the home page.', 'wommi' ); ?></span>
+			<span class="description"><?php esc_html_e( 'Featured teachings appear in the strip on the home page.', 'wommi' ); ?></span>
 		</p>
 		<div class="wommi-media-field" data-type="audio">
 			<p><strong><?php esc_html_e( 'Audio file', 'wommi' ); ?></strong></p>

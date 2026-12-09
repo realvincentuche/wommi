@@ -68,7 +68,7 @@ $render_list = static function ( $items ) {
 		<form class="teaching-search" role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
 			<label class="sr-only" for="teaching-search-field"><?php esc_html_e( 'Search teachings', 'wommi' ); ?></label>
 			<div class="teaching-search__row">
-				<input type="search" id="teaching-search-field" name="s" value="<?php echo esc_attr( get_search_query( false ) ); ?>" placeholder="<?php esc_attr_e( 'Find a message…', 'wommi' ); ?>" autocomplete="off">
+				<input type="search" id="teaching-search-field" name="s" value="<?php echo esc_attr( get_search_query( false ) ); ?>" placeholder="<?php esc_attr_e( 'Find a teaching…', 'wommi' ); ?>" autocomplete="off">
 				<input type="hidden" name="post_type" value="teaching">
 				<button type="submit"><?php wommi_icon( 'search' ); ?><span class="sr-only"><?php esc_html_e( 'Search', 'wommi' ); ?></span></button>
 			</div>

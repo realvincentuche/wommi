@@ -11,7 +11,7 @@ if ( $on_project ) {
 ?>
 <aside class="teachings-sidebar" aria-label="<?php esc_attr_e( 'Vision projects sidebar', 'wommi' ); ?>">
 	<section class="teaching-widget">
-		<h2 class="teaching-widget__title"><?php echo esc_html( $on_project ? __( 'Other Projects', 'wommi' ) : __( 'All Vision Projects', 'wommi' ) ); ?></h2>
+		<h2 class="teaching-widget__title"><?php echo esc_html( $on_project ? __( 'Other Vision Projects', 'wommi' ) : __( 'All Vision Projects', 'wommi' ) ); ?></h2>
 		<?php if ( $projects ) : ?>
 			<ul class="teaching-mini-list">
 				<?php foreach ( $projects as $slug => $item ) : ?>
@@ -29,7 +29,7 @@ if ( $on_project ) {
 				<?php endforeach; ?>
 			</ul>
 		<?php else : ?>
-			<p class="teaching-widget__empty"><?php esc_html_e( 'No projects to show.', 'wommi' ); ?></p>
+			<p class="teaching-widget__empty"><?php esc_html_e( 'No Vision Projects to show.', 'wommi' ); ?></p>
 		<?php endif; ?>
 	</section>
 </aside>

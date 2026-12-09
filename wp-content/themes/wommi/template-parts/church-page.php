@@ -107,12 +107,12 @@ $projects = wommi_projects();
 			<?php break;
 		case 'archives': ?>
 			<section class="resource-hub" aria-label="Browse resources">
-				<div class="section-head"><h2>Explore the Library</h2><p>Choose a collection to find messages, stories, and study resources for your walk with God.</p></div>
+				<div class="section-head"><h2>Explore the Library</h2><p>Choose a collection of teachings, testimonies, and study resources for your walk with God.</p></div>
 				<div class="resource-hub-grid">
 					<?php
 					$teaching_count = (int) wp_count_posts( 'teaching' )->publish;
 					$hub_items = array(
-						array( 'Teachings', 'Messages from our pastor to encourage and build your faith.', get_post_type_archive_link( 'teaching' ), $teaching_count ),
+						array( 'Teachings', 'Teachings from our pastor to encourage and build your faith.', get_post_type_archive_link( 'teaching' ), $teaching_count ),
 					);
 					foreach ( wommi_resource_categories() as $category_slug => $resource ) :
 						$category = get_category_by_slug( $category_slug );

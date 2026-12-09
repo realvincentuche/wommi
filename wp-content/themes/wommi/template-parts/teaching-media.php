@@ -17,7 +17,7 @@ if ( ! $audio_url && ! $video_file && ! $video_url ) {
 <div class="teaching-media">
 	<?php if ( $audio_url ) : ?>
 		<section class="teaching-media__item">
-			<h2><?php wommi_icon( 'play' ); ?><?php esc_html_e( 'Listen to the message', 'wommi' ); ?></h2>
+			<h2><?php wommi_icon( 'play' ); ?><?php esc_html_e( 'Listen to the teaching', 'wommi' ); ?></h2>
 			<audio controls preload="metadata" src="<?php echo esc_url( $audio_url ); ?>"></audio>
 			<p class="teaching-media__link"><a class="text-link" href="<?php echo esc_url( $audio_url ); ?>" download><?php esc_html_e( 'Download audio', 'wommi' ); ?><?php wommi_icon( 'arrow' ); ?></a></p>
 		</section>
@@ -25,7 +25,7 @@ if ( ! $audio_url && ! $video_file && ! $video_url ) {
 
 	<?php if ( $video_embed || $video_file || $video_url ) : ?>
 		<section class="teaching-media__item">
-			<h2><?php wommi_icon( 'youtube' ); ?><?php esc_html_e( 'Watch the message', 'wommi' ); ?></h2>
+			<h2><?php wommi_icon( 'youtube' ); ?><?php esc_html_e( 'Watch the teaching', 'wommi' ); ?></h2>
 			<?php if ( $video_embed ) : ?>
 				<div class="teaching-embed"><?php echo $video_embed; // Sanitized oEmbed markup from WordPress. ?></div>
 			<?php endif; ?>

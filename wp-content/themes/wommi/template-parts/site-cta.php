@@ -10,9 +10,9 @@ defined( 'ABSPATH' ) || exit;
 			<h2 id="site-cta-title">There’s a Place <em>for You Here.</em></h2>
 		</div>
 		<div class="site-cta__actions">
-			<?php wommi_button( 'Donate', wommi_page_url( 'give' ) ); ?>
+			<?php wommi_button( 'Give', wommi_page_url( 'give' ) ); ?>
 			<?php wommi_button( 'Prayer Request', wommi_page_url( 'prayer-request' ), 'mint' ); ?>
-			<?php wommi_button( 'Visit Us', wommi_page_url( 'visit' ), 'glass' ); ?>
+			<?php wommi_button( 'Plan a Visit', wommi_page_url( 'visit' ), 'glass' ); ?>
 		</div>
 	</div>
 </section>

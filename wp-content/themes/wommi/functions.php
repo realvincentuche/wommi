@@ -48,8 +48,8 @@ function wommi_image( $name, $extension = 'webp' ) {
 function wommi_menu_fallback( $args = array() ) {
 	$location = $args['theme_location'] ?? '';
 	$items    = 'primary' === $location
-		? array( 'about' => 'Who We Are', 'ministry' => 'Ministry', 'vision-projects' => 'Projects', 'archives' => 'Resources', 'visit' => 'Plan a Visit', 'give' => 'Give', 'contact' => 'Contact Us' )
-		: array( 'home' => 'Home', 'about' => 'Who We Are', 'ministry' => 'Ministry', 'vision-projects' => 'Projects', 'archives' => 'Resources', 'contact' => 'Contact Us' );
+		? array( 'about' => 'Who We Are', 'ministry' => 'Our Ministry', 'vision-projects' => 'Vision Projects', 'archives' => 'Resources', 'visit' => 'Plan a Visit', 'give' => 'Give', 'contact' => 'Contact Us' )
+		: array( 'home' => 'Home', 'about' => 'Who We Are', 'ministry' => 'Our Ministry', 'vision-projects' => 'Vision Projects', 'archives' => 'Resources', 'contact' => 'Contact Us' );
 	$ministry_links = array( 'prayer-request' => 'Prayer Request', 'partner' => 'Partner With Us', 'invite' => 'Invite Us to Minister' );
 	$project_links  = array();
 	foreach ( wommi_project_details() as $project_slug => $project ) {
@@ -169,17 +169,49 @@ function wommi_social_profile_url( $key ) {
 	return get_theme_mod( 'wommi_' . $key, '' );
 }
 
-function wommi_clean_resource_menu_items( $items, $args ) {
-	if ( empty( $args->theme_location ) || 'primary' !== $args->theme_location ) {
+function wommi_normalize_menu_labels( $items, $args ) {
+	if ( empty( $args->theme_location ) || ! in_array( $args->theme_location, array( 'primary', 'footer' ), true ) ) {
 		return $items;
 	}
+	$page_labels = wommi_required_pages();
+	$title_aliases = array();
+	foreach ( $page_labels as $page_label ) {
+		$title_aliases[ strtolower( $page_label ) ] = $page_label;
+	}
+	foreach ( wommi_resource_categories() as $resource ) {
+		$title_aliases[ strtolower( $resource[0] ) ] = $resource[0];
+	}
+	$title_aliases = array_merge( $title_aliases, array(
+		'ministry' => 'Our Ministry',
+		'projects' => 'Vision Projects',
+		'archives' => 'Resources',
+		'messages' => 'Teachings',
+		'messages from our pastor' => 'Teachings',
+		'plan visit' => 'Plan a Visit',
+		'giving' => 'Give',
+		'contact' => 'Contact Us',
+		'prayer' => 'Prayer Request',
+		'partner' => 'Partner With Us',
+		'invite' => 'Invite Us to Minister',
+		'connect' => 'Connect With Us',
+	) );
 	$resource_parent_ids = array();
 	foreach ( $items as $item ) {
 		$page = 'page' === $item->object ? get_post( $item->object_id ) : null;
-		if ( ( $page && 'archives' === $page->post_name ) || in_array( strtolower( trim( $item->title ) ), array( 'archives', 'resources' ), true ) ) {
-			$item->title = __( 'Resources', 'wommi' );
+		if ( $page && isset( $page_labels[ $page->post_name ] ) ) {
+			$item->title = __( $page_labels[ $page->post_name ], 'wommi' );
+		}
+		$label = strtolower( trim( wp_strip_all_tags( $item->title ) ) );
+		if ( isset( $title_aliases[ $label ] ) ) {
+			$item->title = __( $title_aliases[ $label ], 'wommi' );
+			$label = strtolower( $title_aliases[ $label ] );
+		}
+		if ( ( $page && 'archives' === $page->post_name ) || 'resources' === $label ) {
 			$resource_parent_ids[] = (int) $item->ID;
 		}
+	}
+	if ( 'primary' !== $args->theme_location ) {
+		return $items;
 	}
 	$resource_targets = array(
 		'teachings' => get_post_type_archive_link( 'teaching' ),
@@ -198,7 +230,28 @@ function wommi_clean_resource_menu_items( $items, $args ) {
 	}
 	return $items;
 }
-add_filter( 'wp_nav_menu_objects', 'wommi_clean_resource_menu_items', 10, 2 );
+add_filter( 'wp_nav_menu_objects', 'wommi_normalize_menu_labels', 10, 2 );
+
+function wommi_canonical_page_document_title( $parts ) {
+	if ( is_category() ) {
+		$term = get_queried_object();
+		$resource_categories = wommi_resource_categories();
+		if ( $term instanceof WP_Term && isset( $resource_categories[ $term->slug ] ) ) {
+			$parts['title'] = __( $resource_categories[ $term->slug ][0], 'wommi' );
+		}
+		return $parts;
+	}
+	if ( ! is_page() ) {
+		return $parts;
+	}
+	$page = get_queried_object();
+	$titles = wommi_required_pages();
+	if ( $page instanceof WP_Post && isset( $titles[ $page->post_name ] ) ) {
+		$parts['title'] = __( $titles[ $page->post_name ], 'wommi' );
+	}
+	return $parts;
+}
+add_filter( 'document_title_parts', 'wommi_canonical_page_document_title', 20 );
 
 function wommi_seed_pages() {
 	$ids = array();

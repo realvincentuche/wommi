@@ -35,7 +35,7 @@ $current_term = $is_term ? get_queried_object_id() : 0;
 							<?php
 							printf(
 								/* translators: %s is the search query. */
-								esc_html__( 'Nothing matches “%s”. Try another word or browse every message.', 'wommi' ),
+								esc_html__( 'Nothing matches “%s”. Try another word or browse all teachings.', 'wommi' ),
 								esc_html( get_search_query( false ) )
 							);
 							?>
@@ -46,7 +46,7 @@ $current_term = $is_term ? get_queried_object_id() : 0;
 					<div class="reading-panel teaching-empty">
 						<?php wommi_kicker( 'Coming Soon' ); ?>
 						<h2><?php esc_html_e( 'Teachings are on the way', 'wommi' ); ?></h2>
-						<p><?php esc_html_e( 'New messages from our pastor will appear here. In the meantime, explore the articles and devotional in Resources.', 'wommi' ); ?></p>
+						<p><?php esc_html_e( 'New teachings from our pastor will appear here. In the meantime, explore the articles and devotional in Resources.', 'wommi' ); ?></p>
 						<?php wommi_button( 'Explore Resources', wommi_page_url( 'archives' ) ); ?>
 					</div>
 				<?php endif; ?>

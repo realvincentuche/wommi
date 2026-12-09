@@ -93,7 +93,7 @@ $engagements = wommi_engagements();
 		<div class="wrap">
 			<div class="section-head section-head--split">
 				<div><?php wommi_kicker( 'Odinaka Agummadu Ministries' ); ?><h2>Explore Our Vision Projects</h2></div>
-				<div><?php wommi_button( 'View All Projects', wommi_page_url( 'vision-projects' ) ); ?></div>
+				<div><?php wommi_button( 'View All Vision Projects', wommi_page_url( 'vision-projects' ) ); ?></div>
 			</div>
 			<div class="photo-grid">
 				<?php foreach ( array( 'wisdom', 'wow', 'hope' ) as $slug ) : ?>
