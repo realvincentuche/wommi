@@ -22,6 +22,7 @@ get_template_part( 'template-parts/site-cta' );
 		<div>
 			<h2>Get Involved</h2>
 			<ul>
+				<li><a href="<?php echo esc_url( wommi_page_url( 'visit' ) ); ?>">Plan a Visit</a></li>
 				<li><a href="<?php echo esc_url( wommi_page_url( 'connect' ) ); ?>">Connect With Us</a></li>
 				<li><a href="<?php echo esc_url( wommi_page_url( 'invite' ) ); ?>">Invite Us to Minister</a></li>
 				<li><a href="<?php echo esc_url( wommi_page_url( 'prayer-request' ) ); ?>">Request Prayer</a></li>
