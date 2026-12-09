@@ -48,7 +48,7 @@ function wommi_image( $name, $extension = 'webp' ) {
 function wommi_menu_fallback( $args = array() ) {
 	$location = $args['theme_location'] ?? '';
 	$items    = 'primary' === $location
-		? array( 'about' => 'Who We Are', 'ministry' => 'Our Ministry', 'vision-projects' => 'Vision Projects', 'archives' => 'Resources', 'visit' => 'Plan a Visit', 'give' => 'Give', 'contact' => 'Contact Us' )
+		? array( 'about' => 'Who We Are', 'ministry' => 'Our Ministry', 'vision-projects' => 'Vision Projects', 'archives' => 'Resources', 'give' => 'Give', 'contact' => 'Contact Us' )
 		: array( 'home' => 'Home', 'about' => 'Who We Are', 'ministry' => 'Our Ministry', 'vision-projects' => 'Vision Projects', 'archives' => 'Resources', 'contact' => 'Contact Us' );
 	$ministry_links = array( 'prayer-request' => 'Prayer Request', 'partner' => 'Partner With Us', 'invite' => 'Invite Us to Minister' );
 	$project_links  = array();
@@ -213,6 +213,10 @@ function wommi_normalize_menu_labels( $items, $args ) {
 	if ( 'primary' !== $args->theme_location ) {
 		return $items;
 	}
+	$items = array_values( array_filter( $items, function ( $item ) {
+		$page = 'page' === $item->object ? get_post( $item->object_id ) : null;
+		return ! ( ( $page instanceof WP_Post && 'visit' === $page->post_name ) || 'plan a visit' === strtolower( trim( wp_strip_all_tags( $item->title ) ) ) );
+	} ) );
 	$resource_targets = array(
 		'teachings' => get_post_type_archive_link( 'teaching' ),
 		'articles' => wommi_resource_category_url( 'articles' ),

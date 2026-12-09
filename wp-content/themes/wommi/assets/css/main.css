@@ -505,7 +505,7 @@ html:not(.js) .site-nav .menu-item-has-children:not(:hover):not(:focus-within) >
 .project-join-form input, .project-join-form textarea, .project-join-form select { width: 100%; padding: 11px; color: var(--ink); border: 1px solid #799d90; border-radius: 5px; font: inherit; background: #fff; }
 .dynamic-content input[type="submit"] { padding: 12px 24px; color: var(--ink); background: var(--gold); border: 0; border-radius: 999px; font: inherit; font-weight: 700; cursor: pointer; }
 .project-single__cta { margin-top: clamp(24px, 3vw, 34px); }
-.project-single__content h4 { margin-bottom: 0; font-family: var(--heading); font-size: clamp(1.25rem, 1.75vw, 1.6rem); line-height: 1.1; font-weight: 600; }
+.project-single__content h4 { margin-bottom: 0; font-family: var(--heading); font-size: clamp(1.15rem, 1.55vw, 1.45rem); line-height: 1.1; font-weight: 600; }
 .project-join-form { margin-top: 24px; }
 .project-join-form__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 20px; }
 .project-join-form__full { grid-column: 1 / -1; }
