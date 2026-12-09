@@ -113,7 +113,7 @@ $engagements = wommi_engagements();
 
 	<section class="connect-banner">
 		<img src="<?php echo esc_url( wommi_image( 'outreach' ) ); ?>" alt="" width="960" height="640" loading="lazy">
-		<div class="wrap connect-banner__inner"><div class="connect-banner__card"><?php wommi_kicker( 'Take the Next Step' ); ?><h2>Become a Member</h2><p>Begin with our five-week Bible foundation class, then take your next steps in baptism and fellowship.</p><?php wommi_button( 'See Membership Steps', wommi_page_url( 'visit', 'membership' ) ); ?></div></div>
+		<div class="wrap connect-banner__inner"><div class="connect-banner__card"><?php wommi_kicker( 'Take the Next Step' ); ?><h2>Become a Member</h2><p>Begin with our five-week Bible foundation class, then take your next steps in baptism and fellowship.</p><?php wommi_button( 'Ask About Membership', wommi_page_url( 'visit', 'membership-inquiry' ) ); ?></div></div>
 	</section>
 
 	<?php if ( wommi_featured_teachings( 3 ) ) : ?>

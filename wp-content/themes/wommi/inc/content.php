@@ -124,11 +124,14 @@ function wommi_projects() {
 
 function wommi_membership_steps() {
 	return array(
-		'Complete five weeks of Bible foundation classes on new birth and the mind, the Holy Spirit, the Word and faith, healing, love, prosperity and work, and evangelism and discipleship.',
-		'Be baptized by immersion.',
-		'Join a house fellowship or cell group.',
-		'Attend four Sunday services.',
-		'Receive your certificate of membership.',
+		array(
+			'title'       => 'Complete the Bible foundation classes',
+			'description' => 'The five-week classes cover new birth and the mind, the Holy Spirit, the Word and faith, healing, love, prosperity and work, and evangelism and discipleship.',
+		),
+		array( 'title' => 'Be baptized by immersion', 'description' => '' ),
+		array( 'title' => 'Join a house fellowship or cell group', 'description' => '' ),
+		array( 'title' => 'Attend four Sunday services', 'description' => '' ),
+		array( 'title' => 'Receive your certificate of membership', 'description' => '' ),
 	);
 }
 

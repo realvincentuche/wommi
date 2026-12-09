@@ -58,7 +58,43 @@ $forms = array(
 				<?php endforeach; ?>
 			</div>
 			<?php break;
-		case 'visit':
+		case 'visit': ?>
+			<div class="plan-visit-layout">
+				<section class="visit-location-card" aria-labelledby="visit-location-title">
+					<?php wommi_kicker( 'Visit Us in York' ); ?>
+					<h2 id="visit-location-title">Find Us in York</h2>
+					<p>Use this address to plan your visit to Word of Mouth Church International.</p>
+					<address><span><?php wommi_icon( 'pin' ); ?></span><?php echo esc_html( $church['address'] ); ?></address>
+					<?php wommi_button( 'Get Directions', $church['map'] ); ?>
+				</section>
+				<section class="detail-card" id="weekly-schedule"><h2>Weekly Schedule</h2>
+					<?php get_template_part( 'template-parts/weekly-schedule' ); ?>
+				</section>
+			</div>
+			<section class="membership-section" id="membership" aria-labelledby="membership-title">
+				<header class="membership-section__header">
+					<?php wommi_kicker( 'Your Next Step' ); ?>
+					<h2 id="membership-title">Become a Member</h2>
+					<p>Start with the Bible foundation classes, then continue through these five steps.</p>
+				</header>
+				<div class="membership-section__layout">
+					<ol class="membership-timeline">
+						<?php foreach ( wommi_membership_steps() as $index => $step ) : ?>
+							<li>
+								<span class="membership-timeline__number" aria-hidden="true"><?php echo esc_html( sprintf( '%02d', $index + 1 ) ); ?></span>
+								<div class="membership-timeline__content">
+									<h3><?php echo esc_html( $step['title'] ); ?></h3>
+									<?php if ( $step['description'] ) : ?><p><?php echo esc_html( $step['description'] ); ?></p><?php endif; ?>
+								</div>
+							</li>
+						<?php endforeach; ?>
+					</ol>
+					<div class="membership-section__inquiry">
+						<?php get_template_part( 'template-parts/engagement-form', null, array( 'slug' => 'membership' ) ); ?>
+					</div>
+				</div>
+			</section>
+			<?php break;
 		case 'contact': ?>
 			<div class="split inner-visit">
 				<div>
@@ -71,9 +107,6 @@ $forms = array(
 					<?php get_template_part( 'template-parts/weekly-schedule' ); ?>
 				</section>
 			</div>
-			<?php if ( 'visit' === $slug ) : ?>
-				<section class="reading-panel visit-membership" id="membership"><h2>Become a Member</h2><ol><?php foreach ( wommi_membership_steps() as $step ) : ?><li><?php echo esc_html( $step ); ?></li><?php endforeach; ?></ol></section>
-			<?php endif; ?>
 			<?php break;
 		case 'archives': ?>
 			<div class="section-head"><?php wommi_kicker( 'Food for Your Soul' ); ?><h2>Messages, Articles, and Testimonies</h2></div>

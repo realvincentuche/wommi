@@ -47,6 +47,32 @@ function wommi_engagement_form_config( $slug ) {
 			),
 			'required' => array( 'name', 'email', 'ministry_name', 'desired_dates' ),
 		),
+		'membership' => array(
+			'label'   => 'Membership inquiry',
+			'subject' => 'Membership inquiry',
+			'page_slug' => 'visit',
+			'anchor'  => 'membership-inquiry',
+			'card_title' => 'Take Your Next Step',
+			'form_intro' => 'Let us know whether you are interested in the Bible foundation class or have a question about becoming a member. Our team will follow up with you.',
+			'fields'  => array(
+				'interest' => array(
+					'label'    => 'What can we help with?',
+					'type'     => 'select',
+					'required' => true,
+					'maxlength' => 40,
+					'full'     => true,
+					'options'  => array(
+						'foundation_class'    => 'I’d like to join the Bible foundation class',
+						'membership_question' => 'I have a question about becoming a member',
+					),
+				),
+				'name'    => array( 'label' => 'Full name', 'type' => 'text', 'autocomplete' => 'name', 'required' => true, 'maxlength' => 120 ),
+				'email'   => array( 'label' => 'Email address', 'type' => 'email', 'autocomplete' => 'email', 'required' => true, 'maxlength' => 254 ),
+				'phone'   => array( 'label' => 'Phone number (optional)', 'type' => 'tel', 'autocomplete' => 'tel', 'required' => false, 'maxlength' => 40 ),
+				'message' => array( 'label' => 'Message (optional)', 'type' => 'textarea', 'required' => false, 'maxlength' => 1500, 'rows' => 4 ),
+			),
+			'required' => array( 'interest', 'name', 'email' ),
+		),
 	);
 
 	return $forms[ $slug ] ?? null;
@@ -72,6 +98,9 @@ function wommi_handle_engagement_form() {
 		$value        = wp_unslash( $_POST[ $key ] ?? '' );
 		$value        = is_string( $value ) ? $value : '';
 		$fields[ $key ]  = 'textarea' === $field['type'] ? sanitize_textarea_field( $value ) : sanitize_text_field( $value );
+		if ( 'select' === $field['type'] && ! array_key_exists( $fields[ $key ], $field['options'] ) ) {
+			$fields[ $key ] = '';
+		}
 	}
 	$email = sanitize_email( $fields['email'] ?? '' );
 	if ( isset( $fields['email'] ) ) {
@@ -112,7 +141,11 @@ function wommi_handle_engagement_form() {
 		$status = wp_mail( 'info@wommi.org', 'Website: ' . $config['subject'], implode( "\n", $lines ), $headers ) ? 'sent' : 'error';
 	}
 
-	wp_safe_redirect( add_query_arg( 'engagement_status', $status, wommi_page_url( $slug ) ) );
+	$return_url = add_query_arg( 'engagement_status', $status, wommi_page_url( $config['page_slug'] ?? $slug ) );
+	if ( ! empty( $config['anchor'] ) ) {
+		$return_url .= '#' . rawurlencode( $config['anchor'] );
+	}
+	wp_safe_redirect( $return_url );
 	exit;
 }
 add_action( 'admin_post_wommi_engagement_form', 'wommi_handle_engagement_form' );

@@ -10,7 +10,7 @@ if ( ! $config ) {
 $status_value = wp_unslash( $_GET['engagement_status'] ?? '' );
 $status       = is_string( $status_value ) ? sanitize_key( $status_value ) : '';
 ?>
-<form class="engagement-form reading-panel" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+<form class="engagement-form reading-panel"<?php if ( ! empty( $config['anchor'] ) ) : ?> id="<?php echo esc_attr( $config['anchor'] ); ?>"<?php endif; ?> method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 	<h2><?php echo esc_html( $config['card_title'] ); ?></h2>
 	<p class="engagement-form__intro"><?php echo esc_html( $config['form_intro'] ); ?></p>
 	<p class="engagement-form__required-note">Fields marked with * are required.</p>
@@ -28,12 +28,19 @@ $status       = is_string( $status_value ) ? sanitize_key( $status_value ) : '';
 		<?php foreach ( $config['fields'] as $key => $field ) : ?>
 			<?php $field_id = 'engagement-' . $slug . '-' . $key; ?>
 			<?php $field_class = 'engagement-form__field'; ?>
-			<?php if ( 'textarea' === $field['type'] ) : $field_class .= ' engagement-form__field--full'; endif; ?>
+			<?php if ( 'textarea' === $field['type'] || ! empty( $field['full'] ) ) : $field_class .= ' engagement-form__field--full'; endif; ?>
 			<?php if ( 2 === (int) ( $field['columns'] ?? 1 ) ) : $field_class .= ' engagement-form__field--two-columns'; endif; ?>
 			<label class="<?php echo esc_attr( $field_class ); ?>" for="<?php echo esc_attr( $field_id ); ?>">
 				<span><?php echo esc_html( $field['label'] ); ?><?php if ( $field['required'] ) : ?> <strong aria-hidden="true">*</strong><?php endif; ?></span>
 				<?php if ( 'textarea' === $field['type'] ) : ?>
 					<textarea id="<?php echo esc_attr( $field_id ); ?>" name="<?php echo esc_attr( $key ); ?>" rows="<?php echo esc_attr( $field['rows'] ); ?>" maxlength="<?php echo esc_attr( $field['maxlength'] ); ?>" <?php echo $field['required'] ? 'required' : ''; ?><?php if ( ! empty( $field['help'] ) ) : ?> aria-describedby="<?php echo esc_attr( $field_id ); ?>-help"<?php endif; ?>></textarea>
+				<?php elseif ( 'select' === $field['type'] ) : ?>
+					<select id="<?php echo esc_attr( $field_id ); ?>" name="<?php echo esc_attr( $key ); ?>" <?php echo $field['required'] ? 'required' : ''; ?>>
+						<option value="">Choose an option</option>
+						<?php foreach ( $field['options'] as $value => $option_label ) : ?>
+							<option value="<?php echo esc_attr( $value ); ?>"><?php echo esc_html( $option_label ); ?></option>
+						<?php endforeach; ?>
+					</select>
 				<?php else : ?>
 					<input id="<?php echo esc_attr( $field_id ); ?>" name="<?php echo esc_attr( $key ); ?>" type="<?php echo esc_attr( $field['type'] ); ?>" maxlength="<?php echo esc_attr( $field['maxlength'] ); ?>"<?php if ( ! empty( $field['autocomplete'] ) ) : ?> autocomplete="<?php echo esc_attr( $field['autocomplete'] ); ?>"<?php endif; ?> <?php echo $field['required'] ? 'required' : ''; ?>>
 				<?php endif; ?>
@@ -43,5 +50,5 @@ $status       = is_string( $status_value ) ? sanitize_key( $status_value ) : '';
 	</div>
 	<div class="engagement-form__honeypot" aria-hidden="true"><label for="engagement-website">Leave this field blank</label><input id="engagement-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
 	<p class="engagement-form__privacy">Your submission is emailed to info@wommi.org and is not stored in this website's database.</p>
-	<p class="engagement-form__actions"><button class="pill pill--gold" type="submit"><span><?php echo esc_html( 'invite' === $slug ? 'Send Engagement Inquiry' : ( 'partner' === $slug ? 'Send Partnership Inquiry' : 'Send Prayer Request' ) ); ?></span><span class="pill__icon"><?php wommi_icon( 'arrow' ); ?></span></button></p>
+	<p class="engagement-form__actions"><button class="pill pill--gold" type="submit"><span><?php echo esc_html( 'invite' === $slug ? 'Send Engagement Inquiry' : ( 'partner' === $slug ? 'Send Partnership Inquiry' : ( 'membership' === $slug ? 'Send Membership Inquiry' : ( 'prayer-request' === $slug ? 'Send Prayer Request' : 'Send' ) ) ) ); ?></span><span class="pill__icon"><?php wommi_icon( 'arrow' ); ?></span></button></p>
 </form>
