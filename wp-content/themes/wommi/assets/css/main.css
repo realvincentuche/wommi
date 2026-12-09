@@ -291,29 +291,32 @@ html:not(.js) .site-nav .menu-item-has-children:not(:hover):not(:focus-within) >
 .site-cta { position: relative; isolation: isolate; overflow: clip; color: #fff; background: #184642; border-bottom: 3px solid var(--gold); }
 .site-cta__photo, .site-cta::before { position: absolute; inset: 0; width: 100%; height: 100%; }
 .site-cta__photo { z-index: -2; object-fit: cover; object-position: center 43%; }
-.site-cta::before { content: ""; z-index: -1; background: radial-gradient(ellipse at 91% 100%, #bd703566, transparent 48%), linear-gradient(92deg, #0a3d34f5 3%, #1b423deb 39%, #37464caf 69%, #49425f9e 100%); }
-.site-cta__layout { display: grid; align-content: center; justify-items: start; gap: clamp(18px, 2.2vw, 30px); min-height: 260px; padding-block: clamp(48px, 6vw, 95px); }
-.site-cta__copy { max-width: min(100%, 560px); }
-.site-cta .kicker, .site-cta .kicker .icon { color: var(--gold); }
-.site-cta h2 { font-size: clamp(2.15rem, 4vw, 4rem); text-wrap: balance; }
-.site-cta h2 em { color: var(--gold); font-style: normal; }
-.site-cta__actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.site-cta::before { content: ""; z-index: -1; background: linear-gradient(100deg, #083d34f7 0%, #0b4339e8 48%, #11362fcb 100%); }
+.site-cta__layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); align-items: center; gap: clamp(28px, 5vw, 72px); min-height: 260px; padding-block: clamp(48px, 6vw, 82px); }
+.site-cta__copy { max-width: min(100%, 620px); }
+.site-cta h2 { font-size: clamp(2.1rem, 3.5vw, 3.6rem); text-wrap: balance; }
+.site-cta__copy > p { max-width: 52ch; margin: 14px 0 0; color: #e5efea; line-height: 1.65; }
+.site-cta__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 18px; }
+.site-cta__secondary { color: #fff; font-weight: 700; text-decoration-color: var(--gold); text-underline-offset: 5px; }
+.site-cta__secondary:hover, .site-cta__secondary:focus-visible { color: var(--gold); }
 .pill--mint { background: #c5ebd9; color: var(--ink); }
 .pill--mint:hover { background: #e1f8ed; }
 .site-cta .pill--glass { background: #0c2f25ad; }
 .site-cta .pill--glass:hover { background: #092d25; }
 
 .site-footer { color: #edf5ed; background: #083e35; }
-.footer-grid { display: grid; grid-template-columns: 1.15fr .8fr 1fr 1.3fr; gap: clamp(20px, 3.2vw, 65px); padding-block: 67px 55px; }
+.footer-grid { display: grid; grid-template-columns: 1.2fr .85fr 1fr 1.3fr; gap: clamp(28px, 3.6vw, 64px); padding-block: 72px 58px; }
 .footer-grid > * { min-width: 0; }
-.site-footer h2 { font-size: 1.2rem; margin-bottom: 15px; color: #fff; }
+.site-footer h2 { font-size: 1.08rem; margin-bottom: 18px; padding-bottom: 10px; border-bottom: 1px solid #ffffff26; color: var(--gold); }
 .site-footer p, .site-footer li, .site-footer address { color: #e3eeea; font-size: .92rem; }
 .site-footer ul { list-style: none; margin: 0; padding: 0; }
-.site-footer li + li { margin-top: 6px; }
+.site-footer li + li { margin-top: 9px; }
 .site-footer a:not(.brand) { text-decoration: none; }
 .site-footer a:hover { text-decoration: underline; }
 .footer-brand .brand { margin-bottom: 14px; }
 .footer-brand p { margin-bottom: 5px; }
+.footer-brand p:first-of-type { color: #fff; font-weight: 600; }
+.footer-brand p:last-of-type { color: #bdcfca; font-size: .85rem; }
 .footer-social { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 20px; }
 .footer-social a { display: grid; place-items: center; width: 43px; height: 43px; border: 1px solid #e3eeea4d; border-radius: 50%; background: #ffffff12; color: var(--gold); transition: background-color .2s, color .2s; }
 .footer-social a:hover { color: var(--deep); background: var(--gold); }
@@ -605,6 +608,8 @@ html:not(.js) .site-nav .menu-item-has-children:not(:hover):not(:focus-within) >
 	.plan-visit-layout, .membership-section__layout { grid-template-columns: 1fr; }
 	.contact-visit { grid-template-columns: minmax(0, 1fr) minmax(170px, .7fr); }
 	.contact-visit__actions { grid-column: 1 / -1; justify-content: flex-start; }
+	.site-cta__layout { grid-template-columns: minmax(0, 1fr); gap: 18px; min-height: 0; padding-block: 42px; }
+	.site-cta__actions { justify-content: flex-start; }
 	.header-menu-panel { right: 0; width: 100%; border-inline: 0; border-radius: 0 0 12px 12px; padding-inline: 4%; }
 	.hero { min-height: 520px; }
 	.hero__image { object-position: 62% center; }

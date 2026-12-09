@@ -22,8 +22,6 @@ get_template_part( 'template-parts/site-cta' );
 		<div>
 			<h2>Get Involved</h2>
 			<ul>
-				<li><a href="<?php echo esc_url( wommi_page_url( 'visit' ) ); ?>">Plan a Visit</a></li>
-				<li><a href="<?php echo esc_url( wommi_page_url( 'prayer-request' ) ); ?>">Request Prayer</a></li>
 				<li><a href="<?php echo esc_url( wommi_page_url( 'partner' ) ); ?>">Become a Partner</a></li>
 				<li><a href="<?php echo esc_url( wommi_page_url( 'give' ) ); ?>">Give</a></li>
 			</ul>
@@ -40,14 +38,7 @@ get_template_part( 'template-parts/site-cta' );
 							<span>Email coming soon</span>
 						<?php endif; ?>
 					</li>
-					<li><?php wommi_icon( 'phone' ); ?>
-						<?php if ( $phone_link ) : ?>
-							<a href="<?php echo esc_url( $phone_link ); ?>"><?php echo esc_html( $phone ); ?></a>
-						<?php else : ?>
-							<span>Phone coming soon</span>
-						<?php endif; ?>
-					</li>
-					<li><?php wommi_icon( 'globe' ); ?><a href="https://wommi.org/">wommi.org</a></li>
+					<?php if ( $phone_link ) : ?><li><?php wommi_icon( 'phone' ); ?><a href="<?php echo esc_url( $phone_link ); ?>"><?php echo esc_html( $phone ); ?></a></li><?php endif; ?>
 					<li><?php wommi_icon( 'calendar' ); ?><span>Sunday worship<br>9:00 a.m. to noon</span></li>
 				</ul>
 			</address>
