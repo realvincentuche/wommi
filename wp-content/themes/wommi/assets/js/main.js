@@ -6,7 +6,7 @@ const menu = document.getElementById('site-menu');
 const menuPanel = document.getElementById('header-menu-panel');
 
 if (menuToggle && menu && menuPanel) {
-	const mobile = matchMedia('(max-width: 880px)');
+	const mobile = matchMedia('(max-width: 1200px)');
 	const dropdowns = [];
 	const setDropdown = ({button, submenu}, open) => {
 		button.setAttribute('aria-expanded', String(open));
