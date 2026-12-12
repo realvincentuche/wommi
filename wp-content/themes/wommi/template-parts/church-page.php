@@ -99,7 +99,6 @@ $projects = wommi_projects();
 
 			<section class="about-founder" id="founder" aria-labelledby="about-founder-title">
 				<div class="about-founder__identity">
-					<div class="about-founder__portrait"><img src="<?php echo esc_url( wommi_image( 'founder-portrait', 'jpg' ) ); ?>" alt="Evangelist Odinaka Christian Agummadu Sr." width="960" height="1280" loading="lazy" decoding="async"></div>
 					<div class="about-founder__logo"><img src="<?php echo esc_url( wommi_image( 'oam-logo', 'png' ) ); ?>" alt="Odinaka Agummadu Ministries" width="2000" height="667" loading="lazy" decoding="async"></div>
 					<div class="about-founder__fact"><strong>1987</strong><span>Called into ministry as an evangelist, a teacher, and a preacher of the word of God.</span></div>
 				</div>
@@ -108,6 +107,7 @@ $projects = wommi_projects();
 					<h2 id="about-founder-title">Evangelist Odinaka Christian Agummadu Sr.</h2>
 					<p>Born in Enugu, Nigeria, and educated in Nigeria and the United States, he has devoted his life to expanding the Kingdom of God. He is married to Paris Agummadu, and together they are blessed with Joy, Odinaka Jr., and Ebuka. He also serves as an international business consultant and a visionary for Kingdom expansion worldwide.</p>
 				</div>
+				<div class="about-founder__portrait"><img src="<?php echo esc_url( wommi_image( 'founder-portrait', 'jpg' ) ); ?>" alt="Evangelist Odinaka Christian Agummadu Sr." width="960" height="1280" loading="lazy" decoding="async"></div>
 			</section>
 
 			<section class="about-next" aria-labelledby="about-next-title">
