@@ -100,7 +100,7 @@ $projects = wommi_projects();
 			<section class="about-founder" id="founder" aria-labelledby="about-founder-title">
 				<div class="about-founder__identity">
 					<div class="about-founder__portrait"><img src="<?php echo esc_url( wommi_image( 'founder-portrait', 'jpg' ) ); ?>" alt="Evangelist Odinaka Christian Agummadu Sr." width="960" height="1280" loading="lazy" decoding="async"></div>
-					<div class="about-founder__fact"><strong>1987</strong><span>Called into ministry as an evangelist, teacher, and preacher</span></div>
+					<div class="about-founder__fact"><strong>1987</strong><span>Called into ministry as an evangelist, a teacher, and a preacher of the word of God.</span></div>
 				</div>
 				<div class="about-founder__copy">
 					<?php wommi_kicker( 'Meet the Founder' ); ?>
