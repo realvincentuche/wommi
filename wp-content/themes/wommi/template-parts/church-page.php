@@ -20,7 +20,7 @@ $projects = wommi_projects();
 				<div class="about-intro__copy">
 					<?php wommi_kicker( '2 Peter 1:4' ); ?>
 					<h2 id="about-intro-title">Unveiling Your Divine Nature</h2>
-					<p class="section-intro">Christ in you. That’s the whole message. At Word of Mouth Church International, we help people discover the life of Christ within them and carry that reality into every corner of the world.</p>
+					<p class="section-intro">Christ in you. That’s the whole message. At Word of Mouth Ministry International, we help people discover the life of Christ within them and carry that reality into every corner of the world.</p>
 					<div class="about-intro__actions">
 						<?php wommi_button( 'What We Believe', '#beliefs' ); ?>
 						<?php wommi_button( 'Meet the Founder', '#founder', 'outline' ); ?>
@@ -113,7 +113,7 @@ $projects = wommi_projects();
 				<div class="about-next__copy">
 					<?php wommi_kicker( 'Keep exploring' ); ?>
 					<h2 id="about-next-title">The ministry in practice</h2>
-					<p>Word of Mouth Church International is based in York, Pennsylvania. The seven vision projects put its ministry into practice in communities.</p>
+					<p>Word of Mouth Ministry International is based in York, Pennsylvania. The seven vision projects put its ministry into practice in communities.</p>
 				</div>
 				<div class="about-next__actions">
 					<?php wommi_button( 'Plan a Visit', wommi_page_url( 'visit' ) ); ?>
@@ -148,7 +148,7 @@ $projects = wommi_projects();
 				<section class="visit-location-card" aria-labelledby="visit-location-title">
 					<?php wommi_kicker( 'Visit Us in York' ); ?>
 					<h2 id="visit-location-title">Find Us in York</h2>
-					<p>Use this address to plan your visit to Word of Mouth Church International.</p>
+					<p>Use this address to plan your visit to Word of Mouth Ministry International.</p>
 					<address><span><?php wommi_icon( 'pin' ); ?></span><?php echo esc_html( $church['address'] ); ?></address>
 					<?php wommi_button( 'Get Directions', $church['map'] ); ?>
 				</section>

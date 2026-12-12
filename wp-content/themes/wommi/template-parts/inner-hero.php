@@ -81,7 +81,7 @@ if ( is_404() ) {
 		$kicker = __( 'Odinaka Agummadu Ministries', 'wommi' );
 		$intro  = __( 'Put God’s Word to work. Explore our outreach, discipleship, and ministry initiatives.', 'wommi' );
 	} elseif ( is_page( 'visit' ) ) {
-		$kicker = __( 'Word of Mouth Church International', 'wommi' );
+		$kicker = __( 'Word of Mouth Ministry International', 'wommi' );
 		$intro  = __( 'Join us for worship in York. Find the weekly schedule, directions, and the steps to becoming a member.', 'wommi' );
 	} elseif ( is_page( 'join-vision-project' ) ) {
 		$kicker = __( 'Odinaka Agummadu Ministries', 'wommi' );

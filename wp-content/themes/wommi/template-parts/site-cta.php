@@ -7,7 +7,7 @@ defined( 'ABSPATH' ) || exit;
 	<div class="wrap site-cta__layout">
 		<div class="site-cta__copy">
 			<h2 id="site-cta-title">Join us for worship</h2>
-			<p>Sunday service is 9:00 a.m. to noon at Word of Mouth Church International in York, Pennsylvania.</p>
+			<p>Sunday service is 9:00 a.m. to noon at Word of Mouth Ministry International in York, Pennsylvania.</p>
 		</div>
 		<div class="site-cta__actions">
 			<?php wommi_button( 'Plan a Visit', wommi_page_url( 'visit' ) ); ?>

@@ -66,7 +66,7 @@ function wommi_project_details() {
 			'excerpt'      => __( 'Tell the world about the love of God and invite people into fellowship.', 'wommi' ),
 			'card_image'   => 'projects/soul-winning-card',
 			'banner_image' => 'projects/soul-winning-banner',
-			'content'      => '<p>Soul winning is the core of Word of Mouth Church International. Because souls are dearest to the heart of God, this project expresses His love by going out and sharing the Gospel of Jesus Christ.</p>'
+			'content'      => '<p>Soul winning is the core of Word of Mouth Ministry International. Because souls are dearest to the heart of God, this project expresses His love by going out and sharing the Gospel of Jesus Christ.</p>'
 				. '<h4>Personal Evangelism</h4>'
 				. '<p>Believers are equipped to share the Good News simply, warmly, and boldly—telling people that Jesus has delivered us from darkness into the Kingdom of His love.</p>'
 				. '<h4>Community Outreach &amp; Invitation</h4>'

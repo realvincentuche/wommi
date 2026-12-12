@@ -11,7 +11,7 @@ get_template_part( 'template-parts/site-cta' );
 	<div class="wrap footer-grid">
 		<div class="footer-brand">
 			<?php wommi_brand(); ?>
-			<p class="footer-brand__name">Word of Mouth Church International</p>
+			<p class="footer-brand__name">Word of Mouth Ministry International</p>
 			<p class="footer-brand__tagline">Speak the Word Only.</p>
 			<?php get_template_part( 'template-parts/social-links', null, array( 'variant' => 'footer' ) ); ?>
 		</div>

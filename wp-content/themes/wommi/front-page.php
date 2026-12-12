@@ -6,13 +6,13 @@ $church = wommi_church_details();
 $beliefs = wommi_beliefs();
 $engagements = wommi_engagements();
 $slides = array(
-	array( 'hero', 'Word of Mouth Church International', 'Christ in You,', 'the Hope of Glory', 'Discover the life of Christ in you and carry that reality into every corner of the world.', 'Plan a Visit', wommi_page_url( 'visit', 'weekly-schedule' ) ),
+	array( 'hero', 'Word of Mouth Ministry International', 'Christ in You,', 'the Hope of Glory', 'Discover the life of Christ in you and carry that reality into every corner of the world.', 'Plan a Visit', wommi_page_url( 'visit', 'weekly-schedule' ) ),
 	array( 'outreach', 'Our Mission', 'To Seek and', 'Save the Lost', 'We teach and preach the uncompromising Word of God simply, practically, and deeply.', 'Explore Our Ministry', wommi_page_url( 'ministry' ) ),
 	array( 'worship', 'Mark 11:23', 'You Shall Have', 'Whatever You Say', 'Speak the Word Only.', 'What We Believe', wommi_page_url( 'about' ) ),
 );
 ?>
 <main id="main">
-	<h1 class="sr-only">Word of Mouth Church International</h1>
+	<h1 class="sr-only">Word of Mouth Ministry International</h1>
 	<section class="hero brush-bottom" aria-label="Welcome to WOMMI" aria-roledescription="carousel" data-carousel>
 		<div class="hero__controls" hidden>
 			<button class="hero__control hero__control--previous" type="button" data-slide-step="-1" aria-label="Previous slide"><?php wommi_icon( 'arrow' ); ?></button>
