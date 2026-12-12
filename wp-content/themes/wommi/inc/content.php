@@ -59,7 +59,7 @@ function wommi_weekly_schedule() {
 function wommi_beliefs() {
 	return array(
 		'vision' => array( 'Our Vision', 'A world where Jesus Christ is the center of every life, where Christ in you, the hope of glory, is the way people live.', 'Colossians 1:27' ),
-		'mission' => array( 'Our Mission', 'To seek and save the lost. We teach and preach the uncompromising Word of God simply, practically, and deeply so every soul can meet Jesus.', 'Mark 16:15' ),
+		'mission' => array( 'Our Mission', 'To seek and save the lost. We teach and preach the uncompromising Word of God with simplicity, practicality, and understanding, so that every soul can meet Christ.', 'Mark 16:15' ),
 		'beliefs' => array( 'What We Believe', 'Christianity is the life of Christ in you. Through the Holy Spirit, we are made one spirit with Him, heavenly sons and daughters of God, right here on earth.', 'Colossians 3:3' ),
 		'philosophy' => array( 'Our Philosophy', 'God is love. We love the world He loves, and we go after the lost until they’re found. People are the point.', '' ),
 		'doctrine' => array(
