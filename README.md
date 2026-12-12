@@ -12,7 +12,7 @@ Classic WordPress starter theme for https://wommi.org.
 
 The theme creates the church pages on activation and sets Home as the static front page on a fresh site. Setup runs on the next WordPress load. When updating an already active Wommi theme, use the dashboard’s **Create pages now** button to add missing pages. Existing page titles and editor content are preserved.
 
-The homepage and church page layouts live in PHP. The page editor can append content below each layout, including Contact Form 7 shortcodes. The church copy comes primarily from the newer client document, with the supplied worship hours and membership steps kept separate from the ministry schedule. The York address is taken from the supplied ministry material. Confirm it is the visitor entrance before launch.
+The homepage and church page layouts live in PHP. The page editor can append content below each layout, including Contact Form 7 shortcodes. The church copy comes primarily from the newer client document, with the supplied worship hours and membership steps kept separate from the ministry schedule.
 
 Use **Appearance → Customize → Wommi links** to add URLs for online giving, the sermon archive, testimonies, spiritual materials, and social accounts. The church photographs in `assets/images/` are generated placeholders. The two JPEG logos are the supplied artwork.
 

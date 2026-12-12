@@ -6,8 +6,8 @@ function wommi_church_details() {
 	return array(
 		'name'     => 'Word of Mouth Ministry International',
 		'email'    => 'info@wommi.org',
-		'address'  => '42 East Princess St, York, PA 17401, USA',
-		'map'      => 'https://www.google.com/maps/search/?api=1&query=42+East+Princess+St%2C+York%2C+PA+17401',
+		'address'  => 'York, Pennsylvania 17401, USA',
+		'map'      => 'https://www.google.com/maps/search/?api=1&query=York+PA+17401',
 	);
 }
 
@@ -71,7 +71,7 @@ function wommi_beliefs() {
 				array( 'The Christian life', 'We walk daily in God’s purpose and in the abundant life Jesus died to give us.', '' ),
 			),
 		),
-		'mandate' => array( 'Our Mandate', 'Word of Mouth Ministries was born in York, Pennsylvania, in a quiet-time encounter with the Lord through 2 Corinthians 5:17–18. God was calling His people back to their true reality in Christ. Every message we preach flows from that encounter with His love.', 'Jeremiah 1:5' ),
+		'mandate' => array( 'Our Mandate', 'Word of Mouth Ministry International was born in York, Pennsylvania, in a quiet-time encounter with the Lord through 2 Corinthians 5:17–18. God was calling His people back to their true reality in Christ. Every message we preach flows from that encounter with His love.', 'Jeremiah 1:5' ),
 	);
 }
 

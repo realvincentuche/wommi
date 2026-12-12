@@ -40,7 +40,7 @@ $slides = array(
 									<img src="<?php echo esc_url( wommi_image( $photo ) ); ?>" alt="" width="36" height="36">
 								<?php endforeach; ?>
 							</span>
-							<span><strong>All are welcome</strong><small>Worship with us in York, PA</small></span>
+							<span><strong>All are welcome</strong><small>Worship with us online</small></span>
 						</div>
 					</div>
 				</div>
@@ -52,7 +52,7 @@ $slides = array(
 		<div class="home-intro__grid">
 			<div class="home-visit-copy">
 				<?php wommi_kicker( 'Plan Your Visit' ); ?>
-				<h2>Worship With Us in York</h2>
+				<h2>Worship with us online</h2>
 				<p class="home-visit-time"><strong>Sunday worship</strong><span>9:00 a.m. to noon</span></p>
 				<address class="home-visit-address"><?php echo esc_html( $church['address'] ); ?></address>
 				<div class="home-visit-actions">

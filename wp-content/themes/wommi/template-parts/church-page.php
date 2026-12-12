@@ -87,7 +87,7 @@ $projects = wommi_projects();
 			<section class="about-mandate" id="mandate" aria-labelledby="about-mandate-title">
 				<div class="about-mandate__copy">
 					<?php wommi_kicker( 'Our Mandate' ); ?>
-					<h2 id="about-mandate-title">A ministry rooted in York</h2>
+					<h2 id="about-mandate-title">A ministry rooted in Christ</h2>
 					<p><?php echo esc_html( $beliefs['mandate'][1] ); ?></p>
 				</div>
 				<aside class="about-mandate__note">
